@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "dev-studio": {
+      "source": {
+        "source": "github",
+        "repo": "joelweon/dev-studio"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "dev-studio@dev-studio": true
+  }
+}

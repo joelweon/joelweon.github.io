@@ -1,8 +1,26 @@
-# CLAUDE.md
+# joelweon.github.io
 
 이 저장소는 **GitHub Pages(클래식 Jekyll 빌드)** 로 배포되는 개인 블로그입니다.
 `master` 브랜치에 push 하면 GitHub이 자체 서버에서 Jekyll을 빌드해 `https://joelweon.github.io` 로 발행합니다.
 (`.github/workflows` 없음 = npm/pnpm/gulp는 배포 시 **실행되지 않음**. 전부 로컬 전용 도구.)
+
+## 프로젝트
+- 목적: 멈춘 기술 글 작성을 다시 이어 가는 개인 개발 블로그 (Jekyll · GitHub Pages)
+- 이슈 키: EL (예: EL-1)
+- 실행: 갤러리 `cd threejs-keyframes && pnpm dev` / 블로그 전체 미정 (EL-3·4에서 정함) / 테스트: 없음
+
+## 스택
+| 역할 | 선택 | 비고 |
+|---|---|---|
+| 블로그 | Jekyll | GitHub Pages 클래식 빌드 (master push 시 GitHub 서버에서 빌드) |
+| 데모 갤러리 | Vite 5 + Three.js | `threejs-keyframes/` → 빌드 산출물 `threejs/` 커밋 |
+| 패키지 매니저 | pnpm | 루트·`threejs-keyframes/` 공통 |
+| 루트 gulp·build.gradle | 정리 대상 | 현재 동작 안 함 (EL-6) |
+
+## 디렉터리
+- `docs/data/` 보드·작업일지 데이터 (DEV Studio, 라이브러리는 프로젝트 밖)
+- `_posts/` 글, `_layouts/`·`_includes/` 템플릿, `assets/` 사이트 정적 파일
+- `threejs-keyframes/` 갤러리 소스 (발행 제외), `threejs/` 갤러리 빌드 산출물 (발행)
 
 ## ⚠️ Three.js 갤러리 — 빌드 결과물을 커밋해야 함
 

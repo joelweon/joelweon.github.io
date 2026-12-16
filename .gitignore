@@ -10,3 +10,7 @@ threejs-keyframes/node_modules
 /.DS_Store
 *.DS_Store
 .pnpm-store
+
+# dev-studio
+docs/data/*.tmp-*
+.studio/logs/

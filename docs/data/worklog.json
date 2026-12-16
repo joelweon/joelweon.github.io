@@ -1,0 +1,130 @@
+{
+  "open": [
+    "docs/ 발행 제외 전에는 docs/ 를 커밋·push 하지 않는다 (EL-1)",
+    "gulp·build.gradle 을 지울지 고쳐 쓸지 (EL-6)"
+  ],
+  "entries": [
+    {
+      "id": "W-01",
+      "date": "2026-12-15",
+      "epic": "E1",
+      "category": "설정",
+      "status": "완료",
+      "title": "프로젝트 초기 구성 (EL 보드)",
+      "summary": "웹 구성 화면에서 비어 있던 목적·스택·에픽·스프린트 목표를 채우고 E1·E2 이슈 8개를 만들었다",
+      "cause": "웹 구성 화면(#/setup)에서 키 EL과 스프린트만 정해져 있었고, 목적·에픽·이슈가 비어 있었다.\n웹에서 잡힌 스택 'Java, Node.js'가 실제와 달랐다 (build.gradle은 이클립스 설정뿐).",
+      "result": "1) 목적: 멈춘 기술 글 작성을 다시 이어 가는 개인 개발 블로그\n2) 스택: Jekyll (GitHub Pages 클래식 빌드), Vite + Three.js (pnpm)\n3) 에픽: E1 블로그 기반 정비(진행 중), E2 글 작성 재개(대기). 갤러리 확장 에픽은 사용자가 빼기로 함\n4) S1 목표: 로컬 jekyll serve 로 전체 확인 + docs/ 등 작업 파일 발행 안 함\n5) 이슈: EL-1~7 (S1, 할 일), EL-8 (E2 백로그)\n6) CLAUDE.md 에 프로젝트·스택·디렉터리 절 추가, docs/ROADMAP.md 작성\n7) 검토 중 발견: 사이트가 jQuery 3.2.1·Bootstrap 3.3.7 JS 를 내려보냄 → EL-5, 열린 dependabot PR 11개가 모두 없어진 lock 파일 대상이라 충돌 → EL-7",
+      "tests": [
+        {
+          "cmd": "project-init 5단계 node 검증 (board·worklog)",
+          "result": "8 issues, 2 epics OK",
+          "ok": true
+        },
+        {
+          "cmd": "grep -c project-init:start CLAUDE.md",
+          "result": "0",
+          "ok": true
+        },
+        {
+          "cmd": "curl /api/info (토큰 포함)",
+          "result": "200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "W-02",
+      "date": "2026-12-16",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "아카이브를 연도별 묶음 + 주제 필터로 정리",
+      "summary": "월별 제목 나열이던 아카이브를 연도별 접기 + 8개 주제 필터로 바꾸고, 글 171개에 주제(section)를 넣었다.",
+      "cause": "아카이브가 월마다 큰 제목을 달아 글 171개를 나열해 길었고, 주제로 글을 찾을 방법이 없었다.\n태그는 190종으로 쪼개져 있어 분류로 쓰기 어려웠다.",
+      "result": "1) `archive.md` → `archive.html`: 연도별 접기·펴기, 연도마다 글 수, 날짜(월.일)·제목·주제 라벨\n2) 주제 필터 버튼 8개 + 전체. 누르면 그 주제만 보이고 주소에 `#주제` 가 남아 링크로 공유 가능\n3) `_data/sections.yml` 에 주제 8개 정의, 글 171개 front matter 에 `section:` 추가 (줄바꿈 형식 유지)\n4) front matter 가 깨져 있던 글 2개 수리: `oracle_imp_illegal` 앞 공백 제거, `big-o` 에 front matter 추가\n5) 발행되지 않던 `_tags/archive.md` 삭제, 스타일은 `assets/css/style.css` 에 `.archive` 범위로 추가",
+      "options": [
+        {
+          "name": "글에 section: 넣기 (custom 키)",
+          "chosen": true,
+          "pros": [
+            "글 주소가 그대로"
+          ],
+          "cons": [
+            "Jekyll 기본 기능이 아니라 목록을 _data 에 따로 둔다"
+          ]
+        },
+        {
+          "name": "글에 category: 넣기",
+          "chosen": false,
+          "pros": [
+            "Jekyll 기본 기능 (site.categories)"
+          ],
+          "cons": [
+            "permalink 미설정이라 주소에 분류가 들어가 기존 링크·검색 색인이 깨짐"
+          ]
+        },
+        {
+          "name": "태그로 분류",
+          "chosen": false,
+          "pros": [
+            "front matter 그대로"
+          ],
+          "cons": [
+            "태그 190종, 잘못 복사된 태그가 많아 분류로 못 씀"
+          ]
+        }
+      ],
+      "reason": "기존 글 주소를 지키는 것을 가장 크게 봤다.",
+      "terms": [
+        {
+          "term": "section",
+          "desc": "글 front matter 의 주제 분류 키. 값은 `_data/sections.yml` 의 key 중 하나이고 아카이브 주제 필터가 쓴다. 주소에 영향이 없어 category 대신 쓴다.",
+          "cat": "블로그 구조"
+        }
+      ],
+      "tests": [
+        {
+          "cmd": "python3 + PyYAML 로 _posts 전부 front matter 파싱, section 값 확인",
+          "result": "171 posts parsed; problems: []",
+          "ok": true
+        },
+        {
+          "cmd": "liquidjs 로 archive.html + page 레이아웃 렌더",
+          "result": "li 171개, 연도 6개 (2022:21 … 2017:43, 합 171)",
+          "ok": true
+        },
+        {
+          "cmd": "jsdom 에서 필터 클릭·해시 진입",
+          "result": "frontend 25개, #study 10개, 전체 복귀 171개, 잘못된 해시는 전체",
+          "ok": true
+        },
+        "실행 안 함: 실제 Jekyll 빌드·브라우저 화면 확인 (Jekyll 미설치 EL-2~4, Chromium 시스템 라이브러리 없음)"
+      ],
+      "issues": [
+        "태그 190종 정리 (같은 뜻 합치기, 복사 실수 태그 고치기)는 범위 밖"
+      ],
+      "files": [
+        "archive.html",
+        "_data/sections.yml",
+        "assets/css/style.css",
+        "_posts/"
+      ]
+    },
+    {
+      "id": "W-03",
+      "date": "2026-12-16",
+      "category": "문서",
+      "status": "완료",
+      "title": "아키텍처 문서 처음 작성",
+      "summary": "블로그·데모 갤러리 구조를 docs/ARCHITECTURE.md 로 정리했다.",
+      "cause": "구성요소가 둘(Jekyll 블로그, Vite 데모 갤러리)인데 구조 문서가 없었다.",
+      "result": "구조도, 구성요소 7개, 주요 흐름 3개(글 발행, 아카이브 필터, 홈 인라인 갤러리), 외부 연동 4개, 확인 필요 4개를 정리했다.",
+      "tests": [
+        "실행 안 함: 문서 작성. mermaid 문법은 눈으로 확인"
+      ],
+      "files": [
+        "docs/ARCHITECTURE.md"
+      ]
+    }
+  ]
+}
