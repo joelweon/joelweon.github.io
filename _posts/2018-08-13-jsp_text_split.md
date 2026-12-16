@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: jsp 리스트에서 글씨 자르기
+section: backend
 tags:
 - oracle
 - ibatis

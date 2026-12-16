@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 토드(Toad) 설치
+section: database
 tags:
 - toad
 - oracle

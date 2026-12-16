@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 제우스 명령어 및 에러
+section: server
 tags:
 - jeus
 - webtob

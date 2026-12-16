@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: ngForm in angular
+section: frontend
 tags:
 - ngForm
 - angular

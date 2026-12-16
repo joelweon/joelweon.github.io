@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Git 명령어
+section: tools
 tags:
 - git
 - command

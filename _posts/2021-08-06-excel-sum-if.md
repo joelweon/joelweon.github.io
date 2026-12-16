@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 엑셀 합계 계산해서 값 비교하기
+section: etc
 tags:
 - excel
 - non-dev

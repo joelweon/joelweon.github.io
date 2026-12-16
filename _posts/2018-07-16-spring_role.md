@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 스프링 시큐리티 인증&권한부여
+section: backend
 tags:
 - spring
 - security

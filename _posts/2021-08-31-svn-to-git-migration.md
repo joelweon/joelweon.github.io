@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: git-svn을 이용한 마이그레이션
+section: tools
 tags:
 - svn
 - git

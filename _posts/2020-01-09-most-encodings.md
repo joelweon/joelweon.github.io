@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: the most common encodings
+section: web
 tags:
 - encoding
 ---

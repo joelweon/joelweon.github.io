@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: PPT 영문 띄어쓰기시 문자 삭제되는 오류 설정
+section: etc
 tags:
 - powerpoint
 - non-dev

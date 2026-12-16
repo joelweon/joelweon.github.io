@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: angularjs directive & x2js & ng-bind
+section: frontend
 tags:
 - angularjs
 - directive

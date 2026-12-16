@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: iBatis iterate
+section: database
 tags:
 - oracle
 - ibatis

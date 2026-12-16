@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 characterset
+section: database
 tags:
 - oracle
 - characterset

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 제우스 서비스 등록이 되지않아 컴 재부팅시 제우스 자동실행설정
+section: server
 tags: 
 - vbs
 - jeus

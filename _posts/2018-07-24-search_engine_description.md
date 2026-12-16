@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 검색엔진에서 소개글 나오게 등록하기
+section: frontend
 tags:
 - search
 - engine

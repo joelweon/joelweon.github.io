@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Jenkins 톰캣에서 실행
+section: server
 tags:
 - jenkins
 - tomcat

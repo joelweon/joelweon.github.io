@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: angular version upgrade
+section: frontend
 tags:
 - angular
 ---

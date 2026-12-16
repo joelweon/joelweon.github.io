@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 제우스와 톰캣 JSP로드 차이(에러)
+section: server
 tags:
 - jeus
 - webtob

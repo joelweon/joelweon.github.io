@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: jenkins with JEUS
+section: server
 tags:
 - jenkins
 - jeus

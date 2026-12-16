@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: selectBox 복제하기
+section: frontend
 tags:
 - select
 - javascript

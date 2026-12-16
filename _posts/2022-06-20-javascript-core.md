@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JavaScript Core
+section: frontend
 tags:
 - execution context
 - javascript

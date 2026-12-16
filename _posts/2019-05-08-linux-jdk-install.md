@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: linux jdk 설치
+section: server
 tags:
 - linux
 - jdk

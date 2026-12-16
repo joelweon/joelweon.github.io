@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: HTTP 주요 응답 상태 코드
+section: web
 tags:
 - http
 ---

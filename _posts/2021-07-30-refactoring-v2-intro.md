@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Refactoring Intro
+section: study
 tags:
 - javascript
 - refactoring

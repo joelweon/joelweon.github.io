@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 테이블 복제
+section: database
 tags:
 - database
 - table

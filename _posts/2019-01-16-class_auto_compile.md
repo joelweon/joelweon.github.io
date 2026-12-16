@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 서버 재기동 없이 클래스 파일 자동 컴파일
+section: server
 tags:
 - sql
 - sqldeveloper

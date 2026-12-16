@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: PostgreSQL
+section: database
 tags:
 - postgresql
 - enum

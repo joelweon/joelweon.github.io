@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Jenkins 빌드번호 고정
+section: server
 tags:
 - jenkins
 - build number

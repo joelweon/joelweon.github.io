@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: queryForList, queryForObject 차이점
+section: database
 tags:
 - database
 - dao

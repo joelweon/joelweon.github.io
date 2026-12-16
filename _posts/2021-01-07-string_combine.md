@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: String 연결 정리
+section: backend
 tags:
 - string
 - java

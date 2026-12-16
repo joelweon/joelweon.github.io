@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 이클립스 tartget 폴더 제외하기
+section: tools
 tags:
 - eclipse
 - target

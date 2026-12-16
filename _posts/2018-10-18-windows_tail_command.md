@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 윈도우에서 tail 명령어 사용
+section: tools
 tags:
 - windows
 - tail

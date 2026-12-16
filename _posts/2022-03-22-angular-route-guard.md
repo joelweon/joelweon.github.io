@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Angular guard
+section: frontend
 tags:
 - angular
 - guard

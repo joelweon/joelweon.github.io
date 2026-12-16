@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: linux 파일시스템 관련 명령어
+section: server
 tags:
 - linux
 - filesystem

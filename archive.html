@@ -1,0 +1,77 @@
+---
+layout: page
+title: Archive
+---
+{% comment %}
+  연도별 묶음 + 주제 필터. 주제는 글 front matter 의 `section:` (목록은 _data/sections.yml).
+  자바스크립트가 없어도 전체 목록은 그대로 보인다. 필터 상태는 주소의 #<주제 key> 로 남는다.
+{% endcomment %}
+<div class="archive" id="archive">
+  <header class="archive-head">
+    <h1>Archive</h1>
+    <p>글 {{ site.posts | size }}개 · 주제를 누르면 그 주제의 글만 보입니다.</p>
+  </header>
+
+  <nav class="archive-filter" aria-label="주제">
+    <button type="button" data-section="" aria-pressed="true">전체 <span>{{ site.posts | size }}</span></button>
+    {%- for s in site.data.sections %}
+    {%- assign n = site.posts | where: "section", s.key | size %}
+    <button type="button" data-section="{{ s.key }}" aria-pressed="false">{{ s.name }} <span>{{ n }}</span></button>
+    {%- endfor %}
+  </nav>
+
+  {%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {%- for y in years %}
+  <details class="archive-year" open>
+    <summary><h2>{{ y.name }}</h2><span class="archive-count">{{ y.items | size }}</span></summary>
+    <ul>
+      {%- for post in y.items %}
+      {%- assign sec = site.data.sections | where: "key", post.section | first %}
+      <li data-section="{{ post.section }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+        <a href="{{ post.url }}">{{ post.title }}</a>
+        {%- if sec %} <span class="archive-label">{{ sec.name }}</span>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </details>
+  {%- endfor %}
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('archive');
+  var buttons = root.querySelectorAll('.archive-filter button');
+  var years = root.querySelectorAll('.archive-year');
+
+  function apply(key) {
+    var known = !key || /^[a-z-]+$/.test(key) && root.querySelector('.archive-filter button[data-section="' + key + '"]');
+    if (!known) key = '';
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-section') === key));
+    });
+    root.classList.toggle('is-filtered', !!key);
+    years.forEach(function (y) {
+      var shown = 0;
+      y.querySelectorAll('li').forEach(function (li) {
+        var on = !key || li.getAttribute('data-section') === key;
+        li.hidden = !on;
+        if (on) shown++;
+      });
+      y.hidden = shown === 0;
+      y.querySelector('.archive-count').textContent = shown;
+      if (key && shown) y.open = true;
+    });
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-section');
+      history.replaceState(null, '', key ? '#' + key : location.pathname);
+      apply(key);
+    });
+  });
+
+  apply(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>

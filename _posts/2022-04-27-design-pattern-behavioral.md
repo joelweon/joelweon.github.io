@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Design pattern(behavioral 행동 패턴) with Java
+section: study
 tags:
 - design_pattern
 - java

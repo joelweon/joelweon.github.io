@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: javascript 주석 !--
+section: frontend
 tags:
 - javascript
 - comment

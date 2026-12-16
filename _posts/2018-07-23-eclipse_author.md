@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: EGit author 설정
+section: tools
 tags:
 - eclipse
 ---

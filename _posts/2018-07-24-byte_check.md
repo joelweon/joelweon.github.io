@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: javascript byte 체크
+section: frontend
 tags:
 - javascript
 - byte

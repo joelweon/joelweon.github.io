@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: input 필수값 설정 및 데이터 넘기기
+section: backend
 tags:
 - error
 - input

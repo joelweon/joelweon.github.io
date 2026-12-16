@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 한글 다운로드 인코딩
+section: web
 tags:
 - encoding
 ---

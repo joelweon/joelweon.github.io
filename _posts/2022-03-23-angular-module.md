@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Angular Module
+section: frontend
 tags:
 - angular
 - module

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: linux vscode 설치
+section: server
 tags:
 - linux
 - vscode

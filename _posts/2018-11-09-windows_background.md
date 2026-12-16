@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Windows 잠금 화면 Windows 추천 사진 저장
+section: etc
 tags:
 - windows
 - background

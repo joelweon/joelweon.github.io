@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: sql 레벨업 책
+section: study
 tags:
 - sql
 - book

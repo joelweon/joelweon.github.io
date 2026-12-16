@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: linux docker 설치
+section: server
 tags:
 - linux
 - docker

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 잡(job) 조회
+section: database
 tags:
 - oracle
 - job

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 USER lock해제
+section: database
 tags:
 - oracle
 - imp

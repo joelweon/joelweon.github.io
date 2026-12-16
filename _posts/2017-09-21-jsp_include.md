@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JSP include
+section: backend
 comments: true
 tags:
 - jsp

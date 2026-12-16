@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Javascript 캘린더 설정(datepicker)
+section: frontend
 tags:
 - jquery
 - javascript

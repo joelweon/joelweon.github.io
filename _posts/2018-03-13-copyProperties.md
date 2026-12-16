@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: VO 복사 메서드
+section: backend
 tags:
 - database
 - oracle

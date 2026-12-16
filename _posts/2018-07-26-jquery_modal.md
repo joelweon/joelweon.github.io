@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Jquery 모달
+section: frontend
 tags:
 - jquery
 - javascript

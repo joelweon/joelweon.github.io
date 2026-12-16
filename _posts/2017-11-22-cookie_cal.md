@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 쿠키 
+section: web
 tags:
 - cookie
 ---

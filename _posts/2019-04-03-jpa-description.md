@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JPA 관련 팁
+section: backend
 tags:
 - jpa
 - entity

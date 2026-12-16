@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 웹표준, 접근성
+section: web
 tags:
 - web
 ---

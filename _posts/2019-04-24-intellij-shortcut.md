@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Intellij shortcut 인텔리제이 단축키
+section: tools
 tags:
 - intellij
 - shortcut

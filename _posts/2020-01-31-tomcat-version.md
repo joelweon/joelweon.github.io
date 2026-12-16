@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: tomcat version 확인
+section: server
 tags:
 - tomcat
 - version

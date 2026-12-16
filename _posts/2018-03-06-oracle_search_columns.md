@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 컬럼명으로 테이블 조회
+section: database
 tags:
 - database
 - oracle

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: javascript checked 여부
+section: frontend
 tags:
 - javascript
 ---

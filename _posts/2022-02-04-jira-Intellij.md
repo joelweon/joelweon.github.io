@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Jira with IntelliJ 
+section: tools
 tags:
 - jira
 - intellij

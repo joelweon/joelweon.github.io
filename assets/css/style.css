@@ -11,3 +11,42 @@ code {
 tbody tr:nth-child(odd) td, tbody tr:nth-child(odd) th {
     background-color: #483737;
 }
+
+/* 아카이브 (archive.html): 연도별 묶음 + 주제 필터 */
+.archive-head h1 { margin-bottom: .25rem; }
+.archive-head p { color: rgba(255,255,255,.6); font-size: .9rem; }
+.archive-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 2rem; }
+.archive-filter button {
+    font: inherit; font-size: .85rem; line-height: 1.2;
+    padding: .35rem .75rem; border-radius: 999px; cursor: pointer;
+    color: rgba(255,255,255,.85); background: transparent;
+    border: 1px solid rgba(255,255,255,.3);
+}
+.archive-filter button span { color: rgba(255,255,255,.5); margin-left: .2rem; }
+.archive-filter button:hover { border-color: rgba(255,255,255,.7); }
+.archive-filter button[aria-pressed="true"] { color: #000; background: #fff; border-color: #fff; }
+.archive-filter button[aria-pressed="true"] span { color: rgba(0,0,0,.55); }
+.archive-year { margin-bottom: 1.5rem; }
+.archive-year > summary {
+    display: flex; align-items: baseline; gap: .6rem; cursor: pointer;
+    list-style: none; padding-bottom: .3rem; margin-bottom: .5rem;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+}
+.archive-year > summary::-webkit-details-marker { display: none; }
+.archive-year > summary::before { content: "▸"; color: rgba(255,255,255,.5); transition: transform .15s; }
+.archive-year[open] > summary::before { transform: rotate(90deg); }
+.archive-year h2 { margin: 0; font-size: 1.4rem; }
+.archive-count { color: rgba(255,255,255,.5); font-size: .9rem; }
+.archive-year ul { list-style: none; margin: 0; padding: 0; }
+.archive-year li { display: flex; align-items: baseline; gap: .8rem; padding: .3rem 0; }
+.archive-year li time {
+    flex: none; width: 3rem; color: rgba(255,255,255,.5);
+    font-size: .85rem; font-variant-numeric: tabular-nums;
+}
+.archive-year li a { flex: 1 1 auto; min-width: 0; }
+.archive-label {
+    flex: none; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px;
+    color: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.2);
+}
+.archive.is-filtered .archive-label { display: none; }
+@media (max-width: 30em) { .archive-label { display: none; } }

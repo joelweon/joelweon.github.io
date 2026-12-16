@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: HTTP Request 정보
+section: web
 tags:
 - http
 - request

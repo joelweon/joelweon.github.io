@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 클라이언트 삭제
+section: database
 tags:
 - oracle
 - client

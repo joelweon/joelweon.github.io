@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 전자정부프레임워크 Test 프로젝트 만들기
+section: backend
 tags:
 - egov
 - project

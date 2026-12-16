@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: java.security.AccessControlException - access denied
+section: server
 tags:
 - tomcat
 - error

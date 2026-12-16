@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 크롬 로컬에서 붙기(localhost)
+section: tools
 tags:
 - chrome
 - localhost

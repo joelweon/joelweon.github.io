@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: WSL 설치하기
+section: server
 tags:
 - wsl
 - linux

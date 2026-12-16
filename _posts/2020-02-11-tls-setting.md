@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: TLS 설정값 변경
+section: server
 tags:
 - tls
 - setting

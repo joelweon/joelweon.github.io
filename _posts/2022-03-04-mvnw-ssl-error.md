@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: spring boot .\mvnw 실행 오류(SSL, PKIX)
+section: backend
 tags:
 - spring
 - mvn

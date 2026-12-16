@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Objects 책 정리
+section: study
 tags:
 - java
 - object

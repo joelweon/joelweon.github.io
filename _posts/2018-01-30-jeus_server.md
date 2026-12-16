@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JEUS webserver 설정
+section: server
 tags:
 - database
 - oracle

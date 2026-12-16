@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: linux python 설치
+section: server
 tags:
 - linux
 - python

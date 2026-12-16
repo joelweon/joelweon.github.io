@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클10g 설치&삭제
+section: database
 tags:
 - oracle
 - 설치

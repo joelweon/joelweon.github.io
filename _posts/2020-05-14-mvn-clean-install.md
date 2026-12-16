@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: maven clean install
+section: tools
 tags:
 - maven
 ---

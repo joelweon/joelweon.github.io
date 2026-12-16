@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 엑셀 시트명 가져오기
+section: etc
 tags:
 - excel
 - non-dev

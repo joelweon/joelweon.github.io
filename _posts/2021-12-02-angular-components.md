@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Angular 구성 요소
+section: frontend
 tags:
 - angular
 - frontend

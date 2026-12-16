@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 ASCII CHR
+section: database
 tags:
 - database
 - oracle

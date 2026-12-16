@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 컬럽합치기
+section: database
 tags:
 - database
 - oracle

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 11g 삭제
+section: database
 tags:
 - oracle
 - delete

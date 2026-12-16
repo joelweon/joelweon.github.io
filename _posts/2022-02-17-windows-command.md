@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: windows 명령어(tasklist)
+section: tools
 tags:
 - cmd
 - command

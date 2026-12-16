@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 토드에서 테이블스페이스 생성
+section: database
 tags:
 - toad
 - tablespace

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 윈도우 심볼릭 링크
+section: tools
 tags:
 - symbolic link
 ---

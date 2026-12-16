@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Windows에서 명령어로 권한부여(icacls)
+section: tools
 tags:
 - windows
 - icacls

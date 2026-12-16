@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 이클립스 syntax error on tokens 에러 해결
+section: tools
 tags:
 - eclipse
 - error

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JEUSMain.xml 설명
+section: server
 tags:
 - jeus
 ---

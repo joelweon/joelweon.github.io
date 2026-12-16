@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 tablespace, user, login, lang 조회 및 생성
+section: database
 tags:
 - oracle
 - tablespace

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 이클립스 언어설정(Content Type)
+section: tools
 tags:
 - eclipse
 - content type

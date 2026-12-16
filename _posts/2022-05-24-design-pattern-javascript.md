@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Design pattern(structural 구조 패턴) with JavaScript
+section: study
 tags:
 - design_pattern
 - javascript
