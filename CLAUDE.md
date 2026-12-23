@@ -1,7 +1,7 @@
 # joelweon.github.io
 
 이 저장소는 **GitHub Pages(클래식 Jekyll 빌드)** 로 배포되는 개인 블로그입니다.
-`master` 브랜치에 push 하면 GitHub이 자체 서버에서 Jekyll을 빌드해 `https://joelweon.github.io` 로 발행합니다.
+`main` 브랜치에 push 하면 GitHub이 자체 서버에서 Jekyll을 빌드해 `https://joelweon.github.io` 로 발행합니다.
 (`.github/workflows` 없음 = npm/pnpm/gulp는 배포 시 **실행되지 않음**. 전부 로컬 전용 도구.)
 
 ## 프로젝트
@@ -12,7 +12,7 @@
 ## 스택
 | 역할 | 선택 | 비고 |
 |---|---|---|
-| 블로그 | Jekyll | GitHub Pages 클래식 빌드 (master push 시 GitHub 서버에서 빌드) |
+| 블로그 | Jekyll | GitHub Pages 클래식 빌드 (main push 시 GitHub 서버에서 빌드) |
 | 데모 갤러리 | Vite 5 + Three.js | `threejs-keyframes/` → 빌드 산출물 `threejs/` 커밋 |
 | 패키지 매니저 | pnpm | 루트·`threejs-keyframes/` 공통 |
 | 루트 gulp·build.gradle | 정리 대상 | 현재 동작 안 함 (EL-6) |
@@ -21,6 +21,26 @@
 - `docs/data/` 보드·작업일지 데이터 (DEV Studio, 라이브러리는 프로젝트 밖)
 - `_posts/` 글, `_layouts/`·`_includes/` 템플릿, `assets/` 사이트 정적 파일
 - `threejs-keyframes/` 갤러리 소스 (발행 제외), `threejs/` 갤러리 빌드 산출물 (발행)
+
+## ⛔ 글에 민감정보 금지 (예외 없음)
+
+공개 블로그다. 글(`_posts/`)·페이지·이미지에 아래를 **절대 넣지 않는다**. 사용자가 준 자료(로그, 설정, 스크린샷, 스토어 페이지)에 있어도 옮기지 않는다.
+- **개인정보**: 실명(공개 닉네임 `joel.w` 제외), 이메일, 전화번호, 주민등록번호, 주소, 생년월일, 얼굴·신분증 사진
+- **자산·금융**: 연봉·급여, 계좌·카드 번호, 잔고·예금·대출, 보유 주식·코인 수량과 금액, 부동산·보증금, 투자 수익·손실
+- **정보 자산**: 비밀번호·토큰·API 키·개인키, 실제 서버 IP·내부 호스트·사내 URL, 회사·고객사 이름과 내부 시스템 이름, 고객 데이터
+- **흔적**: 사진 위치(EXIF GPS), 스크린샷 속 이름·메일·탭 제목·북마크·알림
+
+쓰는 법
+- 값이 필요한 예시는 자리표시로: `user@example.com`, `192.0.2.10`, `<your-password>`, `<회사 이름>`
+- 이미지는 넣기 전에 직접 열어 화면 구석까지 본다
+- 글을 쓰거나 고친 뒤 `python3 .githooks/check-sensitive.py <파일>` 로 검사한다. 차단이 나오면 커밋하지 않고 고친다
+- 오탐 표시 `sensitive-ok` 는 Claude 가 넣지 않는다. 사용자가 확인하고 넣는다
+
+자동 검사
+- `.githooks/pre-commit` 이 커밋할 때 발행 대상 파일의 **추가된 줄**을 검사해 막는다 (`_config.yml` `exclude` 경로·dot 파일은 제외)
+- 새로 clone 하면 한 번 켠다: `git config core.hooksPath .githooks`
+- 개인 금칙어(실명, 회사·고객 이름)는 `.sensitive-terms.local` 에 한 줄에 하나 (gitignore, 커밋하지 않음)
+- 기존 글 점검: `python3 .githooks/check-sensitive.py --all`
 
 ## ⚠️ Three.js 갤러리 — 빌드 결과물을 커밋해야 함
 

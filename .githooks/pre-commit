@@ -1,0 +1,4 @@
+#!/bin/sh
+# 공개 블로그에 민감정보가 올라가지 않게 커밋 전에 검사한다 (.githooks/check-sensitive.py).
+# 이 폴더를 쓰려면 저장소마다 한 번: git config core.hooksPath .githooks
+exec python3 "$(git rev-parse --show-toplevel)/.githooks/check-sensitive.py"

@@ -14,3 +14,6 @@ threejs-keyframes/node_modules
 # dev-studio
 docs/data/*.tmp-*
 .studio/logs/
+
+# 민감정보 검사 개인 금칙어 (커밋하지 않음)
+.sensitive-terms.local

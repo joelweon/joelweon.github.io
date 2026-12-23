@@ -6,7 +6,7 @@ GitHub Pages가 서버에서 Jekyll로 빌드하는 정적 개인 블로그다. 
 ## 구조도
 ```mermaid
 flowchart LR
-  dev["작성자 PC"] -->|"git push master"| gh["GitHub Pages (Jekyll 빌드)"]
+  dev["작성자 PC"] -->|"git push main"| gh["GitHub Pages (Jekyll 빌드)"]
   subgraph repo["저장소"]
     posts["_posts 글 171개"]
     tpl["_layouts · _includes"]
@@ -38,7 +38,7 @@ flowchart LR
 ## 주요 흐름
 ### 글 발행
 1. `_posts/YYYY-MM-DD-이름.md` 작성 (front matter: `layout: post`, `title`, `section`, `tags`)
-2. `master` 에 push → GitHub Pages 가 Jekyll 빌드 (`.github/workflows` 없음, 클래식 빌드)
+2. `main` 에 push → GitHub Pages 가 Jekyll 빌드 (`.github/workflows` 없음, 클래식 빌드)
 3. 주소는 기본 규칙 `/:categories/:year/:month/:day/:title.html`. `category` 를 쓰지 않아 `/YYYY/MM/DD/이름.html`
 
 ### 아카이브 주제 필터
@@ -64,7 +64,7 @@ flowchart LR
 | CDN (cdnjs·maxcdn·rawgit) | Skeleton, Font Awesome, devicon CSS | `_includes/head.html` |
 
 ## 실행·배포
-- 배포: `master` push → GitHub Pages 클래식 Jekyll 빌드. CI 워크플로 없음
+- 배포: `main` push → GitHub Pages 클래식 Jekyll 빌드. CI 워크플로 없음
 - 갤러리 개발: `cd threejs-keyframes && pnpm dev` (http://localhost:5173), 배포본 확인 `pnpm build && pnpm preview`
 - 블로그 전체 로컬 실행: Ruby/Jekyll 미설치 (EL-2~4 에서 정함)
 
