@@ -772,6 +772,34 @@
         "_config.yml",
         "_includes/seo.html"
       ]
+    },
+    {
+      "id": "W-17",
+      "date": "2026-12-24",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "네이버 제출용 RSS 2.0 피드 추가",
+      "summary": "Atom 형식인 feed.xml 과 별도로 RSS 2.0 형식의 rss.xml 을 만들었다.",
+      "cause": "네이버 서치어드바이저가 /feed.xml 을 올바르지 않은 RSS 라고 거절했다. Atom 형식이거나 http 로 등록된 사이트에서 제출한 것이 원인으로 의심되며 확정하지 못했다",
+      "result": "1) `/rss.xml` 에 최근 글 20개를 300자 요약으로 넣음 (18KB)\n2) 기존 `/feed.xml` 은 그대로 둠",
+      "tests": [
+        {
+          "cmd": "docker run jekyll/jekyll:pages jekyll build 뒤 rss.xml 파싱",
+          "result": "RSS 2.0, 글 20개, 날짜·https 주소 정상",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py rss.xml",
+          "result": "차단 없음",
+          "ok": true
+        },
+        "네이버 제출 확인은 실행 안 함: 사용자 계정에서 해야 함"
+      ],
+      "files": [
+        "rss.xml",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ]
     }
   ]
 }

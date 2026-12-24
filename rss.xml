@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment %} 네이버 제출용 RSS 2.0. jekyll-feed 가 만드는 /feed.xml 은 Atom 형식이다 {% endcomment %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.title | xml_escape }}</title>
+    <link>{{ "/" | absolute_url }}</link>
+    <description>{{ site.description | xml_escape }}</description>
+    <language>ko</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <atom:link href="{{ "/rss.xml" | absolute_url }}" rel="self" type="application/rss+xml" />
+{%- for post in site.posts limit: 20 %}
+{%- assign desc = post.description | default: post.excerpt | strip_html | normalize_whitespace | strip | truncate: 300 %}
+    <item>
+      <title>{{ post.title | strip_html | xml_escape }}</title>
+      <link>{{ post.url | absolute_url | xml_escape }}</link>
+      <guid isPermaLink="true">{{ post.url | absolute_url | xml_escape }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <description>{{ desc | xml_escape }}</description>
+    </item>
+{%- endfor %}
+  </channel>
+</rss>

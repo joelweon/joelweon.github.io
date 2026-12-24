@@ -61,7 +61,7 @@ flowchart LR
 | Google Analytics (UA) | 방문 분석 | `_layouts/page.html` |
 | Google AdSense | 광고 | `_layouts/page.html`, `ads.txt` |
 | Channel.io | 채팅 위젯 | `_layouts/page.html` |
-| 검색엔진·RSS | 사이트맵·robots.txt·RSS 는 `jekyll-sitemap`·`jekyll-feed`, 제목·설명·공유 미리보기는 직접 만든 태그 | `_config.yml`, `_includes/seo.html` |
+| 검색엔진·RSS | 사이트맵·robots.txt·RSS 는 `jekyll-sitemap`·`jekyll-feed`(Atom), 네이버 제출용 RSS 2.0 은 `rss.xml`, 제목·설명·공유 미리보기는 직접 만든 태그 | `_config.yml`, `_includes/seo.html` |
 | CDN (jsDelivr) | particles.js, devicon CSS (홈) | `index.html` |
 
 ## 실행·배포
