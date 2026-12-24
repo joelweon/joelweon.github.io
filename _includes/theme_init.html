@@ -1,0 +1,40 @@
+{% comment %}
+  테마 정하기. 화면이 그려지기 전에 실행돼야 깜빡이지 않으므로 head 의 CSS 앞에 인라인으로 둔다.
+  html[data-theme] = 실제 색 (light | dark), html[data-theme-choice] = 고른 값 (system | light | dark).
+  자바스크립트가 없으면 어두운 테마로 보인다.
+{% endcomment %}
+<script>
+(function () {
+  var KEY = 'theme';
+  var root = document.documentElement;
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function saved() {
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) {}
+    return v === 'light' || v === 'dark' ? v : 'system';
+  }
+  function apply(choice) {
+    root.setAttribute('data-theme-choice', choice);
+    root.setAttribute('data-theme', choice === 'system' ? (systemDark.matches ? 'dark' : 'light') : choice);
+    document.dispatchEvent(new Event('themechange'));
+  }
+
+  window.setTheme = function (choice) {
+    try {
+      if (choice === 'system') localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, choice);
+    } catch (e) {}
+    apply(choice);
+  };
+
+  apply(saved());
+  // 저장이 막힌 브라우저에서도 지금 고른 값을 지키려고 저장값이 아니라 화면의 값을 본다
+  if (systemDark.addEventListener) systemDark.addEventListener('change', function () {
+    apply(root.getAttribute('data-theme-choice'));
+  });
+  // 뒤로 가기로 되살아난 화면과 다른 탭에도 바뀐 테마를 맞춘다
+  window.addEventListener('pageshow', function (e) { if (e.persisted) apply(saved()); });
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) apply(saved()); });
+})();
+</script>

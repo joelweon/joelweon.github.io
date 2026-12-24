@@ -181,7 +181,7 @@
       "key": "EL-5",
       "type": "버그",
       "sprint": "S1",
-      "status": "검토",
+      "status": "완료",
       "priority": "최상",
       "points": 2,
       "epic": "E1",
@@ -193,14 +193,30 @@
       ],
       "criteria": [
         "`head -c 60 assets/js/jquery.min.js` 에 `v3.7.1` 이 보인다",
-        "`head -c 80 assets/js/bootstrap.min.js` 에 `v3.4.1` 이 보인다",
-        "로컬 `jekyll serve` 에서 콘솔 오류 없이 헤더·스크롤이 동작한다"
+        "`assets/js/bootstrap.min.js` 가 없고 `_includes/footer.html` 이 부르지 않는다",
+        "Jekyll 로 빌드한 홈에서 콘솔 오류 없이 헤더·스크롤이 동작한다",
+        "라이브 사이트에 반영돼 있다"
       ],
       "reporter": "claude",
       "created": "2026-12-15T08:55:15.059Z",
-      "updated": "2026-12-16T05:58:29.307Z",
+      "updated": "2026-12-24T05:08:55.182Z",
       "worklog": [
-        "W-08"
+        "W-08",
+        "W-12"
+      ],
+      "comments": [
+        {
+          "id": "my13ni6kf357",
+          "author": "claude",
+          "body": "**추가 점검에서 나온 것을 고쳤다 (커밋 대기)**\n\n- jQuery 3.7.1·Bootstrap 3.4.1 은 push 해서 라이브에 반영됐다\n- Bootstrap JS 는 3.4.1 에도 XSS 권고 2건이 남고 쓰는 곳이 없어 파일째 뺐다. 그래서 완료 기준 2번을 바꿨다\n- `RDPWrap-v1.6.2.zip`(exe 포함, 링크 없음)을 지웠다\n- devicon 주소를 jsDelivr `v2.17.0` 으로 고정했다\n\n테스트\n- Docker Jekyll 빌드 성공, 빌드한 홈에서 페이지 오류 0\n\n남은 일\n- EL-5 브랜치 커밋 → Merge → push",
+          "created": "2026-12-24T05:06:51.212Z"
+        },
+        {
+          "id": "my13q5u688d1",
+          "author": "claude",
+          "body": "원인: 방문자에게 XSS 취약점이 있는 jQuery 3.2.1·Bootstrap 3.3.7 이 내려가고 있었다.\n\n결과\n- jQuery 3.7.1, Bootstrap CSS 3.4.1 로 라이브 반영\n- 쓰지 않는 Bootstrap JS 제거: `_includes/footer.html`\n- 링크 없이 공개돼 있던 `RDPWrap-v1.6.2.zip`(exe 포함) 삭제\n- devicon 을 jsDelivr `v2.17.0` 으로 고정: `_includes/head.html`\n\n효과\n- 방문자가 알려진 취약 버전의 JS 를 받지 않는다\n- 외부 CSS 가 예고 없이 바뀌지 않는다\n\n테스트\n- Docker `jekyll build` → 성공\n- 라이브 홈 headless 브라우저 → 페이지 오류 0, 4xx 0, 스크롤·메뉴 정상\n- `curl` 로 지운 두 파일 → 404\n\n남은 일\n- 광고·분석·채널톡은 차단하고 확인해 함께 보지 못했다\n- 개발 도구 취약점은 EL-15(Vite), EL-6(gulp)",
+          "created": "2026-12-24T05:08:55.182Z"
+        }
       ]
     },
     {
@@ -515,7 +531,135 @@
       ],
       "reporter": "claude",
       "created": "2026-12-16T05:36:43.196Z",
-      "updated": "2026-12-16T05:36:43.196Z"
+      "updated": "2026-12-24T05:06:51.268Z",
+      "comments": [
+        {
+          "id": "my13ni8447c7",
+          "author": "claude",
+          "body": "**2026-12-16 공개된 치명적 취약점이 추가됐다** (CVE-2026-140097, GHSA-p4f5-76q4-ffq7)\n\n- Vite 개발 서버를 네트워크에 열면 원격 코드 실행이 가능하다. 지금 설정은 열지 않는다\n- 5.4 에는 패치가 없어 6.4.6 이상으로 올려야 한다\n- 고칠 때까지 `pnpm dev --host` 를 쓰지 않는다\n- 우선순위를 `낮음` 에서 올리는 것을 권한다",
+          "created": "2026-12-24T05:06:51.268Z"
+        }
+      ]
+    },
+    {
+      "key": "EL-16",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "아카이브 다크 테마 디자인 다듬기",
+      "desc": "아카이브가 순검정 배경에 어두운 빨강 제목이라 글자가 잘 안 읽히고 훑어보기 어렵다. 색·간격·목록 모양을 다듬는다.\n\n**하는 것**\n- 아카이브 화면의 어두운 색, 간격, 목록 모양\n- 주제 필터를 눌러도 다른 주제 글이 남아 있는 버그\n\n**범위 밖**\n- 글 본문·태그 화면의 디자인\n- 밝은 테마, 테마 전환 버튼",
+      "labels": [
+        "archive",
+        "design"
+      ],
+      "criteria": [
+        "Jekyll 빌드가 성공하고 아카이브에 모든 글이 나온다",
+        "데스크톱·모바일 폭에서 가로 넘침 없이 보인다",
+        "본문·보조 글자 명암비가 4.5:1 이상",
+        "주제 필터가 그대로 동작한다",
+        "글 본문·태그 화면 모양이 바뀌지 않는다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-24T01:09:18.797Z",
+      "updated": "2026-12-24T04:21:59.767Z",
+      "worklog": [
+        "W-09"
+      ],
+      "comments": [
+        {
+          "id": "my0v8f014433",
+          "author": "claude",
+          "body": "원인: 순검정 배경에 어두운 빨강 제목이라 읽기 어려웠고, 주제 필터를 눌러도 다른 주제 글이 남았다\n\n결과\n- 배경을 짙은 회색으로, 제목을 밝은 회색으로, 강조색을 산호색 하나로 바꿈\n- 줄 전체를 누를 수 있고 마우스를 올리면 강조됨\n- 주제 필터가 다른 주제 글을 실제로 숨김\n- `assets/css/style.css`, `_layouts/page.html`, `archive.html`\n\n효과\n- 제목과 날짜가 잘 읽히고, 주제로 글을 골라 볼 수 있음\n\n테스트\n- Docker `jekyll/jekyll:pages` 빌드 → 성공, 글 174개\n- Chromium 폭 360px 에서 필터 9개 → 글 수 모두 일치, 가로 넘침 없음\n- 글 본문·태그 화면 전후 스크린샷 → 같음\n- 명암비 → 최저 6.2:1\n\n남은 일\n- 커밋·push 전이라 라이브에는 아직 반영 안 됨\n- `section: ai` 가 `_data/sections.yml` 에 없어 글 2개가 주제 필터에 안 나옴 → 추가할지 사용자 확인",
+          "created": "2026-12-24T01:11:10.321Z"
+        },
+        {
+          "id": "my121tg89d40",
+          "author": "claude",
+          "body": "원인: 글 2개의 `section: ai` 가 주제 목록에 없어 필터에 나오지 않았다\n\n결과\n- `_data/sections.yml` 에 AI 주제 추가 (기타 앞)\n\n효과\n- AI 글도 주제로 모아 볼 수 있음\n\n테스트\n- Docker Jekyll 빌드 후 주제별 버튼 숫자와 글 수 비교\n\n남은 일\n- 커밋·push 전",
+          "created": "2026-12-24T04:21:59.767Z"
+        }
+      ]
+    },
+    {
+      "key": "EL-17",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "글 본문·태그 화면을 아카이브 다크 테마 색으로 맞추기",
+      "desc": "아카이브만 새 색이고 글 본문·태그 화면은 순검정이라 화면을 옮길 때 톤이 어긋난다. 배경·글자·링크·코드·표 색을 아카이브와 맞춘다.\n\n**범위 밖**\n- 홈 화면, 밝은 테마",
+      "labels": [
+        "design"
+      ],
+      "criteria": [
+        "글 본문·태그·아카이브 배경이 모두 #111215",
+        "본문·링크·코드 글자 명암비 4.5:1 이상",
+        "코드·표·인용이 있는 글을 화면으로 확인",
+        "아카이브 모양이 바뀌지 않는다"
+      ],
+      "blockedBy": [
+        "EL-16"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-24T04:27:36.012Z",
+      "updated": "2026-12-24T04:28:42.102Z",
+      "worklog": [
+        "W-10"
+      ],
+      "comments": [
+        {
+          "id": "my12afvwd196",
+          "author": "claude",
+          "body": "원인: 아카이브만 새 색이고 글·태그 화면은 순검정이라 톤이 어긋났다\n\n결과\n- 글 본문·태그·아카이브가 같은 배경 `#111215` 과 같은 글자·링크 색을 씀\n- 코드 블록·표·인용·구분선도 맞춤, 코드 주석은 읽히는 회색으로\n- 안 보이던 태그 화면 제목을 밝게 함\n- `assets/css/style.css`, `_layouts/page.html`\n\n효과\n- 화면을 옮겨도 톤이 같고, 색을 한곳에서 바꿀 수 있음\n\n테스트\n- Docker Jekyll 서버 + Chromium 으로 아카이브·태그·글 5개 화면 확인\n- 명암비 계산 → 최저 4.9:1\n\n남은 일\n- 커밋·push 전이라 라이브에는 아직 반영 안 됨",
+          "created": "2026-12-24T04:28:42.092Z"
+        }
+      ]
+    },
+    {
+      "key": "EL-18",
+      "type": "스토리",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "시스템 설정을 따르는 밝은·어두운 테마와 전환 버튼",
+      "desc": "블로그가 늘 어두워 밝은 화면을 원하는 사람이 읽기 불편하다. 기본은 PC·휴대폰 테마 설정을 따르고, 직접 바꿀 수 있게 한다.\n\n**하는 것**\n- 상단 메뉴에 시스템 → 밝게 → 어둡게 버튼, 고른 값 기억\n- 밝은 테마 색 (코드 강조색, 굵은 글씨 포함)\n- 화면이 그려지기 전에 테마를 정해 깜빡임 방지\n\n**범위 밖**\n- 홈 화면",
+      "labels": [
+        "design"
+      ],
+      "criteria": [
+        "저장값이 없으면 시스템 테마를 따르고, 보는 중 바뀌면 바로 반영",
+        "버튼으로 시스템·밝게·어둡게가 순서대로 바뀌고 새로고침·화면 이동 뒤에도 유지",
+        "밝은 테마의 글자·링크·코드 명암비 4.5:1 이상",
+        "어두운 테마 모양이 EL-17 과 같다 (버튼 제외)",
+        "폭 360px 에서 상단 메뉴가 겹치지 않는다"
+      ],
+      "blockedBy": [
+        "EL-17"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-24T04:38:01.028Z",
+      "updated": "2026-12-24T04:39:21.373Z",
+      "worklog": [
+        "W-11"
+      ],
+      "comments": [
+        {
+          "id": "my12o55hb86d",
+          "author": "claude",
+          "body": "원인: 블로그가 늘 어두워 밝은 화면을 원하는 사람이 고를 수 없었다\n\n결과\n- 기본은 PC·휴대폰 테마를 따르고, 보는 중 바뀌면 바로 반영\n- 상단 메뉴에 시스템 → 밝게 → 어둡게 버튼, 고른 값은 브라우저에 저장\n- 밝은 테마 색과 코드 강조색 추가\n- `_includes/theme_init.html`, `_includes/theme_toggle.html`, `_layouts/page.html`, `assets/css/style.css`\n\n효과\n- 읽는 사람이 자기 환경에 맞는 화면으로 볼 수 있음\n\n테스트\n- Playwright 로 버튼·새로고침·화면 이동·다른 탭·시스템 변경 → 모두 기대대로\n- 176개 화면 × 두 테마 명암비 → 4.5 미만 0건\n- 폭 360px → 겹침·가로 넘침 없음\n\n남은 일\n- 커밋·push 전이라 라이브에는 아직 반영 안 됨\n- 홈 화면은 범위 밖 (별도 디자인)",
+          "created": "2026-12-24T04:39:21.365Z"
+        }
+      ]
     }
   ]
 }

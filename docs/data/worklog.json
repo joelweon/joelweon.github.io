@@ -401,6 +401,171 @@
         "assets/css/bootstrap.min.css",
         "assets/css/bootstrap.min.css.map"
       ]
+    },
+    {
+      "id": "W-09",
+      "date": "2026-12-24",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "아카이브 다크 테마 다듬기와 주제 필터 버그 수정",
+      "summary": "아카이브 색·간격·목록 모양을 바꾸고 필터가 글을 숨기지 못하던 문제를 고쳤다",
+      "cause": "- 순검정 배경에 어두운 빨강 제목이라 읽기 어려웠다\n- li 의 display:flex 가 hidden 속성을 덮어 주제 필터를 눌러도 다른 주제 글이 남았다 (EL-9 의 jsdom 확인으로는 안 잡힘)",
+      "result": "- 배경 #111215, 제목 밝은 회색, 강조색은 밝은 산호색 하나로 정리\n- 줄 전체를 누를 수 있고 마우스를 올리면 강조\n- 숨긴 글에 display:none 을 주어 필터가 동작\n- body_class 로 아카이브에만 적용",
+      "tests": [
+        {
+          "cmd": "docker jekyll/jekyll:pages 로 jekyll build --future",
+          "result": "성공, 글 174개",
+          "ok": true
+        },
+        {
+          "cmd": "Chromium 에서 필터 버튼 9개를 눌러 보이는 글 세기 (폭 360px)",
+          "result": "모두 버튼 숫자와 같음, 다른 주제 글 0, 가로 넘침 없음",
+          "ok": true
+        },
+        {
+          "cmd": "글 본문·태그 화면 수정 전후 스크린샷 cmp",
+          "result": "같음",
+          "ok": true
+        },
+        {
+          "cmd": "명암비 계산",
+          "result": "최저 6.2:1",
+          "ok": true
+        }
+      ],
+      "files": [
+        "assets/css/style.css",
+        "_layouts/page.html",
+        "archive.html",
+        "_data/sections.yml"
+      ],
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "W-10",
+      "date": "2026-12-24",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "글 본문·태그 화면을 아카이브 다크 테마 색으로 통일",
+      "summary": "색을 body 의 CSS 변수로 모아 글·태그·아카이브가 같은 색을 쓴다",
+      "cause": "아카이브만 새 색이고 글·태그 화면은 순검정이라 화면을 옮길 때 톤이 어긋났다",
+      "result": "- 배경·글자·링크·코드·표·인용·구분선 색을 공통 변수로 통일\n- 코드 주석을 보라색(명암비 3.0)에서 회색(6.2)으로 바꿈\n- 배경에 묻히던 태그 화면 제목을 밝게 바꿈\n- 아카이브 전용 body_class 는 필요 없어져 제거",
+      "tests": [
+        {
+          "cmd": "Docker Jekyll 서버 + Chromium 스크린샷 (아카이브, 태그, 글 5개)",
+          "result": "색 적용 확인",
+          "ok": true
+        },
+        {
+          "cmd": "명암비 계산 (링크·코드·주석)",
+          "result": "최저 4.9:1",
+          "ok": true
+        }
+      ],
+      "files": [
+        "assets/css/style.css",
+        "_layouts/page.html"
+      ]
+    },
+    {
+      "id": "W-11",
+      "date": "2026-12-24",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "시스템 설정을 따르는 밝은·어두운 테마와 전환 버튼",
+      "summary": "기본은 시스템 테마, 상단 버튼으로 시스템·밝게·어둡게를 고르고 기억한다",
+      "cause": "블로그가 늘 어두워 밝은 화면을 원하는 사람이 고를 수 없었다",
+      "result": "- 상단 메뉴에 3단계 전환 버튼 (글·태그·아카이브, 홈 제외)\n- 고른 값은 브라우저 localStorage 의 theme 에 저장, 시스템이면 지움\n- 밝은 테마 색과 코드 강조색 추가\n- head 에서 CSS 앞에 테마를 정해 깜빡임 방지\n- 자바스크립트가 없으면 어두운 테마로 보임",
+      "tests": [
+        {
+          "cmd": "Playwright: 버튼 3단계, 새로고침, 화면 이동, 다른 탭, 시스템 테마 실시간 변경",
+          "result": "모두 기대대로",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright: 176개 화면 × 두 테마에서 글자 명암비 4.5 미만 찾기",
+          "result": "0건",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright: 폭 360px 상단 메뉴",
+          "result": "겹침·가로 넘침 없음",
+          "ok": true
+        }
+      ],
+      "options": [
+        {
+          "name": "시스템 설정을 기본으로, 3단계 버튼",
+          "chosen": true,
+          "pros": [
+            "방문자 환경에 맞음",
+            "고른 뒤에도 기본값으로 돌아갈 수 있음"
+          ],
+          "cons": [
+            "밝은 테마 사용자에게는 첫인상이 바뀜"
+          ]
+        },
+        {
+          "name": "어두운 테마를 기본으로, 버튼만",
+          "chosen": false,
+          "pros": [
+            "지금의 어두운 인상 유지"
+          ],
+          "cons": [
+            "시스템 설정을 무시함"
+          ]
+        }
+      ],
+      "reason": "블로그의 어두운 인상보다 읽는 사람의 환경에 맞추는 것을 더 중요하게 봤다",
+      "files": [
+        "_includes/theme_init.html",
+        "_includes/theme_toggle.html",
+        "_layouts/page.html",
+        "assets/css/style.css"
+      ]
+    },
+    {
+      "id": "W-12",
+      "date": "2026-12-24",
+      "epic": "E1",
+      "category": "버그",
+      "status": "완료",
+      "title": "안 쓰는 Bootstrap JS·공개 exe 압축 제거, devicon 버전 고정",
+      "summary": "EL-5 갱신분을 라이브에 올리고, 다시 점검해 나온 방문자 쪽 보안 문제 3건을 고쳐 라이브에 반영했다.",
+      "cause": "1) EL-5 갱신이 push 되지 않아 라이브가 아직 jQuery 3.2.1·Bootstrap 3.3.7 이었다\n2) Bootstrap JS 3.4.1 에도 XSS 권고 2건이 남아 있고 3.x 패치는 없다\n3) exe 가 든 RDPWrap-v1.6.2.zip 이 링크 없이 공개돼 있었다\n4) devicon CSS 가 종료된 rawgit 주소로 master 를 따라갔다",
+      "result": "1) main 커밋 2개 push, 라이브 반영 확인\n2) assets/js/bootstrap.min.js 와 footer 의 script 줄 제거 (쓰는 곳 없음, CSS 는 유지)\n3) assets/files/RDPWrap-v1.6.2.zip 삭제 (글이 링크한 rdpwrap.zip 은 유지)\n4) devicon 을 jsDelivr v2.17.0 으로 고정\n5) 2~4 는 커밋 ab2850e, main 머지 81d33f9 로 push 해 라이브에 반영",
+      "tests": [
+        {
+          "cmd": "curl https://joelweon.github.io/assets/js/{jquery,bootstrap}.min.js",
+          "result": "v3.7.1, v3.4.1",
+          "ok": true
+        },
+        {
+          "cmd": "docker run jekyll/jekyll:pages jekyll build",
+          "result": "성공. 결과물에 bootstrap.min.js·rawgit·RDPWrap-v1.6.2.zip 참조 없음",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 로 빌드한 홈 열기·스크롤·메뉴 토글",
+          "result": "페이지 오류 0, 4xx 0, nav 색 전환·메뉴·아이콘 9개가 라이브와 같음 (광고·분석·채널톡은 차단하고 확인)",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 로 라이브 홈 열기, curl 로 지운 파일 확인",
+          "result": "페이지 오류 0, 4xx 0. bootstrap.min.js·RDPWrap-v1.6.2.zip 은 404",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_includes/footer.html",
+        "_includes/head.html",
+        "assets/js/bootstrap.min.js",
+        "assets/files/RDPWrap-v1.6.2.zip"
+      ],
+      "updated": "2026-12-24"
     }
   ]
 }

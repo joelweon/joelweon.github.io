@@ -1,52 +1,119 @@
-body {background-color: black;color: white}
-h1, h2, h3, h4, h5, h6 {
-    color: white;
+/* 테마 공통: 글 본문·태그·아카이브 (page.html 을 쓰는 모든 화면). 색은 여기서만 정한다.
+   html[data-theme] 은 _includes/theme_init.html 이 시스템 설정이나 고른 값으로 넣는다. */
+:root {
+    --bg: #111215; --surface: #1b1d22; --line: #2a2d34;
+    --text: #e6e7ea; --strong: #fff; --muted: #9a9da6; --accent: #f2807d; --code: #ff79c6;
+    color-scheme: dark;
 }
-code, pre {
-    background-color: #191919;
+:root[data-theme="light"] {
+    --bg: #fbfbfc; --surface: #eff0f3; --line: #d9dbe1;
+    --text: #1f2126; --strong: #0c0d10; --muted: #5d616b; --accent: #b3302d; --code: #a8246b;
+    color-scheme: light;
 }
-code {
-    color: #ff79c6;
+body { color: var(--text); background-color: var(--bg); }
+strong { color: var(--strong) !important; } /* syntax2.css 의 흰색 고정을 덮는다 */
+h1, h2, h3, h4, h5, h6,
+.theme-base-08 .post-title,
+.page-title { color: var(--text); }
+.theme-base-08 .container a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.masthead { border-bottom-color: var(--line); }
+.masthead-title small { color: var(--muted); margin-left: .5rem; }
+.masthead-title a:hover { text-decoration: none; }
+.masthead-title a:hover small,
+.masthead-title a[aria-current] small { color: var(--text); }
+
+/* 테마 전환 버튼 */
+.masthead .container { position: relative; }
+.theme-toggle {
+    position: absolute; top: 50%; right: 1rem; transform: translateY(-50%);
+    display: flex; align-items: center; gap: .4rem; padding: .35rem .6rem;
+    font: inherit; font-size: .8rem; line-height: 1.2; cursor: pointer;
+    color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px;
 }
-tbody tr:nth-child(odd) td, tbody tr:nth-child(odd) th {
-    background-color: #483737;
-}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--text); border-color: var(--muted); }
+.theme-toggle [data-icon] { display: none; }
+[data-theme-choice="system"] [data-icon="system"],
+[data-theme-choice="light"] [data-icon="light"],
+[data-theme-choice="dark"] [data-icon="dark"] { display: inline; }
+@media (max-width: 38em) { .theme-toggle { padding: .5rem; } .theme-toggle span { display: none; } }
+
+/* 글 본문 */
+code, pre { background-color: var(--surface); }
+code { color: var(--code); }
+.highlight .c, .highlight .c1, .highlight .cm { color: var(--muted) !important; font-style: italic; } /* syntax2.css 의 보라색 주석은 어두워 안 읽힌다 */
+/* 밝은 테마의 코드 강조색. syntax2.css 는 어두운 배경용이고 !important 라 여기서도 붙인다 */
+[data-theme="light"] .highlight .k,
+[data-theme="light"] .highlight .kn,
+[data-theme="light"] .highlight .o { color: #a63c00 !important; }
+[data-theme="light"] .highlight .s,
+[data-theme="light"] .highlight .nt { color: #7a5200 !important; }
+[data-theme="light"] .highlight .n,
+[data-theme="light"] .highlight .si { color: #176b6b !important; }
+[data-theme="light"] .highlight .nf,
+[data-theme="light"] .highlight .nn { color: var(--text) !important; }
+blockquote { color: var(--muted); border-left-color: var(--line); }
+hr { border-top-color: var(--line); border-bottom: 0; }
+abbr { color: var(--muted); }
+table, td, th { border-color: var(--line); }
+tbody tr:nth-child(odd) td, tbody tr:nth-child(odd) th { background-color: var(--surface); }
+.post-date, .related-posts li small { color: var(--muted); }
+.related { border-top-color: var(--line); }
+
+/* 태그 (tags.html) */
+#archives .archive-group { border-color: var(--line); }
 
 /* 아카이브 (archive.html): 연도별 묶음 + 주제 필터 */
-.archive-head h1 { margin-bottom: .25rem; }
-.archive-head p { color: rgba(255,255,255,.6); font-size: .9rem; }
-.archive-filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 2rem; }
+.archive-head h1 { margin: 0 0 .25rem; font-weight: 700; color: var(--text); }
+.archive-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+.archive-filter { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 3rem; }
 .archive-filter button {
     font: inherit; font-size: .85rem; line-height: 1.2;
-    padding: .35rem .75rem; border-radius: 999px; cursor: pointer;
-    color: rgba(255,255,255,.85); background: transparent;
-    border: 1px solid rgba(255,255,255,.3);
+    padding: .45rem .8rem; border-radius: 999px; cursor: pointer;
+    color: var(--text); background: var(--surface); border: 1px solid transparent;
+    transition: border-color .15s, background-color .15s;
 }
-.archive-filter button span { color: rgba(255,255,255,.5); margin-left: .2rem; }
-.archive-filter button:hover { border-color: rgba(255,255,255,.7); }
-.archive-filter button[aria-pressed="true"] { color: #000; background: #fff; border-color: #fff; }
-.archive-filter button[aria-pressed="true"] span { color: rgba(0,0,0,.55); }
-.archive-year { margin-bottom: 1.5rem; }
+.archive-filter button span { color: var(--muted); margin-left: .25rem; font-variant-numeric: tabular-nums; }
+.archive-filter button:hover { border-color: var(--muted); }
+.archive-filter button[aria-pressed="true"] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.archive-filter button[aria-pressed="true"] span { color: inherit; }
+
+.archive-year { margin-bottom: 2.5rem; }
 .archive-year > summary {
     display: flex; align-items: baseline; gap: .6rem; cursor: pointer;
-    list-style: none; padding-bottom: .3rem; margin-bottom: .5rem;
-    border-bottom: 1px solid rgba(255,255,255,.2);
+    list-style: none; padding-bottom: .5rem; margin-bottom: .5rem;
+    border-bottom: 1px solid var(--line);
 }
 .archive-year > summary::-webkit-details-marker { display: none; }
-.archive-year > summary::before { content: "▸"; color: rgba(255,255,255,.5); transition: transform .15s; }
-.archive-year[open] > summary::before { transform: rotate(90deg); }
-.archive-year h2 { margin: 0; font-size: 1.4rem; }
-.archive-count { color: rgba(255,255,255,.5); font-size: .9rem; }
-.archive-year ul { list-style: none; margin: 0; padding: 0; }
-.archive-year li { display: flex; align-items: baseline; gap: .8rem; padding: .3rem 0; }
+.archive-year > summary::after {
+    content: ""; width: .4rem; height: .4rem; margin: 0 .3rem 0 auto; align-self: center;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg); transition: transform .15s;
+}
+.archive-year[open] > summary::after { transform: rotate(45deg); }
+.archive-year > summary:hover::after { border-color: var(--text); }
+.archive-year h2 { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.archive-count { color: var(--muted); font-size: .85rem; }
+
+.archive-year ul { list-style: none; margin: 0 -.75rem; padding: 0; }
+.archive-year li {
+    position: relative; display: flex; align-items: baseline; gap: 1rem;
+    padding: .5rem .75rem; border-radius: .4rem; line-height: 1.45;
+}
+/* 위 display: flex 가 hidden 속성을 덮어쓰지 않게 한다 (주제 필터가 hidden 으로 숨긴다) */
+.archive-year li[hidden] { display: none; }
+.archive-year li:hover { background: var(--surface); }
 .archive-year li time {
-    flex: none; width: 3rem; color: rgba(255,255,255,.5);
+    flex: none; width: 2.75rem; color: var(--muted);
     font-size: .85rem; font-variant-numeric: tabular-nums;
 }
-.archive-year li a { flex: 1 1 auto; min-width: 0; }
-.archive-label {
-    flex: none; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px;
-    color: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.2);
-}
+.theme-base-08 .archive-year li a { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; color: var(--text); }
+.archive-year li a::after { content: ""; position: absolute; inset: 0; } /* 줄 전체를 누를 수 있게 */
+.theme-base-08 .archive-year li:hover a { color: var(--accent); text-decoration: none; }
+.archive-label { flex: none; font-size: .8rem; color: var(--muted); }
 .archive.is-filtered .archive-label { display: none; }
-@media (max-width: 30em) { .archive-label { display: none; } }
+@media (max-width: 38em) { .archive-label { display: none; } }
+@media (prefers-reduced-motion: reduce) { .archive * { transition: none !important; } }
