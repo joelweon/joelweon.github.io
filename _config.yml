@@ -19,6 +19,7 @@ exclude: ['package.json', 'pnpm-lock.yaml', 'src' , 'node_modules', 'threejs-key
 
 # 검색엔진 소유 확인 (공개되는 값). _includes/seo.html 이 메인에 넣는다. 지우면 확인이 풀린다
 google_site_verification: YOS-0eM3smoVVcK6R4mC3w8O-BlZVq7H_5J7A0OfmH8
+naver_site_verification: c09ed3cb3d27eb62ac9db14d1e51247d1d7e94f5
 
 # 검색엔진·RSS (GitHub Pages 기본 지원). 제목·설명·공유 미리보기는 _includes/seo.html
 plugins:
