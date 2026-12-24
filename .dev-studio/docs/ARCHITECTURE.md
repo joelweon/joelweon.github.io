@@ -27,7 +27,7 @@ flowchart LR
 ## 구성요소
 | 구성요소 | 위치 | 역할 | 주요 기술 |
 |---|---|---|---|
-| 홈 | `index.html` → `_layouts/default.html`, `_includes/` | 헤더·About·Project(인라인 갤러리) 한 페이지 | Jekyll, Bootstrap 3, Skeleton |
+| 홈 | `index.html` → `_layouts/page.html`, `_includes/home_nav.html`, `assets/js/home.js` | 첫 화면(파티클)·최근 글 5개·About·Project(Chrome 확장 카드 2장, 인라인 갤러리) 한 페이지 | Jekyll, particles.js |
 | 글 | `_posts/`, `_layouts/post.html` → `page.html` | 기술 글. front matter 에 `title`·`tags`·`section` | Jekyll(kramdown) |
 | 아카이브 | `archive.html`, `_data/sections.yml` | 연도별 묶음 + 주제(`section`) 필터 | Liquid, 바닐라 JS |
 | 태그 | `tags.html` | 태그 구름과 태그별 글 목록 | Liquid |
@@ -46,7 +46,7 @@ flowchart LR
 2. 버튼을 누르면 인라인 스크립트가 `li[data-section]` 을 숨기고 연도별 글 수를 다시 센다. 주소에 `#<key>` 가 남는다
 
 ### 홈 인라인 갤러리
-1. `_includes/projects.html` 의 `#threejs-gallery` 컨테이너와 `<script type="module" src="/threejs/embed.js">`
+1. `index.html` 의 `#threejs-gallery` 컨테이너와 `<script type="module" src="/threejs/embed.js">`
 2. `embed.js` 가 컨테이너 크기에 맞춰 마운트하고, 카드 클릭 시 `/threejs/<데모>.html` 을 새 탭으로 연다
 3. 소스를 고치면 `cd threejs-keyframes && pnpm build` 로 `threejs/` 를 다시 만들어 함께 커밋해야 반영된다
 
@@ -58,10 +58,11 @@ flowchart LR
 ## 외부 연동
 | 대상 | 용도 | 위치 |
 |---|---|---|
-| Google Analytics (UA) | 방문 분석 | `_includes/head.html`, `_layouts/page.html` |
-| Google AdSense | 광고 | `_includes/head.html`, `_layouts/page.html`, `ads.txt` |
-| Channel.io | 채팅 위젯 | `_layouts/default.html`, `_layouts/page.html` |
-| CDN (cdnjs·maxcdn·rawgit) | Skeleton, Font Awesome, devicon CSS | `_includes/head.html` |
+| Google Analytics (UA) | 방문 분석 | `_layouts/page.html` |
+| Google AdSense | 광고 | `_layouts/page.html`, `ads.txt` |
+| Channel.io | 채팅 위젯 | `_layouts/page.html` |
+| 검색엔진·RSS | 사이트맵·robots.txt·RSS 는 `jekyll-sitemap`·`jekyll-feed`, 제목·설명·공유 미리보기는 직접 만든 태그 | `_config.yml`, `_includes/seo.html` |
+| CDN (jsDelivr) | particles.js, devicon CSS (홈) | `index.html` |
 
 ## 실행·배포
 - 배포: `main` push → GitHub Pages 클래식 Jekyll 빌드. CI 워크플로 없음

@@ -1,0 +1,10 @@
+{% comment %} 메인 전용 상단 메뉴. 첫 화면 위에서는 투명하고, 내리면 검은 배경이 생긴다. 좁은 화면에서는 버튼으로 펼친다 (assets/js/home.js) {% endcomment %}
+<nav class="home-nav" id="home-nav" aria-label="메인">
+  <button type="button" class="home-nav-button" aria-label="메뉴" aria-expanded="false" aria-controls="home-nav-links"><span></span></button>
+  <div class="home-nav-links" id="home-nav-links">
+    <a href="#main" aria-current="true">Main</a>
+    <a href="#about">About</a>
+    <a href="#projects">Project</a>
+    <a href="/archive">Archive</a>
+  </div>
+</nav>

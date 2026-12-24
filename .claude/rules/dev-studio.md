@@ -1,4 +1,4 @@
-<!-- dev-studio:rules version=0.31.0 -->
+<!-- dev-studio:rules version=0.32.0 -->
 <!-- dev-studio 가 관리하는 파일이다. Studio 를 시작할 때 라이브러리 버전이 바뀌었으면 새 내용으로 덮어쓴다. 고치지 말고 프로젝트 규칙은 CLAUDE.md 에 쓴다. 관리를 그만두려면 첫 줄을 지운다. -->
 # DEV Studio 작업 규칙
 
@@ -8,10 +8,13 @@
 ## Studio
 - 실행: 프로젝트 폴더에서 `dev-studio start` → http://localhost:<포트>. 포트는 `dev-studio port` (설정: `.dev-studio/config.json`의 `port`, `dev-studio init`이 비어 있는 포트로 정함)
 - Studio 는 이 프로젝트 밖의 라이브러리(dev-studio, `npm link`로 설치)다. 이 저장소에는 데이터(`.dev-studio/data/`)와 설정(`.dev-studio/config.json`, `.dev-studio/ext/`, 이 파일)만 있다. 라이브러리 코드는 이 프로젝트에서 고치지 않는다.
-- 메뉴: 홈 · 내 차례 · 보드(보드 · 백로그 탭) · 작업일지(작업 상세 · 결정 요약 · 용어 사전 탭) · 문서(로드맵 · 아키텍처 탭) · 파일 · Git · 터미널(Claude / Shell / 다중창 / 티켓별 Claude) · 설정
+- 메뉴: 홈 · 내 차례 · 보드(보드 · 백로그 탭) · 작업일지(작업 상세 · 결정 요약 · 용어 사전 탭) · 문서(로드맵 · 아키텍처 탭) · 파일 · Git · Studio(이 PC 의 다른 프로젝트 띄우기·끄기) · 터미널(Claude / Shell / 다중창 / 티켓별 Claude) · 설정
 - 서버는 127.0.0.1 에만 바인딩하고 Host/Origin 과 접속 토큰을 검사한다 (웹 터미널 = 원격 셸). 브라우저가 처음이면 `dev-studio open`, API 는 `dev-studio api <메서드> <경로> [본문]` (토큰을 명령줄에 싣지 않는다).
 - tmux 세션은 프로젝트 전용 소켓 `-L dev-<폴더 이름>` 에 있다. 소켓 이름은 서버 시작 로그에 나온다: `tmux -L <소켓> ls`.
 - 사용법 질문(`.dev-studio/config.json`, 확장 `.dev-studio/ext/`, 자동 실행, 업데이트, 플러그인·스킬, 접속 토큰, 오류)은 `/dev-studio:help` 로 라이브러리 README 를 찾아 답한다. 설정을 바꾸는 일이면 직접 고치고 확인한다.
+- 보드·작업일지를 읽거나 쓰려는데 프로젝트 폴더에 `.dev-studio/`도 예전 위치(`.studio.json`, `docs/data/board.json`)도 없으면 dev-studio 를 그만 쓰려고 지운 것일 수 있다. 새로 만들거나 기록하지 말고, 시킨 일을 마친 뒤 남은 설정도 지울지 한 번만 묻는다 (평소에 따로 확인하지 않는다).
+  - 워크트리에서는 묻지 않는다. 원래 프로젝트 폴더(`git worktree list` 첫 줄)에 있는지 본다.
+  - 지울 것: 이 파일과 `.claude/settings.json`의 dev-studio 항목(`enabledPlugins`의 `…@dev-studio`, `extraKnownMarketplaces`의 `dev-studio`)만. 사용자가 그러자고 한 뒤에 지우고 다른 설정은 그대로 둔다. 실수로 지웠다면 git 에서 되살리거나 `dev-studio init`으로 새로 만든다.
 
 ## 작업 상태 = 보드 (`.dev-studio/data/board.json`)
 - 처음 구성 전(`project.initialized` 가 false 이거나 CLAUDE.md 에 `project-init:start` 블록이 있음)이면 다른 작업보다 먼저 `/dev-studio:project-init` 을 제안한다.

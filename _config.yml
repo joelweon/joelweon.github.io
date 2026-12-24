@@ -1,20 +1,35 @@
 # Site settings
 title: devL
-description: A blog about nothing
+description: 개발하며 막혔던 것과 배운 것을 적는 블로그. 데이터베이스, Java, 프론트엔드, AI 이야기와 Three.js 데모.
+url: https://joelweon.github.io # 사이트맵·대표 주소·RSS 가 쓴다
+lang: ko
+author: joel.w
 # baseurl: "/particle" # the subpath of your site, e.g. /blog
-# url: "localhost:3000" # the base hostname & protocol for your site e.g. http://willianjusten.com.br
 
 # User settings
-username: Joel Developer
-user_description: wait..
-user_title: Software Developer
-email: joelweon@gmail.com
+username: Joel
 twitter_username: joelweon
 github_username:  joelweon
-gplus_username:  joelweon
 
 # Google-analytics
 google-analytics:
   id: ""
 
 exclude: ['package.json', 'pnpm-lock.yaml', 'src' , 'node_modules', 'threejs-keyframes', 'CLAUDE.md', 'docs']
+
+# 검색엔진 소유 확인 (공개되는 값). _includes/seo.html 이 메인에 넣는다. 지우면 확인이 풀린다
+google_site_verification: YOS-0eM3smoVVcK6R4mC3w8O-BlZVq7H_5J7A0OfmH8
+
+# 검색엔진·RSS (GitHub Pages 기본 지원). 제목·설명·공유 미리보기는 _includes/seo.html
+plugins:
+  - jekyll-sitemap   # /sitemap.xml, /robots.txt
+  - jekyll-feed      # /feed.xml
+
+defaults:
+  # 블로그 글이 아닌 파일은 사이트맵에서 뺀다
+  - scope: { path: "README.md" }
+    values: { sitemap: false }
+  - scope: { path: "ori_README.md" }
+    values: { sitemap: false }
+  - scope: { path: "ref.md" }
+    values: { sitemap: false }

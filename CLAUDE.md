@@ -64,7 +64,7 @@ git commit && git push    # threejs/ 산출물까지 함께 커밋
 
 ## 블로그 홈 인라인 갤러리
 
-홈(`_includes/projects.html`)의 Project 영역에 데모 갤러리가 **iframe 없이 인라인**으로 박혀 있습니다.
+홈(`index.html`)의 Three.js 데모 영역에 데모 갤러리가 **iframe 없이 인라인**으로 박혀 있습니다.
 - 진입점: `threejs-keyframes/src/embed.js` → 고정 파일명 `threejs/embed.js` 로 빌드 (해시 없음, Jekyll에서 직접 `<script type="module">` 참조).
 - `#threejs-gallery` 컨테이너 크기에 맞춰 마운트 (전체 화면 아님). 스타일은 `#threejs-gallery` 하위로 스코프.
 - embed.js 를 수정하면 위 빌드 절차로 `threejs/embed.js` 를 다시 생성해 커밋해야 함.

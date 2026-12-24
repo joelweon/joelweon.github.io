@@ -1,3 +1,112 @@
 ---
-layout: default
+layout: page
 ---
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+<div class="home">
+  <header class="home-hero" id="main">
+    <div class="home-particles" id="particles-js" aria-hidden="true"></div>
+    <div class="home-colors" id="home-colors">
+      <button type="button" class="home-gear" aria-label="배경색 바꾸기" aria-expanded="false" aria-controls="home-swatches">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.48.48 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>
+      </button>
+      <div class="home-swatches" id="home-swatches" hidden>
+        <button type="button" style="background-color:#ea4949" aria-label="배경색 빨강"></button>
+        <button type="button" style="background-color:#5f9ea0" aria-label="배경색 청록"></button>
+        <button type="button" style="background-color:#136ba2" aria-label="배경색 파랑"></button>
+        <button type="button" style="background-color:#92dc56" aria-label="배경색 연두"></button>
+        <button type="button" style="background-color:#000000" aria-label="배경색 검정"></button>
+      </div>
+    </div>
+    <div class="home-title">
+      <h1>{{ site.username }}</h1>
+      <p>Software Developer</p>
+      <p class="home-icons">
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="devicon-github-original" aria-hidden="true"></i></a>
+      </p>
+    </div>
+    <a class="home-down" href="#recent" aria-label="아래로"></a>
+  </header>
+
+  <section id="recent" aria-labelledby="recent-title">
+    <div class="home-head">
+      <h2 id="recent-title">최근 글</h2>
+      <a href="/archive">전체 글 보기 →</a>
+    </div>
+    {%- comment %} 목록 모양은 아카이브(.archive-year)와 같이 쓴다 {% endcomment %}
+    <div class="archive-year home-recent">
+      <ul>
+        {%- for post in site.posts limit: 5 %}
+        {%- assign sec = site.data.sections | where: "key", post.section | first %}
+        <li>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+          <a href="{{ post.url }}">{{ post.title }}</a>
+          {%- if sec %} <span class="archive-label">{{ sec.name }}</span>{% endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="home-head"><h2 id="about-title">My Expertise</h2></div>
+    <div class="home-skills">
+      <div>
+        <h3>Design</h3>
+        <i class="devicon-html5-plain-wordmark" role="img" aria-label="HTML5"></i>
+        <i class="devicon-bootstrap-plain-wordmark" role="img" aria-label="Bootstrap"></i>
+        <i class="devicon-sass-original" role="img" aria-label="Sass"></i>
+      </div>
+      <div>
+        <h3>Code</h3>
+        <i class="devicon-javascript-plain" role="img" aria-label="JavaScript"></i>
+        <i class="devicon-react-original-wordmark" role="img" aria-label="React"></i>
+        <i class="devicon-nodejs-plain-wordmark" role="img" aria-label="Node.js"></i>
+      </div>
+      <div>
+        <h3>Tools</h3>
+        <i class="devicon-git-plain" role="img" aria-label="Git"></i>
+        <i class="devicon-docker-plain" role="img" aria-label="Docker"></i>
+        <i class="devicon-vitejs-plain" role="img" aria-label="Vite"></i>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="home-head"><h2 id="projects-title">Featured Projects</h2></div>
+
+    <div class="home-subhead">
+      <h3>Chrome Extensions</h3>
+      <a href="{% post_url 2026-12-16-chrome-extension-dusk-inkline %}">만든 과정 읽기 →</a>
+    </div>
+    <div class="home-cards">
+      <article class="home-card">
+        <img src="/assets/img/chrome-extension/dusk-before-after.png" alt="원래 페이지와 Dusk 적용 화면 비교" loading="lazy">
+        <div>
+          <h3>Dusk 다크 모드</h3>
+          <p>어떤 사이트든 눈이 편한 다크 테마로 바꿉니다.</p>
+          <a href="https://chromewebstore.google.com/detail/hfhamkbkofcpfomefgehknhdmnbjoomm" target="_blank" rel="noopener" aria-label="Dusk 다크 모드 설치하기">Chrome 웹 스토어에서 설치 ↗</a>
+        </div>
+      </article>
+      <article class="home-card">
+        <img src="/assets/img/chrome-extension/inkline-light.png" alt="웹 페이지에 형광펜과 밑줄을 그은 화면" loading="lazy">
+        <div>
+          <h3>Inkline 펜·형광펜</h3>
+          <p>보고 있는 웹 페이지에 펜과 형광펜으로 밑줄을 긋습니다.</p>
+          <a href="https://chromewebstore.google.com/detail/ggkfhhfjnmemkgjdhndbogcbfgennofb" target="_blank" rel="noopener" aria-label="Inkline 펜·형광펜 설치하기">Chrome 웹 스토어에서 설치 ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="home-subhead">
+      <h3>Three.js Demo Gallery</h3>
+      <a href="{{ "/threejs/" | prepend: site.baseurl }}" target="_blank" rel="noopener">전체 갤러리 열기 ↗</a>
+    </div>
+    <p class="home-note">드래그하면 돌아가고, 카드를 누르면 새 탭에서 열립니다.</p>
+    <div id="threejs-gallery" data-base="{{ "/threejs/" | prepend: site.baseurl }}"></div>
+  </section>
+</div>
+
+<script type="module" src="{{ "/threejs/embed.js" | prepend: site.baseurl }}"></script>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="{{ "/assets/js/home.js" | prepend: site.baseurl }}"></script>
