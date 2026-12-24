@@ -53,7 +53,7 @@ flowchart LR
 ## 데이터
 - 글: `_posts/*.md` front matter. `section` 값은 `_data/sections.yml` 의 `key` 중 하나 (8개)
 - 사이트 설정: `_config.yml` (사이트·작성자 정보, 발행 제외 `exclude`)
-- 작업 관리: `docs/data/board.json`·`worklog.json` (DEV Studio 데이터, 사이트 내용 아님)
+- 작업 관리: `.dev-studio/data/board.json`·`worklog.json` (DEV Studio 데이터, 사이트 내용 아님)
 
 ## 외부 연동
 | 대상 | 용도 | 위치 |

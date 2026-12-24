@@ -18,7 +18,7 @@
 | 루트 gulp·build.gradle | 정리 대상 | 현재 동작 안 함 (EL-6) |
 
 ## 디렉터리
-- `docs/data/` 보드·작업일지 데이터 (DEV Studio, 라이브러리는 프로젝트 밖)
+- `.dev-studio/data/` 보드·작업일지 데이터 (DEV Studio, 라이브러리는 프로젝트 밖)
 - `_posts/` 글, `_layouts/`·`_includes/` 템플릿, `assets/` 사이트 정적 파일
 - `threejs-keyframes/` 갤러리 소스 (발행 제외), `threejs/` 갤러리 빌드 산출물 (발행)
 

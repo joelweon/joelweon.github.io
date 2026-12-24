@@ -1,4 +1,4 @@
-<!-- dev-studio:rules version=0.27.0 -->
+<!-- dev-studio:rules version=0.31.0 -->
 <!-- dev-studio 가 관리하는 파일이다. Studio 를 시작할 때 라이브러리 버전이 바뀌었으면 새 내용으로 덮어쓴다. 고치지 말고 프로젝트 규칙은 CLAUDE.md 에 쓴다. 관리를 그만두려면 첫 줄을 지운다. -->
 # DEV Studio 작업 규칙
 
@@ -6,14 +6,14 @@
 프로젝트 고유 규칙(목적·스택·명령·디렉터리)은 프로젝트 `CLAUDE.md`에 있고, 둘이 다르면 `CLAUDE.md`를 따른다.
 
 ## Studio
-- 실행: 프로젝트 폴더에서 `dev-studio start` → http://localhost:<포트>. 포트는 `dev-studio port` (설정: `.studio.json`의 `port`, `dev-studio init`이 비어 있는 포트로 정함)
-- Studio 는 이 프로젝트 밖의 라이브러리(dev-studio, `npm link`로 설치)다. 이 저장소에는 데이터(`docs/data/`)와 설정(`.studio.json`, `.studio/ext/`, 이 파일)만 있다. 라이브러리 코드는 이 프로젝트에서 고치지 않는다.
-- 메뉴: 홈 · 내 차례 · 보드 · 백로그 · 작업일지 · 문서(로드맵 · 아키텍처 · 파일 · Claude가 하는 일 · Git) · 터미널(Claude / Shell / 다중창 / 티켓별 Claude) · 설정
+- 실행: 프로젝트 폴더에서 `dev-studio start` → http://localhost:<포트>. 포트는 `dev-studio port` (설정: `.dev-studio/config.json`의 `port`, `dev-studio init`이 비어 있는 포트로 정함)
+- Studio 는 이 프로젝트 밖의 라이브러리(dev-studio, `npm link`로 설치)다. 이 저장소에는 데이터(`.dev-studio/data/`)와 설정(`.dev-studio/config.json`, `.dev-studio/ext/`, 이 파일)만 있다. 라이브러리 코드는 이 프로젝트에서 고치지 않는다.
+- 메뉴: 홈 · 내 차례 · 보드(보드 · 백로그 탭) · 작업일지(작업 상세 · 결정 요약 · 용어 사전 탭) · 문서(로드맵 · 아키텍처 탭) · 파일 · Git · 터미널(Claude / Shell / 다중창 / 티켓별 Claude) · 설정
 - 서버는 127.0.0.1 에만 바인딩하고 Host/Origin 과 접속 토큰을 검사한다 (웹 터미널 = 원격 셸). 브라우저가 처음이면 `dev-studio open`, API 는 `dev-studio api <메서드> <경로> [본문]` (토큰을 명령줄에 싣지 않는다).
 - tmux 세션은 프로젝트 전용 소켓 `-L dev-<폴더 이름>` 에 있다. 소켓 이름은 서버 시작 로그에 나온다: `tmux -L <소켓> ls`.
-- 사용법 질문(`.studio.json`, 확장 `.studio/ext/`, 자동 실행, 업데이트, 플러그인·스킬, 접속 토큰, 오류)은 `/dev-studio:help` 로 라이브러리 README 를 찾아 답한다. 설정을 바꾸는 일이면 직접 고치고 확인한다.
+- 사용법 질문(`.dev-studio/config.json`, 확장 `.dev-studio/ext/`, 자동 실행, 업데이트, 플러그인·스킬, 접속 토큰, 오류)은 `/dev-studio:help` 로 라이브러리 README 를 찾아 답한다. 설정을 바꾸는 일이면 직접 고치고 확인한다.
 
-## 작업 상태 = 보드 (`docs/data/board.json`)
+## 작업 상태 = 보드 (`.dev-studio/data/board.json`)
 - 처음 구성 전(`project.initialized` 가 false 이거나 CLAUDE.md 에 `project-init:start` 블록이 있음)이면 다른 작업보다 먼저 `/dev-studio:project-init` 을 제안한다.
 - 에픽 = 큰 단계. 활성 스프린트의 `할 일` / `진행 중` 이슈가 지금 할 일이다. 갱신은 `/dev-studio:board` 스킬.
 - 웹 보드에서 옮긴 상태와 댓글은 서버가 이 파일에 바로 저장한다. **수정 전에는 항상 파일을 다시 읽는다.**
@@ -31,12 +31,12 @@
    - 테스트: 실제로 실행한 명령과 결과
    - 남은 일: 못 한 테스트와 이유, 사용자가 확인할 것, 후속 이슈 (있을 때만)
 2. **보드**: 시작하면 `진행 중`, 검증을 마치면 `완료` + 댓글. 새로 생긴 할 일은 이슈로 추가 (`/dev-studio:board`).
-3. **작업일지** `docs/data/worklog.json`: 항목 추가 (`/dev-studio:worklog`). 직접 고쳤으면 JSON 검증.
+3. **작업일지** `.dev-studio/data/worklog.json`: 항목 추가 (`/dev-studio:worklog`). 직접 고쳤으면 JSON 검증.
 
 ## Git 브랜치 (프로젝트 폴더는 기본 브랜치에 두고, 브랜치는 워크트리에서)
 Studio 는 프로젝트 폴더에서 보드·작업일지를 읽고, Git 화면 **Merge** 는 저장소 폴더가 기본 브랜치(`origin/HEAD`, 없으면 `main`·`master`)일 때만 합친다.
-프로젝트 폴더를 다른 브랜치로 바꾸면 합치기가 막히고, 커밋이 그 브랜치에 쌓이고, `docs/data/`를 커밋해 둔 프로젝트는 보드까지 브랜치를 따라 바뀐다.
-- 프로젝트 폴더(와 `.studio.json`의 `repos` 저장소 폴더)에서는 `git checkout <브랜치>`·`git checkout -b`·`git switch`로 브랜치를 바꾸지 않는다. 사용자가 "브랜치 따서 해"라고 해도 같다.
+프로젝트 폴더를 다른 브랜치로 바꾸면 합치기가 막히고, 커밋이 그 브랜치에 쌓이고, `.dev-studio/data/`를 커밋해 둔 프로젝트는 보드까지 브랜치를 따라 바뀐다.
+- 프로젝트 폴더(와 `.dev-studio/config.json`의 `repos` 저장소 폴더)에서는 `git checkout <브랜치>`·`git checkout -b`·`git switch`로 브랜치를 바꾸지 않는다. 사용자가 "브랜치 따서 해"라고 해도 같다.
 - 브랜치 작업은 워크트리에서 한다. 폴더는 프로젝트 폴더 밖 이웃에 둔다 (안에 두면 파일 화면·`git status`에 섞인다).
   - 보드 이슈 작업이면 브랜치 이름은 이슈 키 그대로(대문자, 예: `SHOP-12`), 폴더는 `../<프로젝트 폴더 이름>.wt/SHOP-12`. 이슈 하나에 브랜치 하나.
     Studio 는 브랜치 이름에서 이슈 키를 찾아 Git 화면(이슈 창 열기, Merge 커밋 제목, Claude에게 완료 맡기기)과 터미널 제목줄에 그 이슈를 잇는다. 다른 이름(`feature-cart`)이면 이어지지 않는다.
@@ -44,6 +44,8 @@ Studio 는 프로젝트 폴더에서 보드·작업일지를 읽고, Git 화면 
   - 새 브랜치: `git worktree add ../<프로젝트 폴더 이름>.wt/<브랜치> -b <브랜치>`, 이미 있는 브랜치: `-b` 없이 브랜치 이름만
   - 의존성이 있는 프로젝트는 그 폴더에서 다시 설치한다 (`npm ci` 등). 코드 수정·실행·커밋은 그 폴더에서 한다
   - 보드·작업일지는 워크트리에 쓰지 않고 지금처럼 프로젝트 폴더(Studio API)에 쓴다
+- 이슈 하나는 완료(댓글·작업일지)까지 한 대화에서 끝내고, 관계없는 다음 이슈는 새 Claude 에서 시작한다. Claude 는 호출할 때마다 앞 대화를 모두 다시 읽어, 이슈가 한 대화에 쌓이면 토큰을 더 쓰고 지난 이슈와 섞인다.
+  이슈를 끝낸 대화에서 사용자가 관계없는 다음 이슈를 시키면 새 Claude(또는 `/clear`)를 권하는 말을 한 줄 붙이고, 시킨 일은 그대로 한다. 방금 끝낸 이슈의 후속 수정은 이어서 해도 된다
 - 합치기는 Git 화면 브랜치 트리의 **Merge**(또는 프로젝트 폴더에서 `git merge`), 다 합친 브랜치는 **Delete**(워크트리 폴더도 함께 지운다). 커밋·합치기·푸시는 사용자가 요청할 때만 한다.
 - 작업을 시작할 때 프로젝트 폴더가 기본 브랜치가 아니면(`git branch --show-current`) 고치기 전에 사용자에게 알리고 되돌리는 법을 제안한다:
   커밋하지 않은 파일을 그 브랜치에 커밋할지 사용자와 정한다 → 프로젝트 폴더를 기본 브랜치로 되돌린다 → 그 브랜치는 **Merge** 하거나, 작업을 이어 갈 거면 워크트리로 연다.
@@ -60,15 +62,15 @@ Studio 는 프로젝트 폴더에서 보드·작업일지를 읽고, Git 화면 
 ## 진행하면서 생기는 것 (미리 만들지 않고, 조건이 되면 묻지 않고 만든다)
 화면 메뉴 일부는 데이터가 생겨야 나타난다. 빈 파일이나 빈 섹션을 미리 만들지 않는다.
 대신 **작업을 마칠 때마다 아래 조건을 확인하고, 맞으면 사용자가 요청하지 않아도 그 자리에서 만들거나 고친 뒤** 응답 끝에 한 줄로 알린다
-(예: "구성요소가 둘이 되어 `docs/ARCHITECTURE.md`를 만들었습니다"). 사용자가 시킨 일을 먼저 끝내고 한다.
+(예: "구성요소가 둘이 되어 `.dev-studio/docs/ARCHITECTURE.md`를 만들었습니다"). 사용자가 시킨 일을 먼저 끝내고 한다.
 
 | 화면 | 조건 | 할 일 |
 |---|---|---|
 | 작업일지 > 결정 요약 | 대안 두 개 이상을 비교해서 정한 작업 | 작업일지 항목에 `options` (`/dev-studio:worklog`) |
 | 작업일지 > 용어 사전 | 프로젝트 고유 용어, 도메인 개념, 팀 약어가 처음 나옴 | 작업일지 항목에 `terms` (`/dev-studio:worklog`) |
-| 문서 > 로드맵 | `board.json`의 에픽이 두 개 이상인데 `docs/ROADMAP.md`가 없거나, 에픽을 추가·삭제·재배치함 | `docs/ROADMAP.md` 만들기·고치기 (`/dev-studio:board`) |
+| 문서 > 로드맵 | `board.json`의 에픽이 두 개 이상인데 `.dev-studio/docs/ROADMAP.md`가 없거나, 에픽을 추가·삭제·재배치함 | `.dev-studio/docs/ROADMAP.md` 만들기·고치기 (`/dev-studio:board`) |
 | 홈 > 에픽 진행, 내 차례 > 진행 순서 | `board.json`의 `epics`가 없음 | `/dev-studio:project-init`, 이후 `/dev-studio:board` |
-| 아키텍처 > 구조 문서 | 구성요소(서버·화면·워커·DB 등)가 두 개 이상인데 `docs/ARCHITECTURE.md`가 없음 | 새로 분석 (`/dev-studio:architecture`) |
+| 아키텍처 > 구조 문서 | 구성요소(서버·화면·워커·DB 등)가 두 개 이상인데 `.dev-studio/docs/ARCHITECTURE.md`가 없음 | 새로 분석 (`/dev-studio:architecture`) |
 | 아키텍처 > 구조 문서 | 첫 줄 주석의 `commit=` 이후 커밋이 10개 이상 (`git rev-list --count <커밋>..HEAD`), 또는 이번 작업에서 구성요소·외부 연동·데이터 저장소가 바뀜 | 바뀐 부분만 반영 (`/dev-studio:architecture`) |
 | 설계·결정 문서 | 결정이 커서 작업일지 한 항목으로 부족함 | `docs/` 아래 마크다운. 파일 메뉴에서 바로 보인다 |
 
