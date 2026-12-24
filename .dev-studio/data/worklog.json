@@ -681,6 +681,70 @@
         "assets/img/og.png",
         ".dev-studio/docs/ARCHITECTURE.md"
       ]
+    },
+    {
+      "id": "W-15",
+      "date": "2026-12-24",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "파비콘을 남색 바탕의 필기체 L 로 바꾸고 크기별 파일 추가",
+      "summary": "16px 한 장이던 파비콘을 새로 그려 SVG·ICO·휴대폰용으로 나눴다.",
+      "cause": "파비콘이 16x16 한 장뿐이라 고해상도 화면에서 흐렸고, 휴대폰 홈 화면용 아이콘이 없었다",
+      "result": "1) 첫 화면의 남색 바탕에 흰 필기체 L (devL 의 L). 처음에 J 로 만들었다가 사용자 의견으로 바꿈\n2) `favicon.svg`, `/favicon.ico`(16·32·48px), `apple-touch-icon.png`(180px)\n3) ICO 를 사이트 맨 위로 옮겨 아이콘 지정이 없는 갤러리 화면에도 적용",
+      "tests": [
+        {
+          "cmd": "Chromium 으로 필기체 8종을 16·32·80px 로 비교",
+          "result": "Leckerli One 이 16px 에서 L 로 읽힘",
+          "ok": true
+        },
+        {
+          "cmd": "로컬 서버에서 아이콘 파일 3개 요청",
+          "result": "모두 200",
+          "ok": true
+        }
+      ],
+      "files": [
+        "favicon.ico",
+        "assets/img/favicon.svg",
+        "assets/img/apple-touch-icon.png",
+        "_layouts/page.html"
+      ],
+      "options": [
+        {
+          "name": "Leckerli One",
+          "chosen": true,
+          "pros": [
+            "필기체 고리가 분명함",
+            "16px 에서도 읽힘"
+          ],
+          "cons": [
+            "획이 굵어 섬세한 맛은 적음"
+          ]
+        },
+        {
+          "name": "Dancing Script·Satisfy",
+          "chosen": false,
+          "pros": [
+            "손글씨 느낌이 강함"
+          ],
+          "cons": [
+            "16px 에서 획이 뭉개짐"
+          ]
+        },
+        {
+          "name": "Pacifico",
+          "chosen": false,
+          "pros": [
+            "획이 굵음"
+          ],
+          "cons": [
+            "작아지면 C 처럼 보임"
+          ]
+        }
+      ],
+      "reason": "탭에서 보이는 16px 가독성을 가장 중요하게 봤다",
+      "updated": "2026-12-24"
     }
   ]
 }
