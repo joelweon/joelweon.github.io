@@ -3,10 +3,8 @@ layout: post
 title: "开发两款 Chrome 扩展并上架应用商店（Dusk · Inkline）"
 section: frontend
 tags:
-- chrome-extension
+- chrome
 - typescript
-- vite
-- manifest-v3
 ---
 
 这是我自 2022 年以来，时隔许久写的一篇文章。从 2026 年 11 月底开始，我用三周左右做了两款 Chrome 扩展，并上架到了 Chrome 应用商店。

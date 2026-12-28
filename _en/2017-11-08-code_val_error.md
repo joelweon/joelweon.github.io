@@ -3,7 +3,9 @@ layout: post
 title: "Error Caused by a Wrong Code Value"
 section: backend
 tags:
-- 
+- ibatis
+- sql
+- error
 
 ---
 

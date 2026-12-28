@@ -2,9 +2,9 @@
 layout:  post
 title: "JEUS 无法注册为服务时，设置电脑重启后自动运行 JEUS"
 section: server
-tags: 
-- vbs
+tags:
 - jeus
+- windows
 ---
 
 #### 在启动文件夹中放入可执行文件。

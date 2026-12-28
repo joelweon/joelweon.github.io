@@ -3,9 +3,7 @@ layout:  post
 title: "Cloning a select box"
 section: frontend
 tags:
-- select
 - javascript
-- sql
 ---
 
 ### Cloning a select box

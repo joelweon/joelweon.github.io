@@ -5,6 +5,7 @@ section: server
 tags:
 - jenkins
 - tomcat
+- ci
 ---
 #### Jenkins
 - 持续集成（CI）服务器

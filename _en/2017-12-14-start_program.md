@@ -2,9 +2,9 @@
 layout:  post
 title: "Auto-starting JEUS on reboot when it won't register as a service"
 section: server
-tags: 
-- vbs
+tags:
 - jeus
+- windows
 ---
 
 #### Put an executable file in the Startup folder.

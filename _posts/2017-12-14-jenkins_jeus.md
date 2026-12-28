@@ -5,6 +5,7 @@ section: server
 tags:
 - jenkins
 - jeus
+- ci
 ---
 
 https://192.168.---.--/svn/----2.0/----20

@@ -4,7 +4,6 @@ title: "Getting the Sheet Name in Excel"
 section: etc
 tags:
 - excel
-- non-dev
 ---
 
 Uses the current sheet's name even if you duplicate the sheet

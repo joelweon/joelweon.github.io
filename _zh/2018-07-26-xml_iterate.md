@@ -3,9 +3,8 @@ layout: post
 title: "iBatis iterate 用法"
 section: database
 tags:
-- oracle
 - ibatis
-- iterate
+- sql
 ---
 
 #### SELECT WHERE 条件

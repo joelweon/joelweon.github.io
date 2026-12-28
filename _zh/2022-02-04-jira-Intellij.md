@@ -3,7 +3,6 @@ layout: post
 title: "在 IntelliJ 中使用 Jira"
 section: tools
 tags:
-- jira
 - intellij
 ---
 

@@ -4,9 +4,7 @@ title: "将同一张表中的数据复制到另一列"
 section: database
 tags:
 - oracle
-- data
-- table
-- column
+- sql
 ---
 
 #### 将 SECR_UPD_DT 列的数据复制到 REG_DT 列

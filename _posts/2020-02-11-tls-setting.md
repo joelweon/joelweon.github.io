@@ -3,8 +3,7 @@ layout:  post
 title: TLS 설정값 변경
 section: server
 tags:
-- tls
-- setting
+- security
 ---
 
 ### 주석처리하면 1, 1.1, 1.2 지원함

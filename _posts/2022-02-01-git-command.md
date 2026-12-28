@@ -5,7 +5,6 @@ section: tools
 tags:
 - git
 - command
-- tag
 ---
 
 ### git 1개의 history 보기

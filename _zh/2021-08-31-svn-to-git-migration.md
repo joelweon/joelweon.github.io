@@ -3,9 +3,8 @@ layout: post
 title: "使用 git-svn 从 SVN 迁移到 Git"
 section: tools
 tags:
-- svn
 - git
-- migration
+- svn
 ---
 
 # 在 WSL 中从 SVN 迁移到 Git

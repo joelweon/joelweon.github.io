@@ -3,8 +3,8 @@ layout:  post
 title: "Copying a table"
 section: database
 tags:
-- database
-- table
+- oracle
+- sql
 ---
 
 ### Copy the table schema and data

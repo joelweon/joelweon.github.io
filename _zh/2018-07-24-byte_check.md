@@ -4,7 +4,7 @@ title: "JavaScript 字节长度检查"
 section: frontend
 tags:
 - javascript
-- byte
+- encoding
 ---
 
 ### 用 JavaScript 检查韩文字节数

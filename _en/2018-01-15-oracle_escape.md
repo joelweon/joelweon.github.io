@@ -3,8 +3,8 @@ layout:  post
 title: "Oracle ASCII CHR"
 section: database
 tags:
-- database
 - oracle
+- sql
 ---
 
 - Double quote

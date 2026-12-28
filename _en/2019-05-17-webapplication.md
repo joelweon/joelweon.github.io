@@ -3,8 +3,8 @@ layout: post
 title: "Web application startup and request handling in Spring"
 section: web
 tags:
-- web
 - spring
+- java
 ---
 
 Server startup

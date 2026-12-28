@@ -5,7 +5,6 @@ section: database
 tags:
 - oracle
 - install
-- uninstall
 ---
 
 ## 安装 Oracle 10g

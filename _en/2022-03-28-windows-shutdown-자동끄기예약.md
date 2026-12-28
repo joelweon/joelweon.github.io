@@ -4,7 +4,6 @@ title: "Scheduling an automatic shutdown on Windows"
 section: tools
 tags:
 - windows
-- shutdown
 - command
 ---
 

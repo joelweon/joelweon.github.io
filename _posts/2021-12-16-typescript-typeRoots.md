@@ -4,8 +4,6 @@ title: Typescript > typeRoots 컴파일 옵션
 section: frontend
 tags:
 - typescript
-- compile
-- frontend
 ---
 
 

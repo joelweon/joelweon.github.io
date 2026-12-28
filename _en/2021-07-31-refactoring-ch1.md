@@ -3,8 +3,9 @@ layout: post
 title: "Refactoring, 2nd Edition: Chapter 1"
 section: study
 tags:
-- javascript
 - refactoring
+- javascript
+- book
 ---
 
 > These are personal study notes I am writing up while reading Refactoring, 2nd Edition.

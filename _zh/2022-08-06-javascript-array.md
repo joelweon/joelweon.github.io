@@ -4,7 +4,6 @@ title: "JavaScript 数组方法是否改变原数组"
 section: frontend
 tags:
 - javascript
-- array
 ---
 
 ## 不改变原数组

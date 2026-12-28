@@ -4,8 +4,7 @@ title: "Searching for a string in procedures and functions"
 section: database
 tags:
 - oracle
-- procedure
-- function
+- sql
 ---
 
 ```sql

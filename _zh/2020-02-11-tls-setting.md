@@ -3,8 +3,7 @@ layout: post
 title: "修改 TLS 配置"
 section: server
 tags:
-- tls
-- setting
+- security
 ---
 
 ### 注释掉后即支持 1、1.1、1.2

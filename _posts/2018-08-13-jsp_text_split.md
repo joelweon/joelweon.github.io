@@ -3,9 +3,7 @@ layout:  post
 title: jsp 리스트에서 글씨 자르기
 section: backend
 tags:
-- oracle
-- ibatis
-- iterate
+- jsp
 ---
 
 #### 초과되는 숫자 ... 으로 처리하기

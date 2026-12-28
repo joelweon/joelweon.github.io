@@ -3,9 +3,7 @@ layout:  post
 title: "复制 VO 的方法"
 section: backend
 tags:
-- database
-- oracle
-- count
+- java
 ---
 
 import org.apache.commons.beanutils.BeanUtils;

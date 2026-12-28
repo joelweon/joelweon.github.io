@@ -3,8 +3,8 @@ layout:  post
 title: single VS double quotation 사용 비율 in javascript
 section: frontend
 tags:
-- statistics
-- quotation
+- javascript
+- eslint
 ---
 
 

@@ -3,6 +3,8 @@ layout:  post
 title: "Spring beans: Java config vs. XML config"
 section: backend
 tags:
+- spring
+- java
 ---
 
 ### A simple example of wiring beans in Spring

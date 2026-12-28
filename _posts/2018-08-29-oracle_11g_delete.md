@@ -4,8 +4,7 @@ title: 오라클 11g 삭제
 section: database
 tags:
 - oracle
-- delete
-- 11g
+- install
 ---
 
 ### 1. 배치파일을 이용해서 삭제

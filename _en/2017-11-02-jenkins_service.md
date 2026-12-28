@@ -4,6 +4,7 @@ title: "Running Jenkins as a Windows Service"
 section: server
 tags:
 - jenkins
+- ci
 ---
 
 Development environment

@@ -3,8 +3,8 @@ layout:  post
 title: "复制表"
 section: database
 tags:
-- database
-- table
+- oracle
+- sql
 ---
 
 ### 复制表结构和数据

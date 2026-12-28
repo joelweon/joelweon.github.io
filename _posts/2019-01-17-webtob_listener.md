@@ -4,8 +4,6 @@ title: WebtoB 리스너, Thread Pool 설명
 section: server
 tags:
 - webtob
-- thread
-- listener
 ---
 
 ### WebtoB 리스너

@@ -3,10 +3,8 @@ layout:  post
 title: 크롬 확장 두 개 만들어 웹 스토어에 올리기 (Dusk · Inkline)
 section: frontend
 tags:
-- chrome-extension
+- chrome
 - typescript
-- vite
-- manifest-v3
 ---
 
 2022년 이후 오랜만에 쓰는 글이다. 2026년 11월 말부터 3주 정도 Chrome 확장 두 개를 만들어 Chrome 웹 스토어에 올렸다.

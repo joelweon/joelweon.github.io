@@ -3,8 +3,8 @@ layout: post
 title: "Difference between forward and redirect"
 section: web
 tags:
-- forward
-- redirect
+- http
+- jsp
 ---
 
 ### forward

@@ -4,7 +4,6 @@ title: "Linux 文件系统相关命令"
 section: server
 tags:
 - linux
-- filesystem
 - command
 ---
 

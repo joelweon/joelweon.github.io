@@ -4,8 +4,6 @@ title: "Saving the Windows Spotlight photos from the Windows lock screen"
 section: etc
 tags:
 - windows
-- background
-- image
 ---
 
 1. Open File Explorer, copy and paste the path below into the address bar at the top, and press Enter.  

@@ -1674,6 +1674,89 @@
         "_config.yml",
         "_layouts/page.html"
       ]
+    },
+    {
+      "id": "W-38",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "설정",
+      "status": "완료",
+      "title": "채널톡 위젯 삭제",
+      "summary": "모든 블로그 화면에서 채널톡을 뺐다",
+      "cause": "쓰지 않는 채팅 위젯이 모든 화면에서 외부 스크립트를 불러왔다 (사용자가 삭제 요청)",
+      "result": "- `_layouts/page.html` 에서 채널톡 스크립트를 지움\n- 아키텍처 문서의 외부 연동 목록에서도 지움",
+      "tests": [
+        {
+          "cmd": "Docker jekyll build 후 537쪽 검사",
+          "result": "채널톡 0건, GA4·애드센스 코드 그대로, 깨진 내부 링크 0건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_layouts/page.html",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "W-39",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "문서",
+      "status": "완료",
+      "title": "태그 정리",
+      "summary": "세 언어의 태그를 같은 70종으로 합쳤다",
+      "cause": "태그가 204종으로 쪼개지고 언어마다 달랐으며, 앞 글에서 복사된 틀린 태그가 있었다",
+      "result": "- 태그 204종 → 70종, 한 번만 쓰인 태그 143개 → 21개\n- 세 언어 글 456개의 `tags` 를 같은 영문 소문자 태그로 맞춤\n- 내용과 다른 태그를 고침 (예: `copyProperties` 의 `oracle,count` → `java`, `git-flow` 의 `wsl,linux` → `git`)\n- `CLAUDE.md` 에 태그 규칙 추가",
+      "tests": [
+        {
+          "cmd": "태그 줄을 뺀 글 본문을 고치기 전과 비교",
+          "result": "456개 중 달라진 글 0개",
+          "ok": true
+        },
+        {
+          "cmd": "Docker jekyll build 후 태그 링크 966개 검사",
+          "result": "끊긴 것 0건, 세 언어의 태그 목록 같음",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_posts/",
+        "_en/",
+        "_zh/",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "id": "W-40",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "주담대 한도·DSR 계산기 페이지",
+      "summary": "/loan/ 에 공시가·시세로 대출금과 DSR 필요 연봉을 계산하는 페이지를 추가했다",
+      "cause": "엑셀로 하던 주담대 계산을 웹 페이지에서 하고 싶다는 요청",
+      "result": "1) loan/index.html 한 파일. 블로그 테마 설정과 검색 태그를 함께 쓴다\n2) 공개 페이지라 기본 금액은 예시값으로 두었다\n3) 감정가 비율은 탭(80·90·95·100%·직접)으로 고른다\n4) 입력칸 설명과 용어 설명을 넣었다\n5) 입력값은 저장하지 않는다 (사용자 결정). 새로고침하면 예시값으로 돌아간다",
+      "tests": [
+        {
+          "cmd": "Docker jekyll serve 후 /loan/ 요청",
+          "result": "200",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 1280px·360px",
+          "result": "가로 넘침 0, 스크립트 오류 없음, 탭별 감정가·부족 금액 확인, localStorage·sessionStorage·쿠키 비어 있음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py loan/index.html",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "loan/index.html"
+      ],
+      "updated": "2026-12-28"
     }
   ]
 }

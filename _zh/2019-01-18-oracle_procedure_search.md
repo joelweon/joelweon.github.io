@@ -4,8 +4,7 @@ title: "在 PROCEDURE、FUNCTION 中搜索字符串"
 section: database
 tags:
 - oracle
-- procedure
-- function
+- sql
 ---
 
 ```sql

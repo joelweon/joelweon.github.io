@@ -3,10 +3,8 @@ layout: post
 title: "Windows Commands (tasklist)"
 section: tools
 tags:
-- cmd
-- command
-- java
 - windows
+- command
 ---
 
 ### Create a zip (-force overwrites)

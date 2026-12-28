@@ -4,10 +4,8 @@ title: "Difference in JSP loading between JEUS and Tomcat (error)"
 section: server
 tags:
 - jeus
-- webtob
-- path
-- error
-- command
+- tomcat
+- spring
 ---
 
 In a Tomcat environment, mvc:default-servlet-handler (`<mvc:default-servlet-handler />`) in dispatcher-servlet.xml is a handler that passes requests dispatcher-servlet could not process to the servlet container's DefaultServlet.

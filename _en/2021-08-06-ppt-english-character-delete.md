@@ -4,7 +4,6 @@ title: "Fixing PowerPoint Deleting Characters When You Press Space After English
 section: etc
 tags:
 - powerpoint
-- non-dev
 ---
 
 This happens because suggested words are used automatically.

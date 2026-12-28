@@ -3,8 +3,8 @@ layout: post
 title: "Making an Input Required and Submitting Its Value"
 section: backend
 tags:
-- error
-- input
+- html
+- jsp
 ---
 
 

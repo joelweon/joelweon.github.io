@@ -3,8 +3,7 @@ layout: post
 title: "Changing TLS Settings"
 section: server
 tags:
-- tls
-- setting
+- security
 ---
 
 ### Commenting these out enables support for 1, 1.1 and 1.2

@@ -4,7 +4,6 @@ title: "解决 PPT 输入英文后按空格时字符被删除的问题"
 section: etc
 tags:
 - powerpoint
-- non-dev
 ---
 
 这是因为自动使用了建议的单词而产生的问题。

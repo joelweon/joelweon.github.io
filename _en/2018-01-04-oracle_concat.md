@@ -3,9 +3,8 @@ layout:  post
 title: "Combining columns in Oracle"
 section: database
 tags:
-- database
 - oracle
-- listagg
+- sql
 ---
 
 ```sql

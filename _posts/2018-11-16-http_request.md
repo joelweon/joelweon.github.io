@@ -4,7 +4,6 @@ title: HTTP Request 정보
 section: web
 tags:
 - http
-- request
 ---
 
 ### HTTP method 확인

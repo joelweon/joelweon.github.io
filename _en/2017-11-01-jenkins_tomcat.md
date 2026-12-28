@@ -5,6 +5,7 @@ section: server
 tags:
 - jenkins
 - tomcat
+- ci
 ---
 #### Jenkins
 - A continuous integration (CI) server

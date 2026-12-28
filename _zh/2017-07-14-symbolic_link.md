@@ -3,7 +3,8 @@ layout: post
 title: "Windows 符号链接"
 section: tools
 tags:
-- symbolic link
+- windows
+- command
 ---
 
 ```

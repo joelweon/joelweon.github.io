@@ -4,8 +4,8 @@ title: WSL 설치하기
 section: server
 tags:
 - wsl
-- linux
 - windows
+- install
 ---
 
 # install WSL

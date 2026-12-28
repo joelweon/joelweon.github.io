@@ -3,9 +3,8 @@ layout: post
 title: "《Toby 的 Spring》学习笔记"
 section: study
 tags:
-- toby
 - spring
-- java
+- book
 ---
 
 - 封装

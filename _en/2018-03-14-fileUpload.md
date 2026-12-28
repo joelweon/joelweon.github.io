@@ -3,9 +3,8 @@ layout:  post
 title: "File upload"
 section: backend
 tags:
-- database
-- oracle
-- count
+- file-upload
+- jsp
 ---
 
 ```javascript

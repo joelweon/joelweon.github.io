@@ -4,7 +4,7 @@ title: 오라클 characterset
 section: database
 tags:
 - oracle
-- characterset
+- encoding
 ---
 
 ### 문자셋 확인

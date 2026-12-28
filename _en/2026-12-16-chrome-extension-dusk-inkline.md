@@ -3,10 +3,8 @@ layout: post
 title: "Building two Chrome extensions and publishing them to the Web Store (Dusk · Inkline)"
 section: frontend
 tags:
-- chrome-extension
+- chrome
 - typescript
-- vite
-- manifest-v3
 ---
 
 This is my first post in a long while, since 2022. Over about three weeks from late November 2026, I built two Chrome extensions and published them to the Chrome Web Store.

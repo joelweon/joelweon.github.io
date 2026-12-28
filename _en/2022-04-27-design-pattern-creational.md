@@ -3,7 +3,7 @@ layout: post
 title: "Design patterns (creational) with Java"
 section: study
 tags:
-- design_pattern
+- design-pattern
 - java
 ---
 

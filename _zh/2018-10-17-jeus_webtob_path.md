@@ -5,8 +5,6 @@ section: server
 tags:
 - jeus
 - webtob
-- path
-- error
 - command
 ---
 

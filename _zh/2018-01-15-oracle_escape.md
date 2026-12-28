@@ -3,8 +3,8 @@ layout:  post
 title: "Oracle ASCII CHR"
 section: database
 tags:
-- database
 - oracle
+- sql
 ---
 
 - 双引号

@@ -3,9 +3,8 @@ layout:  post
 title: 오라클 over count
 section: database
 tags:
-- database
 - oracle
-- count
+- sql
 ---
 
 COUNT(*) OVER () : 전체행 카운트

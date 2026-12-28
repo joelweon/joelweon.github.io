@@ -4,7 +4,7 @@ title: "cookie 与 session 的区别"
 section: web
 tags:
 - cookie
-- session
+- http
 ---
 
 ### cookie

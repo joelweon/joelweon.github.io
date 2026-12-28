@@ -3,8 +3,9 @@ layout: post
 title: "Refactoring, 2nd Edition: Introduction"
 section: study
 tags:
-- javascript
 - refactoring
+- javascript
+- book
 ---
 
 

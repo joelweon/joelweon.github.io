@@ -4,7 +4,7 @@ title: "Granting permissions from the command line on Windows (icacls)"
 section: tools
 tags:
 - windows
-- icacls
+- command
 ---
 
 `icacls "<folder name>" /grant <username>:F`

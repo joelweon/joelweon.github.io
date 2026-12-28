@@ -4,6 +4,7 @@ title: "设置 EGit author"
 section: tools
 tags:
 - eclipse
+- git
 ---
 
 #### 设置 Eclipse 的 commit author、committer

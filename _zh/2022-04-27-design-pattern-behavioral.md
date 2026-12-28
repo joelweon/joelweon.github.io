@@ -3,7 +3,7 @@ layout: post
 title: "设计模式（行为型模式）with Java"
 section: study
 tags:
-- design_pattern
+- design-pattern
 - java
 ---
 

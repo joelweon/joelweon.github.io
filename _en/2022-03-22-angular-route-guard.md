@@ -4,7 +4,6 @@ title: "Angular route guards"
 section: frontend
 tags:
 - angular
-- guard
 ---
 
 A route guard controls access to modules or components through the router, checking things like permissions.  

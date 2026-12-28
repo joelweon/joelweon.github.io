@@ -3,8 +3,8 @@ layout: post
 title: "JavaScript 换行符错误"
 section: frontend
 tags:
+- javascript
 - error
-- carriage return
 ---
 
 

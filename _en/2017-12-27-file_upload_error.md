@@ -3,8 +3,8 @@ layout:  post
 title: "Chrome window closes when attaching a file"
 section: web
 tags:
+- file-upload
 - chrome
-- hnc
 - error
 ---
 

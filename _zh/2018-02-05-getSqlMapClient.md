@@ -3,10 +3,8 @@ layout:  post
 title: "queryForList 与 queryForObject 的区别"
 section: database
 tags:
-- database
-- dao
-- oracle
 - ibatis
+- java
 ---
 
 

@@ -3,9 +3,8 @@ layout:  post
 title: "触发器约束条件错误"
 section: database
 tags:
-- database
 - oracle
-- unique
+- error
 ---
 
 ### SQL_DEVELOPER

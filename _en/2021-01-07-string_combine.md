@@ -3,7 +3,6 @@ layout: post
 title: "Ways to Concatenate Strings in Java"
 section: backend
 tags:
-- string
 - java
 ---
 

@@ -3,7 +3,8 @@ layout: post
 title: "Web 标准与无障碍"
 section: web
 tags:
-- web
+- html
+- css
 ---
 
 1. title 属性只能在 head 中放置一次。

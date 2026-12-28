@@ -3,8 +3,9 @@ layout: post
 title: "《重构（第 2 版）》：引言"
 section: study
 tags:
-- javascript
 - refactoring
+- javascript
+- book
 ---
 
 

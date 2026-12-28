@@ -3,9 +3,8 @@ layout: post
 title: "Java Excel notes (HSSF)"
 section: backend
 tags:
-- oracle
-- ibatis
-- iterate
+- java
+- excel
 ---
 
 #### Source for file input/output

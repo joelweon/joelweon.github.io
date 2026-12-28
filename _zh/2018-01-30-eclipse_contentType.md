@@ -4,8 +4,7 @@ title: "Eclipse 编码设置（Content Types）"
 section: tools
 tags:
 - eclipse
-- content type
-- utf-8
+- encoding
 ---
 
 [![Eclipse 中将 XML Files 编码设为 UTF-8](/assets/img/20180130_092000.jpg)](/assets/img/20180130_092000.jpg)

@@ -4,6 +4,7 @@ title: "Setting the EGit author"
 section: tools
 tags:
 - eclipse
+- git
 ---
 
 #### Setting the commit author and committer in Eclipse

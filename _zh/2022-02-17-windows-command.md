@@ -3,10 +3,8 @@ layout: post
 title: "Windows 命令（tasklist）"
 section: tools
 tags:
-- cmd
-- command
-- java
 - windows
+- command
 ---
 
 ### 创建 zip（-force 表示覆盖）

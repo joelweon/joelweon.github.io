@@ -3,9 +3,7 @@ layout: post
 title: "Making IntelliJ Code Style Compatible with Prettier (ESLint)"
 section: tools
 tags:
-- prettier
 - eslint
-- formatter
 - intellij
 ---
 

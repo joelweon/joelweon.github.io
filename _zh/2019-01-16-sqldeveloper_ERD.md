@@ -3,7 +3,7 @@ layout: post
 title: "SQL Developer 中的 ERD"
 section: database
 tags:
-- sql
+- oracle
 - sqldeveloper
 ---
 

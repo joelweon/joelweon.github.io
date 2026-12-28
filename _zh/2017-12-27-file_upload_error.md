@@ -3,8 +3,8 @@ layout:  post
 title: "Chrome 添加附件时浏览器窗口关闭的错误"
 section: web
 tags:
+- file-upload
 - chrome
-- hnc
 - error
 ---
 

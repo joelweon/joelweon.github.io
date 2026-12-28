@@ -4,8 +4,7 @@ title: PROCEDURE, FUNCTION 문자열 검색
 section: database
 tags:
 - oracle
-- procedure
-- function
+- sql
 ---
 
 ```sql

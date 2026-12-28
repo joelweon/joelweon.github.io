@@ -4,6 +4,7 @@ title: 한글 다운로드 인코딩
 section: web
 tags:
 - encoding
+- java
 ---
 
 한글 다운로드 시에 한글 깨짐 현상을 피하기 위해서 

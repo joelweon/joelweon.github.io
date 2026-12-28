@@ -3,10 +3,8 @@ layout:  post
 title: "DBMS_OUTPUT.PUT_LINE: SQL Developer vs. DBeaver"
 section: database
 tags:
-- database
-- dao
 - oracle
-- ibatis
+- sqldeveloper
 ---
 
 ### SQL_DEVELOPER

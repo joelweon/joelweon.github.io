@@ -4,7 +4,6 @@ title: "Querying Oracle jobs"
 section: database
 tags:
 - oracle
-- job
 ---
 
 #### Query jobs

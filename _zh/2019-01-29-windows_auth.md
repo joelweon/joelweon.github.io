@@ -4,7 +4,7 @@ title: "在 Windows 中用命令授予权限（icacls）"
 section: tools
 tags:
 - windows
-- icacls
+- command
 ---
 
 `icacls "<folder name>" /grant <username>:F`

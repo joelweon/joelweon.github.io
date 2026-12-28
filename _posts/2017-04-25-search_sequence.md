@@ -3,8 +3,7 @@ layout:  post
 title: 검색&ID시퀀스
 section: database
 tags:
-- search
-- sequence
+- oracle
 - egov
 ---
 

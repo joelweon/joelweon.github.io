@@ -4,6 +4,7 @@ title: "以 Windows 服务方式运行 Jenkins"
 section: server
 tags:
 - jenkins
+- ci
 ---
 
 开发环境

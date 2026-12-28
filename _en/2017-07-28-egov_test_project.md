@@ -4,7 +4,7 @@ title: "Creating a Test Project with the eGovFrame"
 section: backend
 tags:
 - egov
-- project
+- oracle
 ---
 
 **1. Create the project - New eGovFrame Web Project**

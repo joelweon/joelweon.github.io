@@ -3,8 +3,8 @@ layout: post
 title: "无需重启服务器自动编译 class 文件"
 section: server
 tags:
-- sql
-- sqldeveloper
+- java
+- spring
 ---
 
 ### 下载 springloaded jar

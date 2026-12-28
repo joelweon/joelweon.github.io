@@ -4,7 +4,7 @@ title: "Oracle character set"
 section: database
 tags:
 - oracle
-- characterset
+- encoding
 ---
 
 ### Check the character set

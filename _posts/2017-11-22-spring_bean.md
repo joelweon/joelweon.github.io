@@ -3,6 +3,8 @@ layout:  post
 title: 스프링 bean & java
 section: backend
 tags:
+- spring
+- java
 ---
 
 ### 스프링에서 빈을 와이어링하는 간단한 예

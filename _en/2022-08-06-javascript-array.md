@@ -4,7 +4,6 @@ title: "Which JavaScript array methods mutate the original array?"
 section: frontend
 tags:
 - javascript
-- array
 ---
 
 ## Does not change the original array

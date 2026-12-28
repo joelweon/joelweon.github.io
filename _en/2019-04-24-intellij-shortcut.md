@@ -4,7 +4,6 @@ title: "IntelliJ shortcuts"
 section: tools
 tags:
 - intellij
-- shortcut
 ---
 
 ### if, try-catch, etc. : Ctrl+Alt+T

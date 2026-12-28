@@ -3,8 +3,8 @@ layout:  post
 title: 웹 어플리케이션
 section: web
 tags:
-- web
 - spring
+- java
 ---
 
 서버 구동

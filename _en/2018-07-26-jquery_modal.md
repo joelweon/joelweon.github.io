@@ -3,8 +3,8 @@ layout: post
 title: "jQuery modal"
 section: frontend
 tags:
-- jquery
 - javascript
+- jquery
 ---
 
 

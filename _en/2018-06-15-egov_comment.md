@@ -3,9 +3,8 @@ layout:  post
 title: "eGovFrame Common Components: SQL Table and Column Comments"
 section: backend
 tags:
-- egovframework
+- egov
 - sql
-- comment
 ---
 
 COM_ERD v2.0.0.erwin

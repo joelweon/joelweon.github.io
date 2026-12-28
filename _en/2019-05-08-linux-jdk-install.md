@@ -4,7 +4,7 @@ title: "Installing the JDK on Linux"
 section: server
 tags:
 - linux
-- jdk
+- java
 - install
 ---
 

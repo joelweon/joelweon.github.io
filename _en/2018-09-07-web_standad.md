@@ -3,7 +3,8 @@ layout: post
 title: "Web standards and accessibility"
 section: web
 tags:
-- web
+- html
+- css
 ---
 
 1. The title attribute must be placed inside head only once.

@@ -4,7 +4,7 @@ title: Windows에서 명령어로 권한부여(icacls)
 section: tools
 tags:
 - windows
-- icacls
+- command
 ---
 
 `icacls "폴더명" /grant 유저명:F`

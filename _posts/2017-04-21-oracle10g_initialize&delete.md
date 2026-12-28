@@ -4,8 +4,7 @@ title: 오라클10g 설치&삭제
 section: database
 tags:
 - oracle
-- 설치
-- 삭제
+- install
 ---
 
 ## 오라클 10g 설치

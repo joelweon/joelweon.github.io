@@ -3,9 +3,8 @@ layout:  post
 title: java Excel 정리(HSSF)
 section: backend
 tags:
-- oracle
-- ibatis
-- iterate
+- java
+- excel
 ---
 
 #### 파일 입출력을 위한 소스

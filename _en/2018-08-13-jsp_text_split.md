@@ -3,9 +3,7 @@ layout: post
 title: "Truncating text in a JSP list"
 section: backend
 tags:
-- oracle
-- ibatis
-- iterate
+- jsp
 ---
 
 #### Show ... for text over the limit

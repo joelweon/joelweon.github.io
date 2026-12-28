@@ -3,8 +3,8 @@ layout: post
 title: "Single vs. Double Quotes: Usage Ratio in JavaScript"
 section: frontend
 tags:
-- statistics
-- quotation
+- javascript
+- eslint
 ---
 
 

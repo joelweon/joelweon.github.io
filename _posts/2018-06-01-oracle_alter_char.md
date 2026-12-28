@@ -5,6 +5,7 @@ section: database
 tags:
 - oracle
 - sql
+- error
 ---
 
 ```

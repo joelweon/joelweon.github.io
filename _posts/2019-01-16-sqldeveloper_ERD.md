@@ -3,7 +3,7 @@ layout:  post
 title: SQLDeveloper
 section: database
 tags:
-- sql
+- oracle
 - sqldeveloper
 ---
 

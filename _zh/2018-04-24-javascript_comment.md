@@ -4,7 +4,7 @@ title: "JavaScript 中的 !-- 注释"
 section: frontend
 tags:
 - javascript
-- comment
+- html
 ---
 
 

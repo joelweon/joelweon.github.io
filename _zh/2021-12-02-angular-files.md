@@ -4,7 +4,6 @@ title: "Angular 项目的默认文件说明"
 section: frontend
 tags:
 - angular
-- frontend
 ---
 
 ### app.component.{ts, html, css, spec.ts}

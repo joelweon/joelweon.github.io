@@ -4,8 +4,7 @@ title: "git 克隆指定 branch"
 section: tools
 tags:
 - git
-- clone
-- branch
+- command
 ---
 
 ```

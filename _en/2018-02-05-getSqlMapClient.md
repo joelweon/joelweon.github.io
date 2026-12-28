@@ -3,10 +3,8 @@ layout:  post
 title: "queryForList vs. queryForObject"
 section: database
 tags:
-- database
-- dao
-- oracle
 - ibatis
+- java
 ---
 
 

@@ -4,9 +4,6 @@ title: "Oracle 索引分析"
 section: database
 tags:
 - oracle
-- db
-- index
-- analyze
 ---
 
 ### 通过表查询索引

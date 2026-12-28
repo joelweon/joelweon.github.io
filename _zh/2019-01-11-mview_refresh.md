@@ -4,7 +4,6 @@ title: "手动刷新 MVIEW"
 section: database
 tags:
 - oracle
-- mview
 ---
 
 ```

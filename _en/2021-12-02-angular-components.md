@@ -4,7 +4,6 @@ title: "The Building Blocks of Angular"
 section: frontend
 tags:
 - angular
-- frontend
 ---
 
 ## Angular is CBD (component-based development).

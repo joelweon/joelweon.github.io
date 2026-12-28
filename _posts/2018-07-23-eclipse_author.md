@@ -4,6 +4,7 @@ title: EGit author 설정
 section: tools
 tags:
 - eclipse
+- git
 ---
 
 #### 이클립스 commit author, committer 설정

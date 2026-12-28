@@ -3,8 +3,7 @@ layout: post
 title: "搜索与 ID 序列"
 section: database
 tags:
-- search
-- sequence
+- oracle
 - egov
 ---
 

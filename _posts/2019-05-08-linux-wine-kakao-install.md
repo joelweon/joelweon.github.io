@@ -4,8 +4,6 @@ title: linux wine 설치(+kakaoTalk)
 section: etc
 tags:
 - linux
-- wine
-- kakao
 - install
 ---
 

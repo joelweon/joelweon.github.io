@@ -5,7 +5,6 @@ section: tools
 tags:
 - git
 - command
-- tag
 ---
 
 ### 查看 1 条 git history

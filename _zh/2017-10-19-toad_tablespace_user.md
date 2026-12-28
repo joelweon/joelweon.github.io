@@ -3,10 +3,9 @@ layout: post
 title: "在 Toad 中创建表空间"
 section: database
 tags:
+- oracle
 - toad
 - tablespace
-- user
-- role
 ---
 ### 在 Toad 中创建表空间
 

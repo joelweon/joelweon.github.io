@@ -3,9 +3,7 @@ layout: post
 title: "JSP 列表中截断文字"
 section: backend
 tags:
-- oracle
-- ibatis
-- iterate
+- jsp
 ---
 
 #### 超出的文字用 ... 显示

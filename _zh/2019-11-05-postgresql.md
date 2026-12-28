@@ -4,7 +4,6 @@ title: "PostgreSQL 命令与查询"
 section: database
 tags:
 - postgresql
-- enum
 ---
 
 su - postgres

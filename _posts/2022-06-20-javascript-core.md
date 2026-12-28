@@ -3,13 +3,7 @@ layout:  post
 title: JavaScript Core
 section: frontend
 tags:
-- execution context
 - javascript
-- lexical environment
-- closure
-- call stack
-- scope
-- event loop
 ---
 
 ## var vs let

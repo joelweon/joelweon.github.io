@@ -4,7 +4,7 @@ title: "Oracle 字符集（characterset）"
 section: database
 tags:
 - oracle
-- characterset
+- encoding
 ---
 
 ### 查看字符集

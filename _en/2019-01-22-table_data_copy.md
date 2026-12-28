@@ -4,9 +4,7 @@ title: "Copying data from one column to another within a table"
 section: database
 tags:
 - oracle
-- data
-- table
-- column
+- sql
 ---
 
 #### Copy data from the SECR_UPD_DT column to the REG_DT column

@@ -3,10 +3,9 @@ layout:  post
 title: 토드에서 테이블스페이스 생성
 section: database
 tags:
+- oracle
 - toad
 - tablespace
-- user
-- role
 ---
 ### 토드에서 테이블스페이스 생성
 

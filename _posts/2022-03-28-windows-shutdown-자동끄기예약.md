@@ -4,7 +4,6 @@ title: windows shutdown 자동끄기
 section: tools
 tags:
 - windows
-- shutdown
 - command
 ---
 

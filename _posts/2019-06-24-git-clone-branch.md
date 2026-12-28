@@ -4,8 +4,7 @@ title: git branch clone 하기
 section: tools
 tags:
 - git
-- clone
-- branch
+- command
 ---
 
 ```

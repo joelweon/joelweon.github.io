@@ -3,8 +3,8 @@ layout:  post
 title: 테이블 복제
 section: database
 tags:
-- database
-- table
+- oracle
+- sql
 ---
 
 ### 테이블 스키마 및 데이터 복제

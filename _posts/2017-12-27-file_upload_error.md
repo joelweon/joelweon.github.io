@@ -3,8 +3,8 @@ layout:  post
 title: 크롬 파일첨부시 인터넷창 종료 에러
 section: web
 tags:
+- file-upload
 - chrome
-- hnc
 - error
 ---
 

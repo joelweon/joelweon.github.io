@@ -3,8 +3,8 @@ layout:  post
 title: 오라클 ASCII CHR
 section: database
 tags:
-- database
 - oracle
+- sql
 ---
 
 - 쌍따옴표

@@ -3,9 +3,8 @@ layout:  post
 title: "Oracle 合并列"
 section: database
 tags:
-- database
 - oracle
-- listagg
+- sql
 ---
 
 ```sql

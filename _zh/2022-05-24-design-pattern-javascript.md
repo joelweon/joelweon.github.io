@@ -3,7 +3,7 @@ layout: post
 title: "设计模式（结构型模式）with JavaScript"
 section: study
 tags:
-- design_pattern
+- design-pattern
 - javascript
 ---
 

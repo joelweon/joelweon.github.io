@@ -4,7 +4,6 @@ title: "Windows 定时自动关机（shutdown）"
 section: tools
 tags:
 - windows
-- shutdown
 - command
 ---
 

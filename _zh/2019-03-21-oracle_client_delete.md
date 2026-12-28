@@ -4,8 +4,7 @@ title: "卸载 Oracle 客户端"
 section: database
 tags:
 - oracle
-- client
-- delete
+- install
 ---
 
 ### 通过表查询索引

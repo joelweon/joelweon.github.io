@@ -4,10 +4,8 @@ title: 제우스와 톰캣 JSP로드 차이(에러)
 section: server
 tags:
 - jeus
-- webtob
-- path
-- error
-- command
+- tomcat
+- spring
 ---
 
 톰캣환경에서 dispatcher-servlet.xml 에서 mvc:default-servlet-handler(`<mvc:default-servlet-handler />`) 는 dispatcher-servlet이 처리하지 못한 요청을 서블릿 컨테이너의 DefaultServlet에게 넘겨주는 역할을 하는 핸들러이다.

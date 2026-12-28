@@ -4,7 +4,6 @@ title: "解除 Oracle USER 锁定"
 section: database
 tags:
 - oracle
-- imp
 ---
 
 ```

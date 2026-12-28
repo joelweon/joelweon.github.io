@@ -5,8 +5,6 @@ section: database
 tags:
 - oracle
 - tablespace
-- user
-- lang
 ---
 
 ### 관리자로그인

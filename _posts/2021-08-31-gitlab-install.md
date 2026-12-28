@@ -4,8 +4,8 @@ title: WSL에서 gitlab 설치하기
 section: server
 tags:
 - git
-- gitlab
 - wsl
+- install
 ---
 
 # install gitlab in WSL

@@ -4,7 +4,6 @@ title: "eGov Validator"
 section: backend
 tags:
 - egov
-- xml
 ---
 
 resources/egovframework/spring/context-validator.xml  

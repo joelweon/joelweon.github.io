@@ -3,9 +3,8 @@ layout:  post
 title: "Unique constraint error in a trigger"
 section: database
 tags:
-- database
 - oracle
-- unique
+- error
 ---
 
 ### SQL_DEVELOPER

@@ -4,6 +4,7 @@ title: Jenkins 서비스에서 실행
 section: server
 tags:
 - jenkins
+- ci
 ---
 
 개발 환경

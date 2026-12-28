@@ -3,7 +3,7 @@ layout: post
 title: "ERDs in SQL Developer"
 section: database
 tags:
-- sql
+- oracle
 - sqldeveloper
 ---
 

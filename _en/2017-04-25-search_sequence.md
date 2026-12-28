@@ -3,8 +3,7 @@ layout: post
 title: "Search & ID Sequences"
 section: database
 tags:
-- search
-- sequence
+- oracle
 - egov
 ---
 

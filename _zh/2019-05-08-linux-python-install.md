@@ -4,7 +4,6 @@ title: "Linux 安装 Python"
 section: server
 tags:
 - linux
-- python
 - install
 ---
 

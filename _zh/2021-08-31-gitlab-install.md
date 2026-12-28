@@ -4,8 +4,8 @@ title: "在 WSL 中安装 GitLab"
 section: server
 tags:
 - git
-- gitlab
 - wsl
+- install
 ---
 
 # 在 WSL 中安装 GitLab

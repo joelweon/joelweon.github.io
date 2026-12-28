@@ -4,7 +4,6 @@ title: Angular guard
 section: frontend
 tags:
 - angular
-- guard
 ---
 
 Route Guard는 라우터를 통해 모듈이나 컴포넌트 접근 제어를 하는 것으로 권한 등을 체크한다.  

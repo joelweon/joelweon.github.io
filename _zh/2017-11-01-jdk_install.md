@@ -3,7 +3,7 @@ layout: post
 title: "安装 JDK"
 section: server
 tags:
-- jdk
+- java
 - install
 ---
 

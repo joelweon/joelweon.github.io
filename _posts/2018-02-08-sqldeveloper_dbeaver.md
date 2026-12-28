@@ -3,10 +3,8 @@ layout:  post
 title: DBMS_OUTPUT.PUT_LINE 차이점
 section: database
 tags:
-- database
-- dao
 - oracle
-- ibatis
+- sqldeveloper
 ---
 
 ### SQL_DEVELOPER

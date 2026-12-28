@@ -3,7 +3,8 @@ layout:  post
 title: 웹표준, 접근성
 section: web
 tags:
-- web
+- html
+- css
 ---
 
 1. tltle 속성은 한번만 head안에 넣어야한다.

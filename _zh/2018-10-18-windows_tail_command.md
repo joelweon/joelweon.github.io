@@ -4,7 +4,6 @@ title: "在 Windows 中使用 tail 命令"
 section: tools
 tags:
 - windows
-- tail
 - command
 ---
 

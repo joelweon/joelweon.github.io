@@ -4,8 +4,7 @@ title: "Uninstalling Oracle 11g"
 section: database
 tags:
 - oracle
-- delete
-- 11g
+- install
 ---
 
 ### 1. Uninstall using the batch file

@@ -4,9 +4,6 @@ title: "Analyzing Oracle indexes"
 section: database
 tags:
 - oracle
-- db
-- index
-- analyze
 ---
 
 ### Look up indexes by table

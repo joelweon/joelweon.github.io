@@ -4,7 +4,7 @@ title: cookie와 session 차이
 section: web
 tags:
 - cookie
-- session
+- http
 ---
 
 ### cookie

@@ -3,6 +3,8 @@ layout:  post
 title: "Spring Bean：Java 配置与 XML 配置"
 section: backend
 tags:
+- spring
+- java
 ---
 
 ### 在 Spring 中装配 Bean 的简单示例

@@ -4,8 +4,7 @@ title: 오라클 클라이언트 삭제
 section: database
 tags:
 - oracle
-- client
-- delete
+- install
 ---
 
 ### 테이블을 통해 인덱스 조회

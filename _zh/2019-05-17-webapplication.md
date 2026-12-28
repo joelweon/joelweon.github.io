@@ -3,8 +3,8 @@ layout: post
 title: "Spring Web 应用的启动与请求处理"
 section: web
 tags:
-- web
 - spring
+- java
 ---
 
 服务器启动

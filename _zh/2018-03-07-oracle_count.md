@@ -3,9 +3,8 @@ layout:  post
 title: "Oracle COUNT OVER 等分析函数"
 section: database
 tags:
-- database
 - oracle
-- count
+- sql
 ---
 
 COUNT(*) OVER () : 所有行的计数

@@ -3,7 +3,6 @@ layout: post
 title: "ngForm in Angular"
 section: frontend
 tags:
-- ngForm
 - angular
 ---
 

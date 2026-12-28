@@ -3,9 +3,9 @@ layout:  post
 title: "JEUS webserver setup"
 section: server
 tags:
-- database
-- oracle
-- listagg
+- jeus
+- webtob
+- error
 ---
 
 ```

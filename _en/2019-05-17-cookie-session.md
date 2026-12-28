@@ -4,7 +4,7 @@ title: "Difference between cookies and sessions"
 section: web
 tags:
 - cookie
-- session
+- http
 ---
 
 ### cookie

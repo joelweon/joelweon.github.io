@@ -3,9 +3,7 @@ layout:  post
 title: "A method for copying VOs"
 section: backend
 tags:
-- database
-- oracle
-- count
+- java
 ---
 
 import org.apache.commons.beanutils.BeanUtils;

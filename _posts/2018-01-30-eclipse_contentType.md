@@ -4,8 +4,7 @@ title: 이클립스 언어설정(Content Type)
 section: tools
 tags:
 - eclipse
-- content type
-- utf-8
+- encoding
 ---
 
 [![이클립스 XML Files 인코딩을 UTF-8 로 설정한 화면](/assets/img/20180130_092000.jpg)](/assets/img/20180130_092000.jpg)

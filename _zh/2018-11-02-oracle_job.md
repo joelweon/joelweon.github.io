@@ -4,7 +4,6 @@ title: "查询 Oracle 作业（job）"
 section: database
 tags:
 - oracle
-- job
 ---
 
 #### 查询 JOB

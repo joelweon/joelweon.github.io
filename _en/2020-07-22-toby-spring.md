@@ -3,9 +3,8 @@ layout: post
 title: "Toby's Spring Study Notes"
 section: study
 tags:
-- toby
 - spring
-- java
+- book
 ---
 
 - Encapsulation

@@ -4,7 +4,6 @@ title: PostgreSQL
 section: database
 tags:
 - postgresql
-- enum
 ---
 
 su - postgres

@@ -3,9 +3,8 @@ layout: post
 title: "Migrating from SVN to Git with git-svn"
 section: tools
 tags:
-- svn
 - git
-- migration
+- svn
 ---
 
 # SVN to GIT migration in WSL

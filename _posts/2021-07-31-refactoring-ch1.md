@@ -3,8 +3,9 @@ layout:  post
 title: Refactoring ch1
 section: study
 tags:
-- javascript
 - refactoring
+- javascript
+- book
 ---
 
 > 리팩토링2 책을 보고 정리하는 개인 공부용 정리글입니다.

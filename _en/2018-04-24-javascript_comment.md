@@ -4,7 +4,7 @@ title: "The !-- comment in JavaScript"
 section: frontend
 tags:
 - javascript
-- comment
+- html
 ---
 
 

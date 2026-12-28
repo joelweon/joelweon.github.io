@@ -4,7 +4,6 @@ title: "Using the tail command on Windows"
 section: tools
 tags:
 - windows
-- tail
 - command
 ---
 

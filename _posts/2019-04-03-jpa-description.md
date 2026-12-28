@@ -4,8 +4,7 @@ title: JPA 관련 팁
 section: backend
 tags:
 - jpa
-- entity
-- joincolumn
+- java
 ---
 
 ### hibernate.hbm2ddl.auto 속성 : p127 (persistence.xml)

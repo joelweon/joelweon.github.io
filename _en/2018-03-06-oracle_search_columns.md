@@ -3,9 +3,8 @@ layout:  post
 title: "Finding Oracle tables by column name"
 section: database
 tags:
-- database
 - oracle
-- columns
+- sql
 ---
 
 ### 

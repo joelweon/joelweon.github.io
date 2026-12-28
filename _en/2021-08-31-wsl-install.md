@@ -4,8 +4,8 @@ title: "Installing WSL"
 section: server
 tags:
 - wsl
-- linux
 - windows
+- install
 ---
 
 # install WSL

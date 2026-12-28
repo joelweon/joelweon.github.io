@@ -4,8 +4,7 @@ title: "Uninstalling the Oracle client"
 section: database
 tags:
 - oracle
-- client
-- delete
+- install
 ---
 
 ### Look up indexes by table

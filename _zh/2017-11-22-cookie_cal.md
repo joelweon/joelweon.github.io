@@ -4,6 +4,7 @@ title: "Cookie"
 section: web
 tags:
 - cookie
+- javascript
 ---
 
 ```javascript

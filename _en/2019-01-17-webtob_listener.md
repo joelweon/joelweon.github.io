@@ -4,8 +4,6 @@ title: "WebtoB listener and thread pool explained"
 section: server
 tags:
 - webtob
-- thread
-- listener
 ---
 
 ### WebtoB listener

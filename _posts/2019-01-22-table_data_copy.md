@@ -4,9 +4,7 @@ title: 한 테이블에 있는 데이터 다른 컬럼으로 복사
 section: database
 tags:
 - oracle
-- data
-- table
-- column
+- sql
 ---
 
 #### SECR_UPD_DT 컬럼을 REG_DT 컬럼에 데이터 복사하기

@@ -4,7 +4,6 @@ title: "Calculating a Sum and Comparing Values in Excel"
 section: etc
 tags:
 - excel
-- non-dev
 ---
 
 

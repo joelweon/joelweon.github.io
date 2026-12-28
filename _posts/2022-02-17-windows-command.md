@@ -3,10 +3,8 @@ layout:  post
 title: windows 명령어(tasklist)
 section: tools
 tags:
-- cmd
-- command
-- java
 - windows
+- command
 ---
 
 ### zip 만들기(-force 덮어쓰기)

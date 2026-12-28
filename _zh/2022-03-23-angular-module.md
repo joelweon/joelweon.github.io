@@ -4,7 +4,6 @@ title: "Angular 模块"
 section: frontend
 tags:
 - angular
-- module
 ---
 
 > [ngModule - Angular docs](https://angular.kr/guide/ngmodules)

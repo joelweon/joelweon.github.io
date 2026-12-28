@@ -4,7 +4,6 @@ title: "Chrome 本地连接（localhost）"
 section: tools
 tags:
 - chrome
-- localhost
 ---
 
 ### 快捷方式 -> 目标

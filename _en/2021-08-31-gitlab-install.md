@@ -4,8 +4,8 @@ title: "Installing GitLab on WSL"
 section: server
 tags:
 - git
-- gitlab
 - wsl
+- install
 ---
 
 # install gitlab in WSL

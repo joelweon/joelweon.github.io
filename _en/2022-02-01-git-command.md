@@ -5,7 +5,6 @@ section: tools
 tags:
 - git
 - command
-- tag
 ---
 
 ### View 1 git history entry

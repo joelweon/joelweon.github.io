@@ -4,7 +4,7 @@ title: "Checking byte length in JavaScript"
 section: frontend
 tags:
 - javascript
-- byte
+- encoding
 ---
 
 ### Checking the byte length of Korean text with JavaScript

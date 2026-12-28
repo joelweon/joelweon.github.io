@@ -3,7 +3,9 @@ layout:  post
 title: 코드값에러
 section: backend
 tags:
-- 
+- ibatis
+- sql
+- error
 
 ---
 

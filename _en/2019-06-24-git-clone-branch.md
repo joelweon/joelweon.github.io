@@ -4,8 +4,7 @@ title: "Cloning a specific git branch"
 section: tools
 tags:
 - git
-- clone
-- branch
+- command
 ---
 
 ```

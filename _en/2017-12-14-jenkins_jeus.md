@@ -5,6 +5,7 @@ section: server
 tags:
 - jenkins
 - jeus
+- ci
 ---
 
 `https://192.0.2.10/svn/<repository>`

@@ -4,8 +4,6 @@ title: "保存 Windows 锁屏界面的 Windows 聚焦图片"
 section: etc
 tags:
 - windows
-- background
-- image
 ---
 
 1. 打开文件资源管理器，把下面的路径复制粘贴到顶部的地址栏，然后按 Enter 键。  

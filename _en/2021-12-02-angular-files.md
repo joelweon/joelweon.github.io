@@ -4,7 +4,6 @@ title: "Default Files in an Angular Project"
 section: frontend
 tags:
 - angular
-- frontend
 ---
 
 ### app.component.{ts, html, css, spec.ts}

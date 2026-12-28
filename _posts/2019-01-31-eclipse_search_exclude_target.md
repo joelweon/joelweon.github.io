@@ -4,8 +4,6 @@ title: 이클립스 tartget 폴더 제외하기
 section: tools
 tags:
 - eclipse
-- target
-- folder
 ---
 
 1) target 폴더 우측 클릭 -> properties -> Resource - Derived 체크

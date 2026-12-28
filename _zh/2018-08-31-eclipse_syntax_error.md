@@ -5,7 +5,6 @@ section: tools
 tags:
 - eclipse
 - error
-- systax
 ---
 
 1) 右键点击项目。  

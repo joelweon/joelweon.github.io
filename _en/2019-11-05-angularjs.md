@@ -4,9 +4,6 @@ title: "AngularJS directive & x2js & ng-bind"
 section: frontend
 tags:
 - angularjs
-- directive
-- x2js
-- ng-bind-html
 ---
 
 ### directive options (restrict:'AE')

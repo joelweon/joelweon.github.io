@@ -3,9 +3,8 @@ layout:  post
 title: "Oracle COUNT OVER and other analytic functions"
 section: database
 tags:
-- database
 - oracle
-- count
+- sql
 ---
 
 COUNT(*) OVER () : count of all rows

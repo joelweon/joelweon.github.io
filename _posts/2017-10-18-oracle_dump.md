@@ -4,7 +4,6 @@ title: 오라클 덤프
 section: database
 tags:
 - oracle
-- database
 - dump
 ---
 

@@ -3,10 +3,9 @@ layout: post
 title: "Creating a Tablespace in Toad"
 section: database
 tags:
+- oracle
 - toad
 - tablespace
-- user
-- role
 ---
 ### Creating a tablespace in Toad
 

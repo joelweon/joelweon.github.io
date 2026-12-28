@@ -4,7 +4,7 @@ title: "创建 eGovFrame 测试项目"
 section: backend
 tags:
 - egov
-- project
+- oracle
 ---
 
 **1. 创建项目 - New eGovFrame Web Project**

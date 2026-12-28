@@ -3,9 +3,7 @@ layout:  post
 title: prettier(eslint) 호환되게 intellij code style 수정
 section: tools
 tags:
-- prettier
 - eslint
-- formatter
 - intellij
 ---
 

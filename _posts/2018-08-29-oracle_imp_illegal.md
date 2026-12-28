@@ -4,7 +4,8 @@ title: 오라클 IMP 오류(illegal lob length marker 65535)
 section: database
 tags:
 - oracle
-- imp
+- dump
+- error
 ---
 
 ### IMP 오류

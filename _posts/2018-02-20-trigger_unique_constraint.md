@@ -3,9 +3,8 @@ layout:  post
 title: 트리거 제약조건 에러
 section: database
 tags:
-- database
 - oracle
-- unique
+- error
 ---
 
 ### SQL_DEVELOPER

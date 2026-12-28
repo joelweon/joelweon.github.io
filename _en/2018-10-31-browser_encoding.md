@@ -4,6 +4,7 @@ title: "Encoding Korean file names for download"
 section: web
 tags:
 - encoding
+- java
 ---
 
 To avoid broken Korean characters when downloading files with Korean names, 

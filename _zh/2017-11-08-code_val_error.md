@@ -3,7 +3,9 @@ layout: post
 title: "代码值错误"
 section: backend
 tags:
-- 
+- ibatis
+- sql
+- error
 
 ---
 

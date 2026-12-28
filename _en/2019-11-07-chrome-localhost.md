@@ -4,7 +4,6 @@ title: "Connecting locally in Chrome (localhost)"
 section: tools
 tags:
 - chrome
-- localhost
 ---
 
 ### Shortcut -> Target

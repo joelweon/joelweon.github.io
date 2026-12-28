@@ -4,7 +4,8 @@ title: "Oracle IMP 错误（illegal lob length marker 65535）"
 section: database
 tags:
 - oracle
-- imp
+- dump
+- error
 ---
 
 ### IMP 错误

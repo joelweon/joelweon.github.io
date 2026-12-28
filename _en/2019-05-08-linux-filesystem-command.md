@@ -4,7 +4,6 @@ title: "Linux file system commands"
 section: server
 tags:
 - linux
-- filesystem
 - command
 ---
 

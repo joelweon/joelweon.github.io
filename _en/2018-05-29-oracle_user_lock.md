@@ -4,7 +4,6 @@ title: "Unlocking an Oracle user"
 section: database
 tags:
 - oracle
-- imp
 ---
 
 ```

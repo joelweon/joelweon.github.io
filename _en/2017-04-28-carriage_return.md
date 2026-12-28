@@ -3,8 +3,8 @@ layout: post
 title: "Newline Character Error in JavaScript"
 section: frontend
 tags:
+- javascript
 - error
-- carriage return
 ---
 
 

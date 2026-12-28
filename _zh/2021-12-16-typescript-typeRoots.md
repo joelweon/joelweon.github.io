@@ -4,8 +4,6 @@ title: "TypeScript 的 typeRoots 编译选项"
 section: frontend
 tags:
 - typescript
-- compile
-- frontend
 ---
 
 

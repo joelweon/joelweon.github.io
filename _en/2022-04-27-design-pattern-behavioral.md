@@ -3,7 +3,7 @@ layout: post
 title: "Design patterns (behavioral) with Java"
 section: study
 tags:
-- design_pattern
+- design-pattern
 - java
 ---
 

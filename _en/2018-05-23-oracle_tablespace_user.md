@@ -5,8 +5,6 @@ section: database
 tags:
 - oracle
 - tablespace
-- user
-- lang
 ---
 
 ### Log in as administrator

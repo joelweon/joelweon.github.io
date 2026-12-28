@@ -4,7 +4,6 @@ title: PPT 영문 띄어쓰기시 문자 삭제되는 오류 설정
 section: etc
 tags:
 - powerpoint
-- non-dev
 ---
 
 자동으로 추천 단어를 사용해서 발생하는 문제.

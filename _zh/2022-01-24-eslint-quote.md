@@ -3,8 +3,8 @@ layout: post
 title: "JavaScript 中单引号与双引号的使用比例"
 section: frontend
 tags:
-- statistics
-- quotation
+- javascript
+- eslint
 ---
 
 

@@ -3,13 +3,7 @@ layout: post
 title: "JavaScript 核心概念"
 section: frontend
 tags:
-- execution context
 - javascript
-- lexical environment
-- closure
-- call stack
-- scope
-- event loop
 ---
 
 ## var vs let

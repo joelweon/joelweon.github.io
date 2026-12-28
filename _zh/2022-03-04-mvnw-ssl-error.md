@@ -4,9 +4,7 @@ title: "Spring Boot .\\mvnw 执行错误（SSL、PKIX）"
 section: backend
 tags:
 - spring
-- mvn
-- ssl
-- pkix
+- maven
 - error
 ---
 

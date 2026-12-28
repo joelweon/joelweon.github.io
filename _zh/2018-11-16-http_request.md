@@ -4,7 +4,6 @@ title: "获取 HTTP Request 信息"
 section: web
 tags:
 - http
-- request
 ---
 
 ### 查看 HTTP method

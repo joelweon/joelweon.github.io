@@ -4,7 +4,6 @@ title: "Angular 路由守卫"
 section: frontend
 tags:
 - angular
-- guard
 ---
 
 路由守卫（Route Guard）通过路由器控制对模块或组件的访问，用来检查权限等。  

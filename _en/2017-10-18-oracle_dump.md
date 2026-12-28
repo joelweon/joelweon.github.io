@@ -4,7 +4,6 @@ title: "Oracle Dumps: Moving from 11g to 10g"
 section: database
 tags:
 - oracle
-- database
 - dump
 ---
 

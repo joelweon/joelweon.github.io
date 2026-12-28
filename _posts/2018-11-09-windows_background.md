@@ -4,8 +4,6 @@ title: Windows 잠금 화면 Windows 추천 사진 저장
 section: etc
 tags:
 - windows
-- background
-- image
 ---
 
 1. 탐색기를 열고 상단의 주소 창에 아래의 경로를 복사 및 붙여넣기하고 Enter 키를 누릅니다.  

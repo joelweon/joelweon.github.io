@@ -44,11 +44,10 @@
 ## 글은 세 언어 (한국어 · 영문 · 중국어 간체)
 
 - 한국어 `_posts/X.md`, 영문 `_en/X.md`, 중국어 간체 `_zh/X.md`. **파일명이 같으면** 전환 링크·지구본 메뉴·`hreflang` 이 자동으로 이어진다 (`_includes/lang_pair.html`)
-- 새 글은 세 벌을 함께 쓰고, 한쪽 내용을 고치면 나머지도 고친다. `tags` 는 영문과 중국어가 같다
+- 새 글은 세 벌을 함께 쓰고, 한쪽 내용을 고치면 나머지도 고친다. `tags` 는 세 언어가 같고 영문 소문자와 하이픈만 쓴다. 새로 만들기 전에 /tags/ 에 있는 태그를 먼저 고른다
 - 글에서 이 블로그 글을 연결할 때는 같은 언어 주소로: `/en/YYYY/MM/DD/X.html`, `/zh/YYYY/MM/DD/X.html`
 - 화면: `/`, `/archive`, `/tags/` 와 앞에 `/en`, `/zh` 를 붙인 것. RSS 는 `/feed.xml`, `/en/feed.xml`, `/zh/feed.xml`. 언어끼리 글이 섞이지 않는다
 - 틀은 공용이고 문구만 나눈다: 언어 목록 `_data/langs.yml`, 공통 문구 `_data/ui.yml`, 메인 `_data/home.yml`, 주제 이름 `_data/sections.yml`. 언어를 더하는 순서는 `langs.yml` 맨 위 주석
-- 기사를 맡길 때 쓰는 지시문: `docs/duet-article-prompt.md`
 
 ## ⚠️ Three.js 갤러리 — 빌드 결과물을 커밋해야 함
 

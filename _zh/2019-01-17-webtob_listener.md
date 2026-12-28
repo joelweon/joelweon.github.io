@@ -4,8 +4,6 @@ title: "WebtoB 监听器与 Thread Pool 说明"
 section: server
 tags:
 - webtob
-- thread
-- listener
 ---
 
 ### WebtoB 监听器

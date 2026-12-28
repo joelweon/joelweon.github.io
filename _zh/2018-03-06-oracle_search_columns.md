@@ -3,9 +3,8 @@ layout:  post
 title: "Oracle 按列名查询表"
 section: database
 tags:
-- database
 - oracle
-- columns
+- sql
 ---
 
 ### 

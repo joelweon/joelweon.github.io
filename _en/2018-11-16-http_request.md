@@ -4,7 +4,6 @@ title: "Getting HTTP request information"
 section: web
 tags:
 - http
-- request
 ---
 
 ### Check the HTTP method

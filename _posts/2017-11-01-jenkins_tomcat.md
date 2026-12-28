@@ -5,6 +5,7 @@ section: server
 tags:
 - jenkins
 - tomcat
+- ci
 ---
 #### 젠킨스
 - 지속적인 통합(CI) 서버

@@ -3,7 +3,7 @@ layout: post
 title: "Design patterns (structural) with JavaScript"
 section: study
 tags:
-- design_pattern
+- design-pattern
 - javascript
 ---
 

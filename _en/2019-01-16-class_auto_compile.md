@@ -3,8 +3,8 @@ layout: post
 title: "Auto-compiling class files without restarting the server"
 section: server
 tags:
-- sql
-- sqldeveloper
+- java
+- spring
 ---
 
 ### Download the springloaded jar

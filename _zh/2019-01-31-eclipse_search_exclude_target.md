@@ -4,8 +4,6 @@ title: "在 Eclipse 中排除 target 文件夹"
 section: tools
 tags:
 - eclipse
-- target
-- folder
 ---
 
 1) 右键点击 target 文件夹 -> properties -> Resource - 勾选 Derived

@@ -4,7 +4,6 @@ title: Angular 기본 파일 설명
 section: frontend
 tags:
 - angular
-- frontend
 ---
 
 ### app.component.{ts, html, css, spec.ts}

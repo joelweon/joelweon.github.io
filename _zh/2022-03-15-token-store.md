@@ -3,10 +3,8 @@ layout: post
 title: "Token Store（JWT、InMemory、JDBC）"
 section: backend
 tags:
-- jwtTokenStore
-- inMemoryTokenStore
-- jdbcTokenStore
-- token
+- spring
+- security
 ---
 
 

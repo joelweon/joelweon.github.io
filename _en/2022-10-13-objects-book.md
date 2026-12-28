@@ -3,9 +3,9 @@ layout: post
 title: "Notes on the book \"Objects\""
 section: study
 tags:
-- java
-- object
 - oop
+- java
+- book
 ---
 
 

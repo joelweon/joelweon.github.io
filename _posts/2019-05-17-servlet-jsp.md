@@ -4,6 +4,7 @@ title: Servlet & JSP
 section: backend
 tags:
 - java
+- jsp
 ---
 
 ## Servlet

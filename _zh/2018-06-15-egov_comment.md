@@ -3,9 +3,8 @@ layout:  post
 title: "电子政务标准框架（eGovFrame）公共组件：SQL 表与字段注释"
 section: backend
 tags:
-- egovframework
+- egov
 - sql
-- comment
 ---
 
 COM_ERD v2.0.0.erwin

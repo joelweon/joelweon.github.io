@@ -4,9 +4,6 @@ title: 오라클 인덱스 분석
 section: database
 tags:
 - oracle
-- db
-- index
-- analyze
 ---
 
 ### 테이블을 통해 인덱스 조회

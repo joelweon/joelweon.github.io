@@ -3,9 +3,8 @@ layout:  post
 title: 전자정부 표준프레임워크 공통컴포넌트 코멘트
 section: backend
 tags:
-- egovframework
+- egov
 - sql
-- comment
 ---
 
 COM_ERD v2.0.0.erwin

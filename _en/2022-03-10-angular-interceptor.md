@@ -3,7 +3,6 @@ layout: post
 title: "HTTP Interceptors in Angular"
 section: frontend
 tags:
-- interceptor
 - angular
 ---
 

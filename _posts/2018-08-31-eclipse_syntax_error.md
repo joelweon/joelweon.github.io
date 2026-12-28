@@ -5,7 +5,6 @@ section: tools
 tags:
 - eclipse
 - error
-- systax
 ---
 
 1) 프로젝트 우클릭한다.  

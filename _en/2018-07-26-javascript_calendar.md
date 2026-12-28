@@ -3,9 +3,8 @@ layout:  post
 title: "JavaScript calendar setup (datepicker)"
 section: frontend
 tags:
-- jquery
 - javascript
-- calendar
+- jquery
 ---
 
 

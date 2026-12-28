@@ -3,9 +3,7 @@ layout:  post
 title: "复制 selectBox"
 section: frontend
 tags:
-- select
 - javascript
-- sql
 ---
 
 ### 复制 selectBox

@@ -4,7 +4,6 @@ title: "Installing VS Code on Linux"
 section: server
 tags:
 - linux
-- vscode
 - install
 ---
 

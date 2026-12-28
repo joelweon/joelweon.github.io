@@ -4,8 +4,7 @@ title: "Eclipse encoding settings (Content Types)"
 section: tools
 tags:
 - eclipse
-- content type
-- utf-8
+- encoding
 ---
 
 [![Eclipse XML Files encoding set to UTF-8](/assets/img/20180130_092000.jpg)](/assets/img/20180130_092000.jpg)

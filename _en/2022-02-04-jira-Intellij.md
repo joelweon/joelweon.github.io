@@ -3,7 +3,6 @@ layout: post
 title: "Using Jira with IntelliJ"
 section: tools
 tags:
-- jira
 - intellij
 ---
 

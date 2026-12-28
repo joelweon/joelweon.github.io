@@ -4,8 +4,7 @@ title: "卸载 Oracle 11g"
 section: database
 tags:
 - oracle
-- delete
-- 11g
+- install
 ---
 
 ### 1. 使用批处理文件卸载

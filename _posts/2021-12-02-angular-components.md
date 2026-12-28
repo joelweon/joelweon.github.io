@@ -4,7 +4,6 @@ title: Angular 구성 요소
 section: frontend
 tags:
 - angular
-- frontend
 ---
 
 ## Angular는 CBD(컴포넌트 기반)이다.

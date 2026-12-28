@@ -3,8 +3,8 @@ layout: post
 title: "设置 input 必填值并提交数据"
 section: backend
 tags:
-- error
-- input
+- html
+- jsp
 ---
 
 

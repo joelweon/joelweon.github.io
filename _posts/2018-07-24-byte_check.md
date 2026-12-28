@@ -4,7 +4,7 @@ title: javascript byte 체크
 section: frontend
 tags:
 - javascript
-- byte
+- encoding
 ---
 
 ### javascript로 한글 바이트 체크

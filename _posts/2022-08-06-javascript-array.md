@@ -4,7 +4,6 @@ title: JavaScript 원본 배열 변경 여부 함수
 section: frontend
 tags:
 - javascript
-- array
 ---
 
 ## 원본 배열 변경 X

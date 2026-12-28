@@ -3,8 +3,9 @@ layout: post
 title: "《重构（第 2 版）》：第 1 章"
 section: study
 tags:
-- javascript
 - refactoring
+- javascript
+- book
 ---
 
 > 这是我阅读《重构（第 2 版）》时整理的个人学习笔记。

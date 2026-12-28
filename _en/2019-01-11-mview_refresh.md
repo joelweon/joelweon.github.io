@@ -4,7 +4,6 @@ title: "Refreshing an MVIEW manually"
 section: database
 tags:
 - oracle
-- mview
 ---
 
 ```

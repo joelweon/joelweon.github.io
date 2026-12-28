@@ -4,7 +4,6 @@ title: "Angular 的构成要素"
 section: frontend
 tags:
 - angular
-- frontend
 ---
 
 ## Angular 是 CBD（基于组件的开发）。

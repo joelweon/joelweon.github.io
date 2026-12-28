@@ -3,7 +3,6 @@ layout: post
 title: "Angular 中的 HTTP 拦截器"
 section: frontend
 tags:
-- interceptor
 - angular
 ---
 
