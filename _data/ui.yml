@@ -1,0 +1,31 @@
+# 화면 공통 문구. 언어마다 항목이 같아야 한다. 메인 화면 문구는 home.yml
+ko:
+  prefix: ""
+  section_name: name        # sections.yml 에서 쓸 이름 항목
+  date: "%Y년 %-m월 %-d일"
+  recent: Recent  Posts
+  archive_note: "글 %n개 · 주제를 누르면 그 주제의 글만 보입니다."
+  topics: 주제
+  all: 전체
+  language: "언어 선택: 한국어"
+  theme: { label: 테마, press: 누르면, system: 시스템, light: 밝게, dark: 어둡게 }
+en:
+  prefix: /en
+  section_name: name_en
+  date: "%d %b %Y"
+  recent: Recent Posts
+  archive_note: "%n posts · Pick a topic to filter the list."
+  topics: Topics
+  all: All
+  language: "Language: English"
+  theme: { label: Theme, press: switch to, system: System, light: Light, dark: Dark }
+zh:
+  prefix: /zh
+  section_name: name_zh
+  date: "%Y-%m-%d"
+  recent: 最近文章
+  archive_note: "共 %n 篇 · 点击主题可筛选文章。"
+  topics: 主题
+  all: 全部
+  language: "语言：简体中文"
+  theme: { label: 主题模式, press: 点击切换为, system: 跟随系统, light: 浅色, dark: 深色 }

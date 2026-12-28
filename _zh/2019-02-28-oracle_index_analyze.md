@@ -1,0 +1,72 @@
+---
+layout: post
+title: "Oracle 索引分析"
+section: database
+tags:
+- oracle
+- db
+- index
+- analyze
+---
+
+### 通过表查询索引
+`SELECT INDEX_NAME FROM USER_INDEXES WHERE TABLE_NAME = 'table_name'`
+
+### BLEVEL 超过 4 就 rebuild
+
+```sql
+ANALYZE INDEX index_name COMPUTE STATISTICS;
+```
+
+```sql
+SELECT BLEVEL FROM USER_INDEXES
+WHERE INDEX_NAME = 'index_name'
+```
+
+### PCT_DELETED 为 20 以上则是 rebuild 对象
+DISTINCTIVENESS：表示建有索引的列的值重复频率的数值。
+
+```sql
+ANALYZE INDEX index_name VALIDATE STRUCTURE;
+```
+
+```sql
+SELECT DEL_LF_ROWS*100/DECODE(LF_ROWS,0,1,LF_ROWS) PCT_DELETED,
+(LF_ROWS-DISTINCT_KEYS)*100/DECODE(LF_ROWS,0,1,LF_ROWS) DISTINCTIVENESS
+ FROM INDEX_STATS
+  WHERE NAME = 'index_name';
+```
+
+### BALANCE（索引损坏程度）为 20 以上则是 rebuild 对象
+
+```sql
+SELECT
+	HEIGHT,
+	DEL_LF_ROWS AS "删除行_DEL_LF_ROWS",
+	(DEL_LF_ROWS_LEN / LF_ROWS_LEN) * 100 AS BALANCE,
+	BLOCKS,
+	NAME,
+	PARTITION_NAME,
+	LF_ROWS,
+	LF_BLKS,
+	LF_ROWS_LEN,
+	LF_BLK_LEN,
+	BR_ROWS,
+	BR_BLKS,
+	BR_ROWS_LEN,
+	BR_BLK_LEN,
+	DEL_LF_ROWS_LEN,
+	DISTINCT_KEYS,
+	MOST_REPEATED_KEY,
+	BTREE_SPACE,
+	USED_SPACE,
+	PCT_USED,
+	ROWS_PER_KEY,
+	BLKS_GETS_PER_ACCESS,
+	PRE_ROWS,
+	PRE_ROWS_LEN,
+	OPT_CMPR_COUNT,
+	OPT_CMPR_PCTSAVE
+FROM
+	INDEX_STATS;
+```

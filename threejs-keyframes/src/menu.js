@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import TWEEN from 'three/addons/libs/tween.module.js';
 import { TrackballControls } from 'three/addons/controls/TrackballControls.js';
 import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
+import { applyI18n, t, withLang } from './i18n.js';
+
+applyI18n();
 
 /* ------------------------------------------------------------------ *
  *  CSS3D 데모 메뉴 — 실제 보유 페이지만 카드로 표시
@@ -10,10 +13,10 @@ import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer
  * ------------------------------------------------------------------ */
 
 const DEMOS = [
-  { sym: 'Gx', full: 'Galaxy', desc: '나선 은하 파티클', href: 'galaxy.html', c: '255,154,60' },
-  { sym: 'Ct', full: 'City', desc: '황혼 야경 도시', href: 'city.html', c: '192,108,170' },
-  { sym: 'Fu', full: 'Future', desc: '네온 미래도시 투어', href: 'future.html', c: '22,224,255' },
-  { sym: 'He', full: 'Heli', desc: '헬기 비행 시뮬레이터', href: 'heli.html', c: '255,216,107' },
+  { sym: 'Gx', full: 'Galaxy', desc: t('demo.galaxy'), href: 'galaxy.html', c: '255,154,60' },
+  { sym: 'Ct', full: 'City', desc: t('demo.city'), href: 'city.html', c: '192,108,170' },
+  { sym: 'Fu', full: 'Future', desc: t('demo.future'), href: 'future.html', c: '22,224,255' },
+  { sym: 'He', full: 'Heli', desc: t('demo.heli'), href: 'heli.html', c: '255,216,107' },
 ];
 
 let camera, scene, renderer, controls;
@@ -57,7 +60,7 @@ function init() {
 
     const el = document.createElement('div');
     el.className = 'element';
-    el.dataset.href = demo.href;
+    el.dataset.href = withLang(demo.href);
     el.style.backgroundColor = `rgba(${demo.c},0.18)`;
     el.style.borderColor = `rgba(${demo.c},0.5)`;
     el.style.boxShadow = `0 0 18px rgba(${demo.c},0.45)`;

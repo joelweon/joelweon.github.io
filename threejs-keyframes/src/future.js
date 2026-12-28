@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { applyI18n, t } from './i18n.js';
+
+applyI18n();
 
 /* ------------------------------------------------------------------ *
  *  컨셉: 미래 도시 투어(Future City Tour) — 사이버펑크 / 스크롤 이동
@@ -222,12 +225,12 @@ for (let i = 0; i < SIGN_COUNT; i++) {
 
 /* ----- 홀로 링 랜드마크 + 명소 ----- */
 const PLACES = [
-  { u: 0.0, name: '네온 게이트', desc: '도시로 들어서는 거대한 발광 관문. 매 순간 색이 흐른다.' },
-  { u: 0.18, name: '미러 커널 타워', desc: '거울 유리로 덮인 초고층 데이터 타워 군집.' },
-  { u: 0.36, name: '스카이 마켓', desc: '공중에 떠 있는 상업 플랫폼. 광고 홀로그램이 쏟아진다.' },
-  { u: 0.54, name: '플럭스 교차로', desc: '여섯 갈래 공중 도로가 교차하는 빛의 인터체인지.' },
-  { u: 0.72, name: '바이오 가든 스파이어', desc: '수직 정원으로 뒤덮인 친환경 거주 첨탑.' },
-  { u: 0.88, name: '오로라 부두', desc: '도시 외곽의 비행정 정박장. 멀리 오로라가 번진다.' },
+  { u: 0.0, name: t('future.0.name'), desc: t('future.0.desc') },
+  { u: 0.18, name: t('future.1.name'), desc: t('future.1.desc') },
+  { u: 0.36, name: t('future.2.name'), desc: t('future.2.desc') },
+  { u: 0.54, name: t('future.3.name'), desc: t('future.3.desc') },
+  { u: 0.72, name: t('future.4.name'), desc: t('future.4.desc') },
+  { u: 0.88, name: t('future.5.name'), desc: t('future.5.desc') },
 ];
 PLACES.forEach((pl, i) => {
   const p = path.getPointAt(pl.u);

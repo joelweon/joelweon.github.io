@@ -1,4 +1,4 @@
-{% comment %} 테마 전환 버튼: 시스템 → 밝게 → 어둡게. 동작은 theme_init.html 의 setTheme {% endcomment %}
+{% comment %} 테마 전환 버튼 (문구는 _data/ui.yml): 시스템 → 밝게 → 어둡게. 동작은 theme_init.html 의 setTheme {% endcomment %}
 <button type="button" class="theme-toggle" id="theme-toggle" hidden>
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <g data-icon="system"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g>
@@ -10,7 +10,7 @@
 <script>
 (function () {
   var order = ['system', 'light', 'dark'];
-  var names = { system: '시스템', light: '밝게', dark: '어둡게' };
+  var names = {{ ui.theme | jsonify }};
   var root = document.documentElement;
   var button = document.getElementById('theme-toggle');
 
@@ -18,7 +18,7 @@
   function next() { return order[(order.indexOf(current()) + 1) % order.length]; }
   function render() {
     button.querySelector('span').textContent = names[current()];
-    button.setAttribute('aria-label', '테마: ' + names[current()] + ' (누르면 ' + names[next()] + ')');
+    button.setAttribute('aria-label', names.label + ': ' + names[current()] + ' (' + names.press + ' ' + names[next()] + ')');
     button.title = button.getAttribute('aria-label');
   }
 

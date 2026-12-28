@@ -1,4 +1,4 @@
-<html lang="ko">
+{% include lang_pair.html %}{% assign lang = page.lang | default: "ko" %}{% assign ui = site.data.ui[lang] %}{% assign lang_info = site.data.langs | where: "key", lang | first %}<html lang="{{ lang_info.html }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
@@ -46,13 +46,14 @@
 
 <body class="theme-base-08">
 <div class="wrap">
-    {% if page.url == '/' %}{% include home_nav.html %}{% else %}
+    {% if pair_rest == '/' %}{% include home_nav.html %}{% else %}
     <div class="masthead">
         <div class="container">
             <h3 class="masthead-title">
-                <a href="/" title="Home">DevL</a>
-                <a href="/archive"{% if page.url == '/archive.html' %} aria-current="page"{% endif %}><small>Archive</small></a>
-                <a href="/tags"{% if page.url == '/tags/' %} aria-current="page"{% endif %}><small>Tags</small></a>
+                <a href="{{ ui.prefix }}/" title="Home">DevL</a>
+                <a href="{{ ui.prefix }}/archive"{% if pair_rest == '/archive.html' %} aria-current="page"{% endif %}><small>Archive</small></a>
+                <a href="{{ ui.prefix }}/tags/"{% if pair_rest == '/tags/' %} aria-current="page"{% endif %}><small>Tags</small></a>
+                {% include lang_menu.html %}
             </h3>
             {% include theme_toggle.html %}
         </div>

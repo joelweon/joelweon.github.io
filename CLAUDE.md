@@ -18,7 +18,7 @@
 
 ## 디렉터리
 - `.dev-studio/data/` 보드·작업일지 데이터 (DEV Studio, 라이브러리는 프로젝트 밖)
-- `_posts/` 글, `_layouts/`·`_includes/` 템플릿, `assets/` 사이트 정적 파일
+- `_posts/` 한국어 글, `_en/` 영문 글, `_zh/` 중국어 간체 글, `_layouts/`·`_includes/` 템플릿, `assets/` 사이트 정적 파일
 - `threejs-keyframes/` 갤러리 소스 (발행 제외), `threejs/` 갤러리 빌드 산출물 (발행)
 
 ## ⛔ 글에 민감정보 금지 (예외 없음)
@@ -41,6 +41,15 @@
 - 개인 금칙어(실명, 회사·고객 이름)는 `.sensitive-terms.local` 에 한 줄에 하나 (gitignore, 커밋하지 않음)
 - 기존 글 점검: `python3 .githooks/check-sensitive.py --all`
 
+## 글은 세 언어 (한국어 · 영문 · 중국어 간체)
+
+- 한국어 `_posts/X.md`, 영문 `_en/X.md`, 중국어 간체 `_zh/X.md`. **파일명이 같으면** 전환 링크·지구본 메뉴·`hreflang` 이 자동으로 이어진다 (`_includes/lang_pair.html`)
+- 새 글은 세 벌을 함께 쓰고, 한쪽 내용을 고치면 나머지도 고친다. `tags` 는 영문과 중국어가 같다
+- 글에서 이 블로그 글을 연결할 때는 같은 언어 주소로: `/en/YYYY/MM/DD/X.html`, `/zh/YYYY/MM/DD/X.html`
+- 화면: `/`, `/archive`, `/tags/` 와 앞에 `/en`, `/zh` 를 붙인 것. RSS 는 `/feed.xml`, `/en/feed.xml`, `/zh/feed.xml`. 언어끼리 글이 섞이지 않는다
+- 틀은 공용이고 문구만 나눈다: 언어 목록 `_data/langs.yml`, 공통 문구 `_data/ui.yml`, 메인 `_data/home.yml`, 주제 이름 `_data/sections.yml`. 언어를 더하는 순서는 `langs.yml` 맨 위 주석
+- 기사를 맡길 때 쓰는 지시문: `docs/duet-article-prompt.md`
+
 ## ⚠️ Three.js 갤러리 — 빌드 결과물을 커밋해야 함
 
 `threejs-keyframes/` 는 **Vite 프로젝트(소스)** 이고, 빌드 결과는 리포 루트 `threejs/` 로 출력됩니다.
@@ -61,9 +70,11 @@ git commit && git push    # threejs/ 산출물까지 함께 커밋
 - `threejs-keyframes/` 는 `_config.yml` 의 `exclude` 로 Jekyll 발행에서 제외됨 (소스는 발행 안 함).
 - Vite `base: '/threejs/'` — 경로는 상대경로 또는 `import.meta.env.BASE_URL` 로 작성 (절대 `/...` 금지, base와 어긋남).
 
+- 문구는 `src/i18n.js` 한 곳에 세 언어로 둔다. HTML 은 `data-i18n="키"`, 스크립트는 `t('키')`. 언어는 주소 `?lang=ko|en|zh`, 없으면 브라우저 언어 (블로그 홈 안에서는 그 화면 언어).
+
 ## 블로그 홈 인라인 갤러리
 
-홈(`index.html`)의 Three.js 데모 영역에 데모 갤러리가 **iframe 없이 인라인**으로 박혀 있습니다.
+홈(`_includes/home.html`)의 Three.js 데모 영역에 데모 갤러리가 **iframe 없이 인라인**으로 박혀 있습니다.
 - 진입점: `threejs-keyframes/src/embed.js` → 고정 파일명 `threejs/embed.js` 로 빌드 (해시 없음, Jekyll에서 직접 `<script type="module">` 참조).
 - `#threejs-gallery` 컨테이너 크기에 맞춰 마운트 (전체 화면 아님). 스타일은 `#threejs-gallery` 하위로 스코프.
 - embed.js 를 수정하면 위 빌드 절차로 `threejs/embed.js` 를 다시 생성해 커밋해야 함.

@@ -12,7 +12,7 @@ tags:
 
 전체 데이터베이스 이름 -> orcl(sid이름)  
 아이디: system  
-비밀번호: orcl11
+비밀번호: orcl11 <!-- sensitive-ok -->
 
 설치 완료 후
 [![](/assets/img/oracle1.jpg)](/assets/img/oracle1.jpg)

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Three.js - Helicopter Simulator</title>
     <style>
+      html:not(.i18n-ready) [data-i18n] { visibility: hidden; } /* 언어를 정하기 전에 한국어가 비치지 않게 */
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { height: 100%; overflow: hidden; }
       body {
@@ -75,22 +76,22 @@
         transform-origin: left bottom;
       }
     </style>
-    <script type="module" crossorigin src="/threejs/assets/heli-DKvqlJAF.js"></script>
+    <script type="module" crossorigin src="/threejs/assets/heli-Ddk9a3Cd.js"></script>
     <link rel="modulepreload" crossorigin href="/threejs/assets/modulepreload-polyfill-B5Qt9EMX.js">
-    <link rel="modulepreload" crossorigin href="/threejs/assets/three.module-DPBYT_o8.js">
+    <link rel="modulepreload" crossorigin href="/threejs/assets/i18n-_AnvBw-3.js">
   </head>
   <body>
-    <a class="back" href="./">← 목록</a>
+    <a class="back" href="./" data-i18n="back">← 목록</a>
 
-    <div id="status">승객을 태우러 가세요</div>
+    <div id="status" data-i18n="heli.start">승객을 태우러 가세요</div>
     <div id="popup"></div>
 
     <div id="keys">
-      <div><b>W / S</b> &nbsp;컬렉티브(상승/하강)</div>
-      <div><b>A / D</b> &nbsp;요(좌/우 회전)</div>
-      <div><b>↑ / ↓</b> &nbsp;전진/후진 기울임</div>
-      <div><b>← / →</b> &nbsp;좌/우 이동(뱅크)</div>
-      <div><b>C</b> &nbsp;카메라 전환 · <b>R</b> 리셋</div>
+      <div><b>W / S</b> &nbsp;<span data-i18n="heli.collective">컬렉티브(상승/하강)</span></div>
+      <div><b>A / D</b> &nbsp;<span data-i18n="heli.yaw">요(좌/우 회전)</span></div>
+      <div><b>↑ / ↓</b> &nbsp;<span data-i18n="heli.pitch">전진/후진 기울임</span></div>
+      <div><b>← / →</b> &nbsp;<span data-i18n="heli.roll">좌/우 이동(뱅크)</span></div>
+      <div><b>C</b> &nbsp;<span data-i18n="heli.camera">카메라 전환</span> · <b>R</b> <span data-i18n="heli.reset">리셋</span></div>
     </div>
 
     <div id="coll"><div id="collFill"></div></div>

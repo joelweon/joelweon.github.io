@@ -887,12 +887,18 @@
           "cmd": "python3 .githooks/check-sensitive.py --all",
           "result": "8건 → 3건 (남기기로 한 줄만)",
           "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py --all",
+          "result": "sensitive-ok 표시 후 차단 0건",
+          "ok": true
         }
       ],
       "files": [
         "_posts/2017-11-10-jeusmain_xml.md",
         "_posts/2021-08-31-svn-to-git-migration.md"
-      ]
+      ],
+      "updated": "2026-12-28"
     },
     {
       "id": "W-20",
@@ -1103,14 +1109,20 @@
           "result": "꺼짐·로그 표시, 포트를 비운 뒤 다시 뜸",
           "ok": true
         },
-        "실제 Studio 에서는 실행 안 함: 확장을 사용자가 먼저 신뢰해야 함"
+        "실제 Studio 에서는 실행 안 함: 확장을 사용자가 먼저 신뢰해야 함",
+        {
+          "cmd": "실제 Studio: DELETE /api/sessions/s-blog 후 다시 띄우기",
+          "result": "컨테이너 0개 → 다시 HTTP 200",
+          "ok": true
+        }
       ],
       "files": [
         ".dev-studio/blog-serve.sh",
         ".dev-studio/ext/blog-serve.js",
         ".dev-studio/ext/blog-serve.css",
         "CLAUDE.md"
-      ]
+      ],
+      "updated": "2026-12-28"
     },
     {
       "id": "W-25",
@@ -1138,6 +1150,312 @@
         "_layouts/page.html",
         "assets/css/style.css"
       ]
+    },
+    {
+      "id": "W-26",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "모든 글의 영문판과 언어 전환",
+      "summary": "글 175편의 영문판을 `_en/` 컬렉션으로 추가하고 한국어 글과 서로 연결했다",
+      "cause": "영어 독자도 글을 읽을 수 있게 두 언어로 운영하려는 요청",
+      "result": "1) `_en/` 에 영문 글 175편, 목록 `/en/`, RSS `/en/feed.xml`\n2) 파일명이 같으면 전환 링크와 hreflang 자동 연결\n3) 기사 작성용 duet 지시문 추가",
+      "tests": [
+        {
+          "cmd": "원문·영문 대조 스크립트",
+          "result": "175편 모두 짝 있음, AI 기사 3편의 조·억·만 단위 금액 일치",
+          "ok": true
+        },
+        {
+          "cmd": "jekyll build (Docker)",
+          "result": "기존 주소 그대로, 영문 글 175편 생성, 양방향 링크 175쌍, 홈·아카이브·태그·RSS 에 영문 글 0건",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py _en/*.md",
+          "result": "차단 없음",
+          "ok": true
+        },
+        {
+          "cmd": "Chromium 화면 캡처",
+          "result": "영문 글(1200px·500px)과 목록(1200px) 정상",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_en/",
+        "en/index.html",
+        "_includes/lang_pair.html",
+        "_includes/seo.html",
+        "_includes/theme_toggle.html",
+        "_includes/post_tags.html",
+        "_includes/home_nav.html",
+        "_layouts/page.html",
+        "_layouts/post.html",
+        "_data/sections.yml",
+        "_config.yml",
+        "assets/css/style.css",
+        "docs/duet-article-prompt.md",
+        "CLAUDE.md"
+      ],
+      "options": [
+        {
+          "name": "_en 컬렉션",
+          "chosen": true,
+          "pros": [
+            "홈·아카이브·태그·RSS 에 영문 글이 섞이지 않음",
+            "GitHub Pages 기본 기능만 사용"
+          ],
+          "cons": [
+            "템플릿을 한 번 고쳐야 함"
+          ]
+        },
+        {
+          "name": "_posts 에 lang 표시",
+          "chosen": false,
+          "pros": [
+            "글 추가가 쉬움"
+          ],
+          "cons": [
+            "모든 목록에 언어 필터가 필요"
+          ]
+        },
+        {
+          "name": "다국어 플러그인",
+          "chosen": false,
+          "pros": [
+            "기능이 많음"
+          ],
+          "cons": [
+            "GitHub Pages 클래식 빌드에서 지원하지 않음"
+          ]
+        }
+      ],
+      "reason": "기존 화면과 주소를 건드리지 않는 것을 가장 크게 봤다",
+      "issues": [
+        "한국어 원문에 남은 접속 정보와 내용 오류 (EL-24)"
+      ]
+    },
+    {
+      "id": "W-27",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "영문 메인 화면과 언어 안내",
+      "summary": "`/en/` 을 영문 메인으로 만들고 영문 글 목록을 `/en/archive` 로 옮겼다",
+      "cause": "영어 독자가 한국어 메인부터 보게 되는 문제",
+      "result": "1) 메인 틀은 `_includes/home.html` 하나, 문구는 `_data/home.yml` 에 언어별로\n2) 브라우저 언어에 한국어가 없으면 한국어 메인에 영문 안내 표시, 닫으면 기억\n3) Three.js 카드 설명도 영문 메인에서는 영문",
+      "tests": [
+        {
+          "cmd": "jekyll build (Docker) 전후 비교",
+          "result": "한국어 메인은 언어 링크·hreflang·숨은 안내만 추가, /en/archive 에 175편",
+          "ok": true
+        },
+        {
+          "cmd": "Chromium ko-KR / en-US 로 메인 열기",
+          "result": "ko 숨김, en 표시",
+          "ok": true
+        },
+        {
+          "cmd": "node 로 안내 조건 6가지 실행",
+          "result": "한국어 포함 숨김, 없으면 표시, 닫으면 다시 안 뜸",
+          "ok": true
+        },
+        "실행 안 함: Three.js 카드가 그려진 화면 (빌드 파일에 영문 문구가 든 것만 확인)"
+      ],
+      "files": [
+        "_includes/home.html",
+        "_includes/home_nav.html",
+        "_includes/lang_pair.html",
+        "_layouts/page.html",
+        "_data/home.yml",
+        "index.html",
+        "en/index.html",
+        "en/archive.html",
+        "assets/js/home.js",
+        "assets/css/style.css",
+        "threejs-keyframes/src/embed.js",
+        "threejs/embed.js",
+        "CLAUDE.md"
+      ],
+      "options": [
+        {
+          "name": "브라우저 언어로 안내 한 줄",
+          "chosen": true,
+          "pros": [
+            "방문자가 직접 고른다",
+            "검색엔진 수집에 영향이 적다"
+          ],
+          "cons": [
+            "한 번 눌러야 한다"
+          ]
+        },
+        {
+          "name": "브라우저 언어로 자동 이동",
+          "chosen": false,
+          "pros": [
+            "누를 필요가 없다"
+          ],
+          "cons": [
+            "원하지 않는 언어로 넘어갈 수 있다"
+          ]
+        },
+        {
+          "name": "접속 국가로 자동 이동",
+          "chosen": false,
+          "pros": [
+            "국가별로 나눌 수 있다"
+          ],
+          "cons": [
+            "GitHub Pages 만으로는 불가능"
+          ]
+        }
+      ],
+      "reason": "원하지 않는 언어로 넘어가는 일을 막는 것을 더 중요하게 봤다"
+    },
+    {
+      "id": "W-28",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "언어 선택을 지구본 메뉴로 변경",
+      "summary": "상단 메뉴의 언어 링크를 지구본 버튼과 목록으로 바꿨다",
+      "cause": "언어를 지구본에서 고르게 해 달라는 요청",
+      "result": "모든 화면의 상단 메뉴에서 지구본을 누르면 English·한국어 선택. 짝이 있는 화면은 같은 글의 다른 언어로 이동",
+      "tests": [
+        {
+          "cmd": "Chromium 화면 캡처 4장 (메인·글, 1200px·500px)",
+          "result": "정상",
+          "ok": true
+        },
+        {
+          "cmd": "Chromium 에서 누르기·바깥 누르기·Esc",
+          "result": "열림, 닫힘, 닫힘",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_includes/lang_menu.html",
+        "_includes/home_nav.html",
+        "_layouts/page.html",
+        "assets/css/style.css"
+      ]
+    },
+    {
+      "id": "W-29",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "영문 태그 화면과 중국어 간체판 추가",
+      "summary": "사이트를 한국어·영문·중국어 간체 세 언어로 넓혔다",
+      "cause": "영문 글의 태그를 누를 수 없었고, 중국어 간체도 제공하려는 요청",
+      "result": "1) `/en/tags/`, `/zh/tags/` 와 글의 태그 링크\n2) `_zh/` 글 175편, `/zh/` 메인, `/zh/archive`, `/zh/feed.xml`\n3) 화면 틀은 공용으로 합치고 언어 목록과 문구는 `_data/` 로 분리\n4) duet 지시문을 세 언어로 변경\n5) 영문 `egov_page` 오역 1건 수정 (빈 클래스 = bean class)",
+      "tests": [
+        {
+          "cmd": "원문·중국어 대조 스크립트",
+          "result": "175편 짝 있음, AI 기사 3편의 금액 일치",
+          "ok": true
+        },
+        {
+          "cmd": "jekyll build (Docker)",
+          "result": "9초. 글 175편 x 3 언어 연결, 끊긴 링크 0건, 한국어 주소 그대로",
+          "ok": true
+        },
+        {
+          "cmd": "Chromium ko-KR / en-US / zh-CN 으로 메인 열기",
+          "result": "숨김 / 영문 안내 / 중국어 안내",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py --all",
+          "result": "차단 없음",
+          "ok": true
+        },
+        "실행 안 함: Three.js 카드가 그려진 화면"
+      ],
+      "files": [
+        "_zh/",
+        "zh/",
+        "en/tags.html",
+        "_data/langs.yml",
+        "_data/ui.yml",
+        "_data/home.yml",
+        "_data/sections.yml",
+        "_includes/lang_pair.html",
+        "_includes/lang_posts.html",
+        "_includes/archive_list.html",
+        "_includes/tags_list.html",
+        "_includes/lang_menu.html",
+        "_layouts/page.html",
+        "_layouts/post.html",
+        "_config.yml",
+        "docs/duet-article-prompt.md",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "id": "W-30",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "Three.js 갤러리와 데모 다국어",
+      "summary": "갤러리와 데모 4개를 한국어·영문·중국어 간체로 볼 수 있게 했다",
+      "cause": "영문·중국어 메인에서 데모를 열면 한국어 문구가 나왔다",
+      "result": "1) 문구를 `src/i18n.js` 한 곳에 모음\n2) 주소 `?lang=` 으로 언어를 넘기고, 없으면 브라우저 언어를 따름\n3) 갤러리 화면 오른쪽 위에 언어 선택 추가\n4) `threejs/` 산출물 다시 빌드",
+      "tests": [
+        {
+          "cmd": "Chromium 으로 화면 5개 x 언어 3개 열기",
+          "result": "영문·중국어 화면에 한국어 없음(언어 선택 제외), 목록 링크가 언어 유지",
+          "ok": true
+        },
+        {
+          "cmd": "주소에 언어 없이 ko-KR·en-US·zh-CN·fr-FR 로 열기",
+          "result": "한국어·영문·중국어·영문",
+          "ok": true
+        },
+        {
+          "cmd": "블로그 메인 갤러리 3개 언어",
+          "result": "카드 문구와 링크가 화면 언어와 같음",
+          "ok": true
+        },
+        "실행 안 함: 헬기 데모의 탑승·배달 문구 (직접 조종해야 나옴)"
+      ],
+      "files": [
+        "threejs-keyframes/src/i18n.js",
+        "threejs-keyframes/",
+        "threejs/",
+        "_includes/home.html",
+        "CLAUDE.md"
+      ],
+      "options": [
+        {
+          "name": "주소에 ?lang= 을 붙인다",
+          "chosen": true,
+          "pros": [
+            "데모 파일이 한 벌",
+            "링크로 언어를 공유할 수 있음"
+          ],
+          "cons": [
+            "스크립트가 실행된 뒤에 문구가 보임"
+          ]
+        },
+        {
+          "name": "언어별 HTML 을 따로 만든다",
+          "chosen": false,
+          "pros": [
+            "스크립트 없이도 문구가 보임"
+          ],
+          "cons": [
+            "같은 화면이 세 벌로 늘어남"
+          ]
+        }
+      ],
+      "reason": "데모를 고칠 때 한 번만 고치는 것을 더 중요하게 봤다"
     }
   ]
 }

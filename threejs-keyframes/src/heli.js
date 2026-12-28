@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { applyI18n, t } from './i18n.js';
+
+applyI18n();
 
 /* ------------------------------------------------------------------ *
  *  헬리콥터 시뮬레이터 (아케이드 물리)
@@ -460,11 +463,11 @@ function loop() {
     if (mission.phase === 'toPickup') {
       pads[mission.pickup].person.visible = false;
       onboard = true; score += 50; mission.cooldown = 0.9;
-      showPopup('＋50  승객 탑승!');
+      showPopup(t('heli.picked'));
       startDropoff();
     } else {
       onboard = false; delivered += 1; score += 100; mission.cooldown = 0.9;
-      showPopup('＋100  배달 완료!');
+      showPopup(t('heli.delivered'));
       startPickup();
     }
   }
@@ -483,8 +486,8 @@ function loop() {
   elColl.style.height = `${(state.throttle * 100).toFixed(0)}%`;
   elScore.textContent = score;
   elStatus.textContent = mission.phase === 'toPickup'
-    ? `🧍 승객 픽업까지 ${Math.round(tgtDist)} m · 낮고 느리게 호버하세요`
-    : `🎯 목적지까지 ${Math.round(tgtDist)} m · 파란 빛기둥에 착지하세요`;
+    ? t('heli.toPassenger', Math.round(tgtDist))
+    : t('heli.toTarget', Math.round(tgtDist));
 
   renderer.render(scene, camera);
 }

@@ -2,19 +2,37 @@
 # category 대신 section 을 쓰는 까닭: category 는 Jekyll 기본 주소 규칙에 들어가 글 주소가 바뀐다.
 - key: database
   name: 데이터베이스
+  name_en: "Databases"
+  name_zh: 数据库
 - key: backend
   name: Java·Spring
+  name_en: "Java & Spring"
+  name_zh: Java 与 Spring
 - key: frontend
   name: 프론트엔드
+  name_en: "Frontend"
+  name_zh: 前端
 - key: server
   name: 서버·인프라
+  name_en: "Servers & Infra"
+  name_zh: 服务器与基础设施
 - key: tools
   name: 개발 도구
+  name_en: "Dev Tools"
+  name_zh: 开发工具
 - key: web
   name: 웹 기초
+  name_en: "Web Basics"
+  name_zh: Web 基础
 - key: study
   name: 책·CS
+  name_en: "Books & CS"
+  name_zh: 读书与计算机科学
 - key: ai
   name: AI
+  name_en: "AI"
+  name_zh: AI
 - key: etc
   name: 기타
+  name_en: "Misc"
+  name_zh: 其他

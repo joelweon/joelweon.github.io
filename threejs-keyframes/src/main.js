@@ -3,6 +3,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { applyI18n } from './i18n.js';
+
+applyI18n();
 
 /* ------------------------------------------------------------------ *
  *  컨셉: 절차적 은하(Galaxy)

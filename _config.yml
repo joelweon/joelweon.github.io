@@ -26,7 +26,27 @@ plugins:
   - jekyll-sitemap   # /sitemap.xml, /robots.txt
   - jekyll-feed      # /feed.xml
 
+# 영문·중국어 간체 글. _posts/ 의 글과 파일명이 같으면 서로 이어진다 (_includes/lang_pair.html)
+collections:
+  en:
+    output: true
+    permalink: /en/:year/:month/:day/:title:output_ext
+  zh:
+    output: true
+    permalink: /zh/:year/:month/:day/:title:output_ext
+
+feed:
+  collections:
+    en:
+      path: "/en/feed.xml"
+    zh:
+      path: "/zh/feed.xml"
+
 defaults:
+  - scope: { path: "", type: "en" }
+    values: { layout: post, lang: en }
+  - scope: { path: "", type: "zh" }
+    values: { layout: post, lang: zh }
   # 블로그 글이 아닌 파일은 사이트맵에서 뺀다
   - scope: { path: "README.md" }
     values: { sitemap: false }

@@ -1,0 +1,49 @@
+# 메인 화면 문구 (_includes/home.html, home_nav.html). ko 와 en 의 항목은 같아야 한다.
+ko:
+  prefix: ""            # 글·아카이브 주소 앞에 붙는다
+  nav: 메인
+  menu: 메뉴
+  color: 배경색 바꾸기
+  colors: [배경색 빨강, 배경색 청록, 배경색 파랑, 배경색 연두, 배경색 검정]
+  down: 아래로
+  recent: 최근 글
+  all_posts: 전체 글 보기 →
+  story: 만든 과정 읽기 →
+  store: Chrome 웹 스토어에서 설치 ↗
+  store_lang: ""            # 스토어 주소 뒤에 붙는 언어. 비우면 방문자 브라우저 언어로 열린다
+  dusk: { name: Dusk 다크 모드, desc: 어떤 사이트든 눈이 편한 다크 테마로 바꿉니다., alt: 원래 페이지와 Dusk 적용 화면 비교, install: Dusk 다크 모드 설치하기 }
+  inkline: { name: Inkline 펜·형광펜, desc: 보고 있는 웹 페이지에 펜과 형광펜으로 밑줄을 긋습니다., alt: 웹 페이지에 형광펜과 밑줄을 그은 화면, install: Inkline 펜·형광펜 설치하기 }
+  gallery: 전체 갤러리 열기 ↗
+  gallery_note: 드래그하면 돌아가고, 카드를 누르면 새 탭에서 열립니다.
+en:
+  prefix: /en
+  nav: Main
+  menu: Menu
+  color: Change background color
+  colors: [Red background, Teal background, Blue background, Green background, Black background]
+  down: Scroll down
+  recent: Recent posts
+  all_posts: See all posts →
+  story: How I built them →
+  store: Install from the Chrome Web Store ↗
+  store_lang: "?hl=en"
+  dusk: { name: Dusk Dark Mode, desc: Turns any site into a dark theme that is easy on the eyes., alt: A page before and after applying Dusk, install: Install Dusk Dark Mode }
+  inkline: { name: Inkline Pen & Highlighter, desc: Mark up the web page you are reading with a pen or highlighter., alt: A web page marked with highlighter and underlines, install: Install Inkline Pen & Highlighter }
+  gallery: Open the full gallery ↗
+  gallery_note: Drag to rotate, or click a card to open the demo in a new tab.
+zh:
+  prefix: /zh
+  nav: 主菜单
+  menu: 菜单
+  color: 更换背景色
+  colors: [红色背景, 青色背景, 蓝色背景, 绿色背景, 黑色背景]
+  down: 向下滚动
+  recent: 最近文章
+  all_posts: 查看全部文章 →
+  story: 查看开发过程 →
+  store: 从 Chrome 应用商店安装 ↗
+  store_lang: "?hl=zh-CN"
+  dusk: { name: Dusk 深色模式, desc: 把任意网站变成护眼的深色主题。, alt: 原始页面与应用 Dusk 后的对比, install: 安装 Dusk 深色模式 }
+  inkline: { name: Inkline 画笔·荧光笔, desc: 用画笔和荧光笔在正在浏览的网页上做标记。, alt: 用荧光笔和下划线标记的网页, install: 安装 Inkline 画笔·荧光笔 }
+  gallery: 打开完整画廊 ↗
+  gallery_note: 拖动可旋转，点击卡片会在新标签页中打开演示。

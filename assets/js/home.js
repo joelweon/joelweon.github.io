@@ -25,6 +25,27 @@
   update();
 })();
 
+// 다른 언어 메인 안내: 브라우저 언어에 한국어가 없을 때만 보인다. 중국어를 먼저 쓰면 중국어, 아니면 영문. 닫으면 다시 띄우지 않는다.
+(function () {
+  var note = document.getElementById('home-lang');
+  if (!note) return;
+  var KEY = 'lang-note-closed';
+  var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ko'];
+  var korean = [].some.call(languages, function (l) { return /^ko\b/i.test(l); });
+  var closed = false;
+  try { closed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (korean || closed) return;
+  var first = [].filter.call(languages, function (l) { return /^(zh|en)\b/i.test(l); })[0] || 'en';
+  var links = note.querySelectorAll('a');
+  links[0].hidden = /^zh/i.test(first);
+  links[1].hidden = !links[0].hidden;
+  note.hidden = false;
+  note.querySelector('button').addEventListener('click', function () {
+    note.hidden = true;
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  });
+})();
+
 // 톱니바퀴: 첫 화면 배경색 바꾸기. 저장하지 않으므로 새로고침하면 원래 색이다.
 (function () {
   var gear = document.querySelector('.home-gear');

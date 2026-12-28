@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Three.js - Procedural Galaxy</title>
     <style>
+      html:not(.i18n-ready) [data-i18n] { visibility: hidden; } /* 언어를 정하기 전에 한국어가 비치지 않게 */
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { height: 100%; overflow: hidden; }
       body { background: #05060d; font-family: system-ui, sans-serif; }
@@ -38,9 +39,9 @@
     </style>
   </head>
   <body>
-    <a class="back" href="./">← 목록</a>
+    <a class="back" href="./" data-i18n="back">← 목록</a>
     <div id="info">
-      <b>Procedural Galaxy</b> · 드래그로 회전, 휠로 확대 · 자동 회전 중
+      <b>Procedural Galaxy</b> · <span data-i18n="galaxy.info">드래그로 회전, 휠로 확대 · 자동 회전 중</span>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

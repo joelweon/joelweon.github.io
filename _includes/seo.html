@@ -13,8 +13,13 @@
     <title>{{ seo_title }} | {{ site.title }}</title>
     <meta name="description" content="{{ seo_desc }}">
     <link rel="canonical" href="{{ seo_url }}">
+{%- if lang_count > 1 %}
+{%- for l in site.data.langs %}{% if lang_urls[forloop.index0] != "" %}
+    <link rel="alternate" hreflang="{{ l.html }}" href="{{ lang_urls[forloop.index0] | absolute_url }}">
+{%- endif %}{% endfor %}
+{%- endif %}
     <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:locale" content="ko_KR">
+    <meta property="og:locale" content="{{ lang_info.og }}">
     <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
     <meta property="og:title" content="{{ seo_title }}">
     <meta property="og:description" content="{{ seo_desc }}">

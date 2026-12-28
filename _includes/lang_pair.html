@@ -1,0 +1,21 @@
+{%- comment %}
+  같은 화면의 언어별 주소. 결과: lang_urls (langs.yml 과 같은 순서의 배열, 없으면 빈 문자열), lang_count (있는 개수)
+  글은 파일명이 같으면 짝이다 (_posts/X.md, _en/X.md, _zh/X.md). 메인·아카이브·태그 화면도 짝이다.
+{% endcomment %}
+{%- assign lang_urls = "" | split: "" %}{% assign lang_count = 0 %}
+{%- assign pair_file = page.path | split: "/" | last %}
+{%- assign pair_rest = page.url %}
+{%- if page.lang and page.lang != "ko" %}{% assign pair_prefix = "/" | append: page.lang %}{% assign pair_rest = page.url | replace_first: pair_prefix, "" %}{% endif %}
+{%- for l in site.data.langs %}
+  {%- assign pair_url = "" %}
+  {%- if page.collection %}
+    {%- assign pair_path = l.dir | append: "/" | append: pair_file %}
+    {%- if l.key == "ko" %}{% assign pair_docs = site.posts %}{% else %}{% assign pair_docs = site[l.key] %}{% endif %}
+    {%- assign pair = pair_docs | where: "path", pair_path | first %}
+    {%- if pair %}{% assign pair_url = pair.url %}{% endif %}
+  {%- elsif pair_rest == "/" or pair_rest == "/archive.html" or pair_rest == "/tags/" %}
+    {%- assign pair_url = l.prefix | append: pair_rest %}
+  {%- endif %}
+  {%- if pair_url != "" %}{% assign lang_count = lang_count | plus: 1 %}{% endif %}
+  {%- assign lang_urls = lang_urls | push: pair_url %}
+{%- endfor -%}

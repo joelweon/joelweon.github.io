@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Three.js - Future City Tour</title>
     <style>
+      html:not(.i18n-ready) [data-i18n] { visibility: hidden; } /* 언어를 정하기 전에 한국어가 비치지 않게 */
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { height: 100%; overflow: hidden; }
       body {
@@ -72,8 +73,8 @@
     </style>
   </head>
   <body>
-    <a class="back" href="./">← 목록</a>
-    <div id="hint">FUTURE CITY TOUR · ↑↓←→ 속도 · 스크롤 확대/축소 · 마우스 시선 · Space 정지</div>
+    <a class="back" href="./" data-i18n="back">← 목록</a>
+    <div id="hint">FUTURE CITY TOUR · <span data-i18n="future.hint">↑↓←→ 속도 · 스크롤 확대/축소 · 마우스 시선 · Space 정지</span></div>
     <div id="speed">■ SPEED +0%  ·  ZOOM 68°</div>
 
     <div id="hud">

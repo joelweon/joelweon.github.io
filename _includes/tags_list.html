@@ -1,0 +1,25 @@
+{%- comment %} 태그별 글 목록 (영문·중국어). site.tags 는 _posts 만 세므로 언어별 글에서 직접 모은다. 한국어는 tags.html {% endcomment %}
+{%- include lang_posts.html %}
+{%- assign tags = "" | split: "" %}
+{%- for p in lang_posts %}{% assign tags = tags | concat: p.tags %}{% endfor %}
+{%- assign tags = tags | uniq | sort_natural %}
+<h1 class="page-title">{{ page.title }}</h1>
+
+<ul class="tag-cloud">
+{%- for tag in tags %}
+  {%- assign tagged = lang_posts | where_exp: "p", "p.tags contains tag" %}
+  <span style="font-size: {{ tagged.size | times: 100 | divided_by: tags.size | plus: 80 }}%"><a href="#{{ tag | uri_escape }}">{{ tag }}</a> &nbsp;&nbsp;</span>
+{%- endfor %}
+</ul>
+
+<div id="archives">
+{%- for tag in tags %}
+  {%- assign tagged = lang_posts | where_exp: "p", "p.tags contains tag" %}
+  <div class="archive-group">
+    <h3 id="{{ tag }}">{{ tag }}</h3>
+    {%- for post in tagged %}
+    <article class="archive-item"><h4><a href="{{ post.url }}">{{ post.title }}</a></h4></article>
+    {%- endfor %}
+  </div>
+{%- endfor %}
+</div>

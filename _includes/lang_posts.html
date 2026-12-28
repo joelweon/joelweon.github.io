@@ -1,0 +1,3 @@
+{%- comment %} 이 화면 언어의 글 목록(최신순)과 문구. 결과: lang, ui, lang_posts {% endcomment %}
+{%- assign lang = page.lang | default: "ko" %}{% assign ui = site.data.ui[lang] %}
+{%- if lang == "ko" %}{% assign lang_posts = site.posts %}{% else %}{% assign lang_posts = site[lang] | sort: "date" | reverse %}{% endif -%}
