@@ -70,7 +70,7 @@ flowchart LR
 - 블로그 전체 로컬 실행: Ruby/Jekyll 미설치 (EL-2~4 에서 정함)
 
 ## 확인 필요
-- 루트 `package.json`(gulp)·`build.gradle`·`src/` 는 배포에 쓰이지 않는 것으로 보임 (EL-6)
+- `src/`(예전 gulp 의 원본 scss·js·이미지)는 쓰이지 않음. 지울지 정하지 않음
 - Google Analytics 가 UA 속성(`UA-…`)이라 이미 수집이 끝났을 수 있음
 
 ## 메모

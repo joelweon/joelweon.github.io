@@ -2,7 +2,7 @@
 
 이 저장소는 **GitHub Pages(클래식 Jekyll 빌드)** 로 배포되는 개인 블로그입니다.
 `main` 브랜치에 push 하면 GitHub이 자체 서버에서 Jekyll을 빌드해 `https://joelweon.github.io` 로 발행합니다.
-(`.github/workflows` 없음 = npm/pnpm/gulp는 배포 시 **실행되지 않음**. 전부 로컬 전용 도구.)
+(`.github/workflows` 없음 = pnpm·Vite 는 배포 시 **실행되지 않음**. 전부 로컬 전용 도구.)
 
 ## 프로젝트
 - 목적: 멈춘 기술 글 작성을 다시 이어 가는 개인 개발 블로그 (Jekyll · GitHub Pages)
@@ -14,8 +14,7 @@
 |---|---|---|
 | 블로그 | Jekyll | GitHub Pages 클래식 빌드 (main push 시 GitHub 서버에서 빌드) |
 | 데모 갤러리 | Vite 6 + Three.js | `threejs-keyframes/` → 빌드 산출물 `threejs/` 커밋 |
-| 패키지 매니저 | pnpm | 루트·`threejs-keyframes/` 공통 |
-| 루트 gulp·build.gradle | 정리 대상 | 현재 동작 안 함 (EL-6) |
+| 패키지 매니저 | pnpm | `threejs-keyframes/` 에서만 사용 |
 
 ## 디렉터리
 - `.dev-studio/data/` 보드·작업일지 데이터 (DEV Studio, 라이브러리는 프로젝트 밖)
@@ -58,7 +57,7 @@ git add threejs threejs-keyframes
 git commit && git push    # threejs/ 산출물까지 함께 커밋
 ```
 
-- 패키지 매니저는 **pnpm** (루트, `threejs-keyframes/` 둘 다). npm/yarn 락 파일 추가 금지.
+- 패키지 매니저는 **pnpm** (`threejs-keyframes/` 에서만 사용). npm/yarn 락 파일 추가 금지.
 - `threejs-keyframes/` 는 `_config.yml` 의 `exclude` 로 Jekyll 발행에서 제외됨 (소스는 발행 안 함).
 - Vite `base: '/threejs/'` — 경로는 상대경로 또는 `import.meta.env.BASE_URL` 로 작성 (절대 `/...` 금지, base와 어긋남).
 

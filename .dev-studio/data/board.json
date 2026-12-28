@@ -223,7 +223,7 @@
       "key": "EL-6",
       "type": "조사",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "완료",
       "priority": "보통",
       "points": 2,
       "epic": "E1",
@@ -239,7 +239,18 @@
       ],
       "reporter": "claude",
       "created": "2026-12-15T08:55:15.108Z",
-      "updated": "2026-12-15T08:55:15.108Z"
+      "updated": "2026-12-28T01:21:37.539Z",
+      "worklog": [
+        "W-20"
+      ],
+      "comments": [
+        {
+          "id": "my6ld9lf8b8f",
+          "author": "claude",
+          "body": "원인: 쓰이지 않는 루트 gulp 도구에서 취약점 116건(치명적 6)이 나왔다\n\n결과\n- `gulpfile.js`, `build.gradle`, 루트 `package.json`·`pnpm-lock.yaml` 삭제\n- `_config.yml`, `CLAUDE.md`, `README.md` 에서 관련 내용 정리\n\n효과\n- 루트 의존성이 없어져 취약점과 dependabot 갱신 대상이 사라진다 (push 후)\n\n테스트\n- Jekyll 빌드를 삭제 전·후로 비교 → 둘 다 성공, 다른 파일 6개\n- 갤러리 `pnpm build` → 성공, `pnpm audit` → 0건\n\n남은 일\n- 커밋·push (사용자)\n- `src/` 는 쓰이지 않지만 원본 자료라 남김. 지울지는 사용자 결정",
+          "created": "2026-12-28T01:21:37.491Z"
+        }
+      ]
     },
     {
       "key": "EL-7",

@@ -50,11 +50,7 @@ git push
 
 ## Running the blog in local
 
-In order to compile the assets and run Jekyll on local you need to follow those steps:
-
-- Install https://nodejs.org/
-- Run `npm install`
-- Run `gulp`
+Ruby/Jekyll 을 설치한 뒤 `jekyll serve` 를 실행합니다.
 
 ## Three.js Demo Gallery (`threejs-keyframes/` → `threejs/`)
 

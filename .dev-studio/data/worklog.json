@@ -888,6 +888,59 @@
         "_posts/2017-11-10-jeusmain_xml.md",
         "_posts/2021-08-31-svn-to-git-migration.md"
       ]
+    },
+    {
+      "id": "W-20",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "결정",
+      "status": "완료",
+      "title": "쓰이지 않는 루트 빌드 도구(gulp·build.gradle) 삭제",
+      "summary": "루트의 gulp·Gradle 설정과 패키지 목록을 지워 취약점 116건의 원인을 없앴다.",
+      "cause": "루트 package.json 의 옛 gulp 도구에서 pnpm audit 기준 취약점 116건(치명적 6)이 나왔다. gulpfile.js 는 gulp 4 에서 돌지 않고 build.gradle 은 이클립스 설정뿐이라 쓰이지 않는다",
+      "result": "1) gulpfile.js, build.gradle, package.json, pnpm-lock.yaml 삭제\n2) _config.yml exclude, CLAUDE.md, README.md, 아키텍처 문서에서 관련 내용 정리\n3) src/ 는 예전 원본 자료라 남겨 둠",
+      "tests": [
+        {
+          "cmd": "docker jekyll/jekyll:pages jekyll build (삭제 전·후 비교)",
+          "result": "둘 다 성공, 결과 차이 6개 파일",
+          "ok": true
+        },
+        {
+          "cmd": "cd threejs-keyframes && pnpm install --frozen-lockfile && pnpm build && pnpm audit",
+          "result": "성공, 취약점 0건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_config.yml",
+        "CLAUDE.md",
+        "README.md",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ],
+      "options": [
+        {
+          "name": "삭제",
+          "chosen": true,
+          "pros": [
+            "취약점이 모두 없어진다",
+            "관리할 것이 줄어든다"
+          ],
+          "cons": [
+            "다시 쓰려면 git 기록에서 되살려야 한다"
+          ]
+        },
+        {
+          "name": "최신 버전으로 고쳐 쓰기",
+          "chosen": false,
+          "pros": [
+            "scss·이미지 압축을 쓸 수 있다"
+          ],
+          "cons": [
+            "지금 쓰는 곳이 없는데 의존성을 계속 갱신해야 한다"
+          ]
+        }
+      ],
+      "reason": "배포와 글 작성에 쓰이지 않아 유지할 이유가 없다"
     }
   ]
 }
