@@ -13,7 +13,7 @@
 | 역할 | 선택 | 비고 |
 |---|---|---|
 | 블로그 | Jekyll | GitHub Pages 클래식 빌드 (main push 시 GitHub 서버에서 빌드) |
-| 데모 갤러리 | Vite 5 + Three.js | `threejs-keyframes/` → 빌드 산출물 `threejs/` 커밋 |
+| 데모 갤러리 | Vite 6 + Three.js | `threejs-keyframes/` → 빌드 산출물 `threejs/` 커밋 |
 | 패키지 매니저 | pnpm | 루트·`threejs-keyframes/` 공통 |
 | 루트 gulp·build.gradle | 정리 대상 | 현재 동작 안 함 (EL-6) |
 

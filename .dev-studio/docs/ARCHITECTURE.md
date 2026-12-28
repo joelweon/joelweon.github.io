@@ -1,4 +1,4 @@
-<!-- dev-studio:architecture analyzed=2026-12-16 commit=f4d80ac -->
+<!-- dev-studio:architecture analyzed=2026-12-28 commit=2c91c24 -->
 # 아키텍처
 
 GitHub Pages가 서버에서 Jekyll로 빌드하는 정적 개인 블로그다. 크게 **Jekyll 블로그**(글·홈·아카이브)와 **Three.js 데모 갤러리**(Vite로 따로 빌드해 산출물을 커밋)로 나뉜다.
@@ -8,7 +8,7 @@ GitHub Pages가 서버에서 Jekyll로 빌드하는 정적 개인 블로그다. 
 flowchart LR
   dev["작성자 PC"] -->|"git push main"| gh["GitHub Pages (Jekyll 빌드)"]
   subgraph repo["저장소"]
-    posts["_posts 글 171개"]
+    posts["_posts 글 176개"]
     tpl["_layouts · _includes"]
     data["_data/sections.yml"]
     src["threejs-keyframes (Vite 소스)"]
@@ -31,7 +31,7 @@ flowchart LR
 | 글 | `_posts/`, `_layouts/post.html` → `page.html` | 기술 글. front matter 에 `title`·`tags`·`section` | Jekyll(kramdown) |
 | 아카이브 | `archive.html`, `_data/sections.yml` | 연도별 묶음 + 주제(`section`) 필터 | Liquid, 바닐라 JS |
 | 태그 | `tags.html` | 태그 구름과 태그별 글 목록 | Liquid |
-| 데모 갤러리 소스 | `threejs-keyframes/` | Three.js 데모 4종 + 홈 임베드 진입점 `src/embed.js` | Vite 5, Three.js |
+| 데모 갤러리 소스 | `threejs-keyframes/` | Three.js 데모 4종 + 홈 임베드 진입점 `src/embed.js` | Vite 6, Three.js |
 | 데모 갤러리 산출물 | `threejs/` | 위 소스의 빌드 결과. `/threejs/` 로 발행, `embed.js` 는 고정 파일명 | 정적 파일 |
 | 사이트 정적 파일 | `assets/` (css·js·img·files) | 레이아웃 스타일, 글 이미지 | CSS, jQuery |
 
@@ -70,9 +70,7 @@ flowchart LR
 - 블로그 전체 로컬 실행: Ruby/Jekyll 미설치 (EL-2~4 에서 정함)
 
 ## 확인 필요
-- `docs/` 가 `_config.yml` 의 `exclude` 에 없어 사이트에 함께 발행되는지 (EL-1)
 - 루트 `package.json`(gulp)·`build.gradle`·`src/` 는 배포에 쓰이지 않는 것으로 보임 (EL-6)
 - Google Analytics 가 UA 속성(`UA-…`)이라 이미 수집이 끝났을 수 있음
-- `cdn.rawgit.com` 은 서비스가 끝나 devicon CSS 가 불러와지지 않을 수 있음
 
 ## 메모

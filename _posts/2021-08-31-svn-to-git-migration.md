@@ -50,11 +50,11 @@ git show-branch -a
 > users.txt가 오류 발생할 경우  
 `Author: VisualSVN Server not defined in users.txt file`    
 `users.txt`파일 상단에 추가  
-`VisualSVN Server = Visual SVN Server <joelweon@confitech.co.kr>`
+`VisualSVN Server = Visual SVN Server <user@example.com>`
 
 ### 최종 users.txt
 ```
-VisualSVN Server = Visual SVN Server <joelweon@confitech.co.kr>
+VisualSVN Server = Visual SVN Server <user@example.com>
 joel = git_joel <joelweon@email.com>
 joel2 = git_joel2 <joel2@email.com>
 ...

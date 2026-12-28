@@ -492,7 +492,7 @@
       "key": "EL-14",
       "type": "작업",
       "sprint": "S1",
-      "status": "할 일",
+      "status": "검토",
       "priority": "높음",
       "points": 2,
       "epic": "E2",
@@ -507,13 +507,24 @@
       ],
       "reporter": "claude",
       "created": "2026-12-16T05:33:51.822Z",
-      "updated": "2026-12-16T05:33:51.822Z"
+      "updated": "2026-12-28T01:16:27.466Z",
+      "worklog": [
+        "W-19"
+      ],
+      "comments": [
+        {
+          "id": "my6l6mca8637",
+          "author": "claude",
+          "body": "원인: 공개 글에 실제 서버 접속 정보와 예전 회사 메일이 남아 있었다\n\n결과\n- `jeusmain_xml`: 공인 IP 3곳과 DB 이름·계정·비밀번호를 예시 값으로 변경\n- `svn-to-git-migration`: 회사 메일 2곳을 `user@example.com` 으로 변경\n- 테스트 비밀번호 1줄, 내부 IP 2줄은 사용자 결정으로 그대로 둠\n\n효과\n- push 하면 공개 글에서 실제 접속 정보와 회사 이름이 사라진다\n\n테스트\n- `python3 .githooks/check-sensitive.py --all` → 8건에서 3건 (남기기로 한 줄만)\n\n남은 일\n- 남긴 3줄에 사용자가 `sensitive-ok` 표시\n- 커밋·push (사용자 요청 대기)",
+          "created": "2026-12-28T01:16:27.418Z"
+        }
+      ]
     },
     {
       "key": "EL-15",
       "type": "작업",
       "sprint": null,
-      "status": "백로그",
+      "status": "검토",
       "priority": "낮음",
       "points": 2,
       "epic": "E1",
@@ -531,14 +542,23 @@
       ],
       "reporter": "claude",
       "created": "2026-12-16T05:36:43.196Z",
-      "updated": "2026-12-24T05:06:51.268Z",
+      "updated": "2026-12-28T01:11:37.306Z",
       "comments": [
         {
           "id": "my13ni8447c7",
           "author": "claude",
           "body": "**2026-12-16 공개된 치명적 취약점이 추가됐다** (CVE-2026-140097, GHSA-p4f5-76q4-ffq7)\n\n- Vite 개발 서버를 네트워크에 열면 원격 코드 실행이 가능하다. 지금 설정은 열지 않는다\n- 5.4 에는 패치가 없어 6.4.6 이상으로 올려야 한다\n- 고칠 때까지 `pnpm dev --host` 를 쓰지 않는다\n- 우선순위를 `낮음` 에서 올리는 것을 권한다",
           "created": "2026-12-24T05:06:51.268Z"
+        },
+        {
+          "id": "my6l0egdc413",
+          "author": "claude",
+          "body": "원인: Vite 5.4 에 치명적 취약점(CVE-2026-140097) 등 15건이 있고 5.4 용 패치가 없었다\n\n결과\n- Vite 5.4.21 → 6.4.6, 산출물 `threejs/` 다시 빌드\n- `threejs-keyframes/pnpm-workspace.yaml` 추가: esbuild 설치 스크립트를 실행하지 않음\n\n효과\n- 갤러리 개발 서버를 알려진 취약점 없이 쓸 수 있다\n\n테스트\n- `pnpm audit` → 15건에서 0건\n- `pnpm build` → 성공\n- preview 를 headless Chromium 으로 확인 → 목록·데모 4종·홈 임베드 JS 오류 없음\n\n남은 일\n- 커밋·push (사용자 요청 대기)\n- push 뒤 GitHub Dependabot 알림 0건 확인하고 완료로 옮기기 (Claude 는 조회 권한 없음)",
+          "created": "2026-12-28T01:11:37.261Z"
         }
+      ],
+      "worklog": [
+        "W-18"
       ]
     },
     {

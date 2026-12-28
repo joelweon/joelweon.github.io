@@ -37,12 +37,12 @@ tags:
                 <export-name>poldb</export-name> <!-- DataSource의 JNDI이름. 이 값은 Naming Server에 datasource를 등록할 때 사용 -->
                 <data-source-class-name>oracle.jdbc.pool.OracleConnectionPoolDataSource</data-source-class-name>  <!-- JDBC드라이버의 datasource클래스 이름 -->
                 <data-source-type>ConnectionPoolDataSource</data-source-type> <!-- DataSource의 타입 -->
-                <database-name>NSO</database-name> <!-- Database의 이름. Oracle은 database의 SID -->
+                <database-name>your-db</database-name> <!-- Database의 이름. Oracle은 database의 SID -->
                 <data-source-name>oracle.jdbc.pool.OracleConnectionPoolDataSource</data-source-name>   <!-- DataSource의 이름. 드라이버 밴더에 의존적이며 일반적으로 DataSourceClassName 값과 동일 -->
                 <port-number>1521</port-number>  <!-- Database listener의 포트번호 -->
-                <server-name>121.183.154.228</server-name>  <!-- i-net JDBC 드라이버에서만 해당하는 설정으로 Oracle DB의 SID를 지정 -->
-                <user>pol</user> <!-- DB 사용자 ID로 transaction처리등을 위해서는 충분한 system특권을 가지고 있어야 함 -->
-                <password>pol</password> <!-- DB 사용자의 password -->
+                <server-name>192.0.2.10</server-name>  <!-- i-net JDBC 드라이버에서만 해당하는 설정으로 Oracle DB의 SID를 지정 -->
+                <user>your-user</user> <!-- DB 사용자 ID로 transaction처리등을 위해서는 충분한 system특권을 가지고 있어야 함 -->
+                <password>your-password</password> <!-- DB 사용자의 password -->
                 <driver-type>thin</driver-type> <!-- JDBC 드라이버의 타입으로 Oracle드라이버에만 해당되는 설정 -->
                 <connection-pool> <!-- Connection Pool를 위해 필요한 정보를 담고 있음 -->
                     <pooling> <!-- DB Connection Pooling에 관한 정보를 담고 있다 -->
@@ -62,12 +62,12 @@ tags:
                 <export-name>service</export-name>
                 <data-source-class-name>oracle.jdbc.pool.OracleConnectionPoolDataSource</data-source-class-name>
                 <data-source-type>ConnectionPoolDataSource</data-source-type>
-                <database-name>NSO</database-name>
+                <database-name>your-db</database-name>
                 <data-source-name>oracle.jdbc.pool.OracleConnectionPoolDataSource</data-source-name>
                 <port-number>1521</port-number>
-                <server-name>121.183.154.228</server-name>
-                <user>service</user>
-                <password>service</password>
+                <server-name>192.0.2.10</server-name>
+                <user>your-user</user>
+                <password>your-password</password>
                 <driver-type>thin</driver-type>
                 <connection-pool>
                     <pooling>
@@ -87,12 +87,12 @@ tags:
                 <export-name>sri</export-name>
                 <data-source-class-name>oracle.jdbc.pool.OracleConnectionPoolDataSource</data-source-class-name>
                 <data-source-type>ConnectionPoolDataSource</data-source-type>
-                <database-name>NSO</database-name>
+                <database-name>your-db</database-name>
                 <data-source-name>oracle.jdbc.pool.OracleConnectionPoolDataSource</data-source-name>
                 <port-number>1521</port-number>
-                <server-name>121.183.154.228</server-name>
-                <user>sri</user>
-                <password>sri</password>
+                <server-name>192.0.2.10</server-name>
+                <user>your-user</user>
+                <password>your-password</password>
                 <driver-type>thin</driver-type>
                 <connection-pool>
                     <pooling>

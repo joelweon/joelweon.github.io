@@ -800,6 +800,94 @@
         "rss.xml",
         ".dev-studio/docs/ARCHITECTURE.md"
       ]
+    },
+    {
+      "id": "W-18",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "설정",
+      "status": "완료",
+      "title": "갤러리 개발 도구 Vite 5.4.21 → 6.4.6 보안 갱신",
+      "summary": "Vite 를 취약점이 고쳐진 6.4.6 으로 올리고 갤러리 산출물을 다시 만들었다.",
+      "cause": "Vite 5.4 에 치명적 취약점(CVE-2026-140097)을 포함해 pnpm audit 기준 15건이 있었고, 5.4 에는 패치가 없다",
+      "result": "1) vite 6.4.6, esbuild 0.25.12, postcss 8.5.35 로 갱신\n2) threejs/ 산출물 다시 빌드. three.js 는 0.169.0 그대로\n3) pnpm 11 이 esbuild 설치 스크립트 허용 여부를 정하지 않으면 pnpm build 를 막아 pnpm-workspace.yaml 에 false 로 명시\n4) 커밋·push 전이라 Dependabot 알림과 라이브에는 아직 반영되지 않음",
+      "tests": [
+        {
+          "cmd": "pnpm audit",
+          "result": "15건 → 0건",
+          "ok": true
+        },
+        {
+          "cmd": "pnpm build",
+          "result": "성공, HTML 이 참조하는 JS 10개 모두 있음",
+          "ok": true
+        },
+        {
+          "cmd": "vite preview + headless Chromium",
+          "result": "데모 4종·목록·홈 임베드 표시, JS 오류 없음 (로컬 favicon.ico 404 만)",
+          "ok": true
+        },
+        {
+          "cmd": "vite dev + headless Chromium",
+          "result": "목록·데모 4종 JS 오류 없음 (로컬 favicon.ico 404 만)",
+          "ok": true
+        },
+        "Dependabot 알림 0건 확인은 실행 안 함: push 전이고 조회 권한 없음(403)"
+      ],
+      "files": [
+        "threejs-keyframes/package.json",
+        "threejs-keyframes/pnpm-lock.yaml",
+        "threejs-keyframes/pnpm-workspace.yaml",
+        "threejs/",
+        "CLAUDE.md",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ],
+      "options": [
+        {
+          "name": "Vite 6.4.6",
+          "chosen": true,
+          "pros": [
+            "취약점 0건",
+            "5.4 에서 바뀌는 폭이 가장 작다"
+          ],
+          "cons": [
+            "최신 메이저가 아니다"
+          ]
+        },
+        {
+          "name": "Vite 8.4.6",
+          "chosen": false,
+          "pros": [
+            "최신 버전"
+          ],
+          "cons": [
+            "메이저 세 단계를 건너뛰어 확인할 것이 많다"
+          ]
+        }
+      ],
+      "reason": "목적이 보안 갱신이라 취약점이 모두 없어지는 가장 작은 변경을 골랐다"
+    },
+    {
+      "id": "W-19",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "문서",
+      "status": "완료",
+      "title": "기존 글의 서버 접속 정보·회사 메일을 자리표시로 변경",
+      "summary": "글 두 편에서 실제 IP·DB 접속 정보와 예전 회사 메일을 예시 값으로 바꿨다.",
+      "cause": "공개 글에 실제 서버 공인 IP 와 DB 이름·계정·비밀번호, 예전 회사 메일이 남아 있었다",
+      "result": "1) jeusmain_xml: IP 3곳, DB 이름·계정·비밀번호를 예시 값으로 변경\n2) svn-to-git-migration: 회사 메일 2곳을 user@example.com 으로 변경\n3) 테스트 비밀번호 1줄·내부 IP 2줄은 사용자 결정으로 그대로 둠\n4) git 기록에는 예전 값이 남아 있음",
+      "tests": [
+        {
+          "cmd": "python3 .githooks/check-sensitive.py --all",
+          "result": "8건 → 3건 (남기기로 한 줄만)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_posts/2017-11-10-jeusmain_xml.md",
+        "_posts/2021-08-31-svn-to-git-migration.md"
+      ]
     }
   ]
 }
