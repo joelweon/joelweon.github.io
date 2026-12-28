@@ -7,7 +7,7 @@
 ## 프로젝트
 - 목적: 멈춘 기술 글 작성을 다시 이어 가는 개인 개발 블로그 (Jekyll · GitHub Pages)
 - 이슈 키: EL (예: EL-1)
-- 실행: 갤러리 `cd threejs-keyframes && pnpm dev` / 블로그 전체 미정 (EL-3·4에서 정함) / 테스트: 없음
+- 실행: 갤러리 `cd threejs-keyframes && pnpm dev` / 블로그 전체는 Docker (아래 "로컬 실행") / 테스트: 없음
 
 ## 스택
 | 역할 | 선택 | 비고 |
@@ -72,4 +72,11 @@ git commit && git push    # threejs/ 산출물까지 함께 커밋
 
 - 데모 개발: `cd threejs-keyframes && pnpm dev` (http://localhost:5173)
 - 배포본 경로 확인: `pnpm build && pnpm preview` (http://localhost:4173/threejs/)
-- 블로그 전체: Ruby/Jekyll 설치 후 `jekyll serve` (현재 미설치)
+- 블로그 전체 (버튼): Studio 터미널 위 **▶ 서버 띄우기** → **블로그 열기** (`.dev-studio/ext/blog-serve.js` 가 `.dev-studio/blog-serve.sh` 를 실행)
+- 블로그 전체 (명령): 저장소 루트에서 아래 명령 → http://localhost:4000 (끄기 `Ctrl+C`). Ruby 설치 없이 Docker 로 띄운다
+  - 글·템플릿을 고치면 몇 초 안에 다시 빌드된다 (브라우저는 새로고침). `_config.yml` 을 고치면 다시 띄운다
+  - 결과물은 컨테이너 안에만 만들어져 저장소에 `_site` 가 생기지 않는다
+
+```bash
+docker run --rm -it -p 127.0.0.1:4000:4000 -v "$PWD":/srv/jekyll:ro jekyll/jekyll:pages jekyll serve -H 0.0.0.0 -d /tmp/site
+```

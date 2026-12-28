@@ -1,0 +1,4 @@
+/* 터미널 위의 "서버 띄우기" (blog-serve.js) */
+.blogserve { display: inline-flex; gap: 6px; flex: none; }
+.blogserve a.btn { color: var(--text); text-decoration: none; }
+.blogserve a.btn.blogserve-up { background: var(--done-soft); color: var(--done); }

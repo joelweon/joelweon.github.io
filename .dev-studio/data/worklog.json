@@ -810,7 +810,7 @@
       "title": "갤러리 개발 도구 Vite 5.4.21 → 6.4.6 보안 갱신",
       "summary": "Vite 를 취약점이 고쳐진 6.4.6 으로 올리고 갤러리 산출물을 다시 만들었다.",
       "cause": "Vite 5.4 에 치명적 취약점(CVE-2026-140097)을 포함해 pnpm audit 기준 15건이 있었고, 5.4 에는 패치가 없다",
-      "result": "1) vite 6.4.6, esbuild 0.25.12, postcss 8.5.35 로 갱신\n2) threejs/ 산출물 다시 빌드. three.js 는 0.169.0 그대로\n3) pnpm 11 이 esbuild 설치 스크립트 허용 여부를 정하지 않으면 pnpm build 를 막아 pnpm-workspace.yaml 에 false 로 명시\n4) 커밋·push 전이라 Dependabot 알림과 라이브에는 아직 반영되지 않음",
+      "result": "1) vite 6.4.6, esbuild 0.25.12, postcss 8.5.35 로 갱신\n2) threejs/ 산출물 다시 빌드. three.js 는 0.169.0 그대로\n3) pnpm 11 이 esbuild 설치 스크립트 허용 여부를 정하지 않으면 pnpm build 를 막아 pnpm-workspace.yaml 에 false 로 명시\n4) push 후 라이브 반영, Dependabot 열린 알림 0건 확인",
       "tests": [
         {
           "cmd": "pnpm audit",
@@ -832,7 +832,11 @@
           "result": "목록·데모 4종 JS 오류 없음 (로컬 favicon.ico 404 만)",
           "ok": true
         },
-        "Dependabot 알림 0건 확인은 실행 안 함: push 전이고 조회 권한 없음(403)"
+        {
+          "cmd": "gh api repos/joelweon/joelweon.github.io/dependabot/alerts",
+          "result": "열린 알림 0건 (threejs-keyframes 24건 모두 fixed)",
+          "ok": true
+        }
       ],
       "files": [
         "threejs-keyframes/package.json",
@@ -865,7 +869,8 @@
           ]
         }
       ],
-      "reason": "목적이 보안 갱신이라 취약점이 모두 없어지는 가장 작은 변경을 골랐다"
+      "reason": "목적이 보안 갱신이라 취약점이 모두 없어지는 가장 작은 변경을 골랐다",
+      "updated": "2026-12-28"
     },
     {
       "id": "W-19",
@@ -941,6 +946,171 @@
         }
       ],
       "reason": "배포와 글 작성에 쓰이지 않아 유지할 이유가 없다"
+    },
+    {
+      "id": "W-21",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "설정",
+      "status": "완료",
+      "title": "오래된 dependabot PR 정리",
+      "summary": "열린 dependabot PR 을 모두 닫았다.",
+      "cause": "지금은 없는 lock 파일을 고치는 PR 이 쌓여 있었다",
+      "result": "1) 기존 11개는 2026-12-23 에 닫힘. 이유 댓글은 사용자 결정으로 생략\n2) 새로 생긴 #17~#20 은 루트 pnpm-lock.yaml 삭제(EL-6) 뒤 이유 댓글을 달고 닫음",
+      "tests": [
+        {
+          "cmd": "gh pr list --state open --author app/dependabot",
+          "result": "0건",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "W-22",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "결정",
+      "status": "완료",
+      "title": "블로그 로컬 미리보기를 Docker 로 정함",
+      "summary": "Ruby 를 설치하지 않고 jekyll/jekyll:pages 이미지로 블로그 전체를 띄우기로 했다.",
+      "cause": "글과 화면을 push 전에 확인할 방법이 문서에 없었다. Ruby 가 없지만 Docker 이미지로는 이미 빌드해 오고 있었다",
+      "result": "1) CLAUDE.md·README.md 에 Docker 실행 명령 추가\n2) Ruby 설치(EL-2)·Gemfile(EL-3)은 필요 없어 닫음\n3) 로드맵·아키텍처 문서를 Docker 기준으로 고침",
+      "tests": [
+        {
+          "cmd": "docker run jekyll/jekyll:pages jekyll serve",
+          "result": "홈·글·아카이브 정상, docs 없음, 홈 갤러리 있음",
+          "ok": true
+        },
+        {
+          "cmd": "글 끝에 표시를 추가하고 다시 요청 (복사본)",
+          "result": "3초 만에 반영",
+          "ok": true
+        },
+        {
+          "cmd": "headless Chromium 으로 로컬·라이브 3개 화면 비교",
+          "result": "제목·글자 수 같음, 화면도 같음, 오류 없음 (분석·광고 스크립트는 막고 확인)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "CLAUDE.md",
+        "README.md",
+        ".dev-studio/docs/ARCHITECTURE.md",
+        ".dev-studio/docs/ROADMAP.md"
+      ],
+      "options": [
+        {
+          "name": "Docker jekyll/jekyll:pages",
+          "chosen": true,
+          "pros": [
+            "설치할 것이 없다",
+            "이미 빌드로 검증됐다"
+          ],
+          "cons": [
+            "GitHub Pages 최신 버전과 조금 다를 수 있다"
+          ]
+        },
+        {
+          "name": "Ruby + Gemfile(github-pages)",
+          "chosen": false,
+          "pros": [
+            "GitHub Pages 와 버전을 맞추기 쉽다"
+          ],
+          "cons": [
+            "시스템 패키지를 설치하고 관리해야 한다"
+          ]
+        }
+      ],
+      "reason": "라이브와 같은 화면이 나오고 따로 설치·관리할 것이 없다"
+    },
+    {
+      "id": "W-23",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "결정",
+      "status": "완료",
+      "title": "어두운 테마를 눈이 편한 청회색으로",
+      "summary": "아카이브에 후보 색을 입혀 비교하고 어두운 테마 색을 바꿨다",
+      "cause": "어두운 테마 배경(#111215)이 검정에 가까워 너무 어둡다는 사용자 의견",
+      "result": "- 배경 #22252b, 글자 #d6d9df, 강조색은 채도를 낮춘 산호색 #e8a09a\n- 바탕이 밝아져 대비가 모자란 코드 강조색(주황·청록)을 밝게 고침\n- 밝은 테마 색은 그대로",
+      "tests": [
+        {
+          "cmd": "Docker jekyll/jekyll:pages 빌드",
+          "result": "성공, 발행된 style.css 가 로컬과 같음",
+          "ok": true
+        },
+        {
+          "cmd": "Chromium 으로 178개 화면 명암비 검사 (어두운 테마)",
+          "result": "4.5 미만은 메인 메뉴 강조색 3.85 한 건 (기존 색, 이번에 안 바꿈)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "assets/css/style.css"
+      ],
+      "options": [
+        {
+          "name": "청회색 #22252b",
+          "chosen": true,
+          "pros": [
+            "검정 느낌이 없고 글자·강조색 눈부심이 적다"
+          ],
+          "cons": [
+            "코드 강조색 두 가지를 함께 고쳐야 한다"
+          ]
+        },
+        {
+          "name": "중성 회색 #1e2026",
+          "chosen": false,
+          "pros": [
+            "기존 글자·강조색을 거의 그대로 쓴다"
+          ],
+          "cons": [
+            "여전히 어둡고 흰 글자와 산호색이 튄다"
+          ]
+        },
+        {
+          "name": "따뜻한 회갈색 #262421",
+          "chosen": false,
+          "pros": [
+            "푸른 기가 적다"
+          ],
+          "cons": [
+            "남색 메인 첫 화면과 톤이 어긋난다"
+          ]
+        }
+      ],
+      "reason": "눈부심이 적으면서 남색 메인 첫 화면과 어울리는 쪽을 골랐다"
+    },
+    {
+      "id": "W-24",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "Studio 터미널에 블로그 서버 띄우기 버튼 추가",
+      "summary": "프로젝트 확장으로 터미널 제목줄에 서버 띄우기·블로그 열기·끄기 버튼을 넣었다.",
+      "cause": "긴 docker 명령을 매번 입력하지 않고 버튼으로 블로그를 미리 보려는 요청",
+      "result": "1) 버튼을 누르면 전용 터미널(블로그 서버)에서 blog-serve.sh 가 Jekyll 을 띄운다\n2) 상태(뜨는 중·떠 있음·꺼짐)는 스크립트가 바꾸는 터미널 이름으로 안다\n3) 터미널을 닫아도 컨테이너가 남던 문제는 docker 를 뒤에서 돌리고 종료 신호에서 지우게 해 고침",
+      "tests": [
+        {
+          "cmd": "복사본 Studio + headless Chromium: 띄우기 → 열기 → 끄기",
+          "result": "7.4초에 뜸, HTTP 200, 끈 뒤 컨테이너 없음",
+          "ok": true
+        },
+        {
+          "cmd": "4000 포트를 막고 띄우기 → 다시 띄우기",
+          "result": "꺼짐·로그 표시, 포트를 비운 뒤 다시 뜸",
+          "ok": true
+        },
+        "실제 Studio 에서는 실행 안 함: 확장을 사용자가 먼저 신뢰해야 함"
+      ],
+      "files": [
+        ".dev-studio/blog-serve.sh",
+        ".dev-studio/ext/blog-serve.js",
+        ".dev-studio/ext/blog-serve.css",
+        "CLAUDE.md"
+      ]
     }
   ]
 }

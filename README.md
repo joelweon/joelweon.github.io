@@ -50,7 +50,11 @@ git push
 
 ## Running the blog in local
 
-Ruby/Jekyll 을 설치한 뒤 `jekyll serve` 를 실행합니다.
+Docker 로 띄웁니다. 저장소 루트에서 실행한 뒤 http://localhost:4000 을 엽니다.
+
+```bash
+docker run --rm -it -p 127.0.0.1:4000:4000 -v "$PWD":/srv/jekyll:ro jekyll/jekyll:pages jekyll serve -H 0.0.0.0 -d /tmp/site
+```
 
 ## Three.js Demo Gallery (`threejs-keyframes/` → `threejs/`)
 

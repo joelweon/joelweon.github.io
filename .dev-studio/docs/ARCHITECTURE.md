@@ -67,7 +67,7 @@ flowchart LR
 ## 실행·배포
 - 배포: `main` push → GitHub Pages 클래식 Jekyll 빌드. CI 워크플로 없음
 - 갤러리 개발: `cd threejs-keyframes && pnpm dev` (http://localhost:5173), 배포본 확인 `pnpm build && pnpm preview`
-- 블로그 전체 로컬 실행: Ruby/Jekyll 미설치 (EL-2~4 에서 정함)
+- 블로그 전체 로컬 실행: Docker `jekyll/jekyll:pages` 이미지로 `jekyll serve` (http://localhost:4000, 명령은 `CLAUDE.md` 로컬 실행)
 
 ## 확인 필요
 - `src/`(예전 gulp 의 원본 scss·js·이미지)는 쓰이지 않음. 지울지 정하지 않음
