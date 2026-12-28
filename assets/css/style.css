@@ -52,6 +52,9 @@ h1, h2, h3, h4, h5, h6,
 @media (max-width: 38em) { .theme-toggle { padding: .5rem; } .theme-toggle span { display: none; } }
 
 /* 글 본문 */
+/* 좁은 화면: 긴 주소·경로는 줄을 바꾸고, 표는 표 안에서 가로로 넘긴다 (body 가 가로 스크롤을 막아 넘치면 잘린다) */
+.post { overflow-wrap: break-word; }
+.post table { display: block; overflow-x: auto; }
 code, pre { background-color: var(--surface); }
 code { color: var(--code); }
 .highlight .c, .highlight .c1, .highlight .cm { color: var(--muted) !important; font-style: italic; } /* syntax2.css 의 보라색 주석은 어두워 안 읽힌다 */

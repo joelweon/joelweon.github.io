@@ -11,7 +11,7 @@ tags:
 
 ### 1. 검색
 
-![](/assets/img/egov_search.jpg)
+![검색 조건 선택 상자와 검색 버튼](/assets/img/egov_search.jpg)
 
 &nbsp; 1) 검색조건(id,name)을 (name,description)으로 변경
 
@@ -81,7 +81,7 @@ FROM
 ### 2. ID 시퀀스
 오라클은 MySQL의 Autoincrement가 없다. 보통 시퀀스를 이용해 ID 값 증가.
 
-![](/assets/img/sequence.jpg)
+![Toad 의 시퀀스 생성 창](/assets/img/sequence.jpg)
 
 NAME 설정 – start/min 설정 – max는 999999999999 (9천억)으로 설정.
 

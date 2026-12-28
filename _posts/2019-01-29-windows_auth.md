@@ -9,7 +9,7 @@ tags:
 
 `icacls "폴더명" /grant 유저명:F`
 
-`icacls "C:\Users\wye\Desktop" /grant Administrator:F`
+`icacls "C:\Users\<username>\Desktop" /grant Administrator:F`
 
 마지막에 붙이는 권한명
 F: 모든권한

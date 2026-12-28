@@ -56,7 +56,7 @@ tags:
 
 ## 3. 美国芯片出口法案，未经签署也将成为法律
 
-**发生了什么？** 这是 AI 芯片出口管制法案的后续消息，上一篇文章里提到特朗普总统说过会签署该法案。12 月 27 日，总统改口称不会签署，但同时表示也不会阻止（[Fox Business](https://www.foxbusiness.com/politics/trump-says-he-wont-sign-ai-chip-export-bill-cites-damage-farmers-china-ties)）。在美国，如果总统在国会会期内连续 10 天（星期日除外）既不签署也不否决，法案就会成为法律。照此发展，它将在 1 月 1 日前后成为法律（[Just the News](https://justthenews.com/government/congress/trump-refuses-sign-export-control-bill-stopping-nvidia-chip-sales-china)）。
+**发生了什么？** 这是上一篇文章介绍过的 AI 芯片出口管制法案的后续消息。当时尚未表明是否签署的特朗普总统，于 12 月 27 日表示不会签署，但同时表示也不会阻止（[Fox Business](https://www.foxbusiness.com/politics/trump-says-he-wont-sign-ai-chip-export-bill-cites-damage-farmers-china-ties)）。在美国，如果总统在国会会期内连续 10 天（星期日除外）既不签署也不否决，法案就会成为法律。照此发展，它将在 1 月 1 日前后成为法律（[Just the News](https://justthenews.com/government/congress/trump-refuses-sign-export-control-bill-stopping-nvidia-chip-sales-china)）。
 
 成为法律并不意味着所有规定立即适用。花旗分析认为，核心规定真正开始运作可能需要 2～12 个月（[韩国经济 TV](https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612280018)）。在中国设有工厂的三星电子和 SK海力士，引进和维修设备可能会变得更麻烦，但实际影响取决于今后出台的细则（[TopStarNews](https://www.topstarnews.net/news/articleView.html?idxno=16311495)）。
 

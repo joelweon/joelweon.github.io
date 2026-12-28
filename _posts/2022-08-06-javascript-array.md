@@ -15,6 +15,7 @@ tags:
 - `Array.prototype.filter` - 조건에 맞는 요소들의 새로운 배열 반환
 - `Array.prototype.includes` - boolean 반환
 - `Array.prototype.indexOf` - 있으면 해당 index 없으면 -1 반환
+- `Array.prototype.join` - 합쳐서 string으로 반환("1,2,3")
 - `Array.prototype.map` - 함수 호출 결과를 반환
 - `Array.prototype.slice` - 어떤 배열의 begin부터 end까지(end 미포함)에 대한 얕은 복사본을 새로운 배열 객체로 반환
 - `Array.prototype.some` - 하나라도 조건 통과하면 true. boolean 반환
@@ -22,7 +23,6 @@ tags:
 
 ## 원본 배열 변경 O
 - `Array.prototype.fill` - (value, ?start, ?end) value 채운 배열로 반환
-- `Array.prototype.join` - 합쳐서 string으로 반환("1,2,3")
 - `Array.prototype.pop` - 마지막 요소를 제거하고 그 요소를 반환
 - `Array.prototype.push` - 끝에 하나 이상의 요소를 추가하고, 배열의 새로운 길이를 반환
 - `Array.prototype.reverse` - 순서 반전한 배열 반환

@@ -100,7 +100,7 @@ import egovframework.home.common.excel.service.ExcelService;
  * @Description : Excel Controller class
  * @Modification Information
  *
- * @author wye
+ * @author <author>
  * @since 2018.07.18
  * @version 1.0
  * @see
@@ -172,7 +172,7 @@ import net.sf.jxls.transformer.XLSTransformer;
  * @Description : Excel Business Implement class
  * @Modification Information
  *
- * @author wye
+ * @author <author>
  * @since 2018.07.18
  * @version 1.0
  * @see

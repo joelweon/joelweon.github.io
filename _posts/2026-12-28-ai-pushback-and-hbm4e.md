@@ -56,7 +56,7 @@ tags:
 
 ## 3. 미국 칩 수출 법안, 서명 없이 법이 된다
 
-**무슨 일인가요?** 지난 글에서 트럼프 대통령이 서명하겠다고 했던 AI 칩 수출 통제 법안의 후속 소식입니다. 대통령은 12월 27일 말을 바꿔 서명하지 않겠다고 했습니다. 대신 막지도 않겠다고 밝혔습니다([Fox Business](https://www.foxbusiness.com/politics/trump-says-he-wont-sign-ai-chip-export-bill-cites-damage-farmers-china-ties)). 미국에서는 의회 회기 중에 대통령이 일요일을 뺀 10일 동안 서명도 거부도 하지 않으면 법안이 법이 됩니다. 이대로라면 1월 1일쯤 법이 됩니다([Just the News](https://justthenews.com/government/congress/trump-refuses-sign-export-control-bill-stopping-nvidia-chip-sales-china)).
+**무슨 일인가요?** 지난 글에서 다룬 AI 칩 수출 통제 법안의 후속 소식입니다. 그때까지 서명 여부를 밝히지 않았던 트럼프 대통령은 12월 27일 서명하지 않겠다고 했습니다. 대신 막지도 않겠다고 밝혔습니다([Fox Business](https://www.foxbusiness.com/politics/trump-says-he-wont-sign-ai-chip-export-bill-cites-damage-farmers-china-ties)). 미국에서는 의회 회기 중에 대통령이 일요일을 뺀 10일 동안 서명도 거부도 하지 않으면 법안이 법이 됩니다. 이대로라면 1월 1일쯤 법이 됩니다([Just the News](https://justthenews.com/government/congress/trump-refuses-sign-export-control-bill-stopping-nvidia-chip-sales-china)).
 
 법이 된다고 바로 모든 규정이 적용되는 것은 아닙니다. 핵심 규정이 실제로 움직이기까지 2~12개월이 걸릴 수 있다고 씨티는 분석했습니다([한국경제TV](https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612280018)). 중국에 공장을 둔 삼성전자와 SK하이닉스는 장비를 들이고 고치는 일이 더 까다로워질 수 있지만, 실제 영향은 앞으로 나올 세부 규정에 달려 있습니다([톱스타뉴스](https://www.topstarnews.net/news/articleView.html?idxno=16311495)).
 

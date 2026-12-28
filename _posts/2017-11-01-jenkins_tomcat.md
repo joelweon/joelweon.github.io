@@ -77,16 +77,16 @@ role / user 삽입.
 #### 6. 젠킨스 접속
 `http://localhost:9999/jenkins/`
 
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![Jenkins 초기 관리자 비밀번호 입력 화면](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 
 해당경로의 초기 패스워드 입력
 
 #### 7. Install suggested plugins 클릭
 
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![Jenkins 플러그인 설치 방식 선택 화면](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
 설치 중..
 
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![Jenkins 추천 플러그인 설치 진행 화면](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 #### 8. Svn을 연동 하여 톰캣으로 자동 빌드 배포 하기 위한 환경 설정을 해야 한다
 (젠킨스 관리 > Global Tool Configration)
@@ -95,28 +95,28 @@ Install automatically을 체크하면 오라클 계정입력 후 자동으로 �
 Maven은 3.5.0으로 install
 -> 작업 실행 시 그 때 자동으로 설치됨.
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![Jenkins 의 JDK 와 Maven 경로 설정](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### 9. tomcat으로 배포 하기위한 플러그인을 설치
 (젠킨스 관리 > Manage Plugins)
 설치 가능 탭으로 이동 하여 deploy 검색 시 Deploy to container Plugin을 설치 해야 빌드 후 톰캣으로 배포할 수 있다
 
-[![](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
+[![Deploy to container 플러그인 설치 화면](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
 
 #### 10. Jenkins 새로운 item
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![새 작업에서 Freestyle project 를 고른 화면](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### 11. 소스 코드 관리
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![소스 코드 관리에서 Subversion 을 설정한 화면](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - URL 입력
   - Credentials -> Add 해당 아이디/패스워드 입력
 
 
 #### 12. 빌드 유발
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![빌드 유발에서 Poll SCM 주기를 설정한 화면](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : 언제 빌드가 수행될 것인가(사진은 10분)
 
 #### 13. 빌드
@@ -126,7 +126,7 @@ Poll SCM : 언제 빌드가 수행될 것인가(사진은 10분)
   - Goals 입력 –> clean package
   - 고급 버튼을 누르고
   - POM 입력 – pom.xml  (pom.xml 위치 입력)
-[![](/assets/img/jenkins_maven.jpg)](/assets/img/jenkins_maven_run.jpg)
+[![Jenkins 빌드 단계: Maven clean package 와 Tomcat 재시작 명령](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
 
 2) Run with timeout
 3분동안 빌드안될 경우 에러 내고 빌드 종료.
@@ -144,7 +144,7 @@ cmd /c startup.bat
 
 #### 14. 빌드 후 조치
 
-[![](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
+[![빌드 후 조치에서 WAR 배포 대상 Tomcat 을 설정한 화면](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
 빌드 후 WAS 컨테이너에 배포를 하기 위해 정보를 입력한다.
 - 컨테이너 정보를 입력한다.
 - tomcat에서 설정한 manager 정보를 입력한다.

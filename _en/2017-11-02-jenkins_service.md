@@ -21,10 +21,10 @@ Development environment
 
 #### **3. Open localhost:8090**
 Enter the initial password found at the path shown
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![Entering the initial Jenkins administrator password](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 Install suggested plugins
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![Choosing how to install Jenkins plugins](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![Suggested Jenkins plugins being installed](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 
 #### **4. Change the port**
@@ -38,9 +38,9 @@ Install suggested plugins
 
 - Go to Manage Jenkins > Install as Windows Service
 - The initial default path is fine. (where .jenkins is installed)
-[![](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
+[![Installing Jenkins as a Windows service](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
 - Check for the name jenkins in Services.
-[![](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
+[![Jenkins in the Windows services list](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
 Once the service is registered, the jenkins started from the administrator cmd shuts down.
 
 #### **6. Jenkins on the service side**
@@ -50,28 +50,28 @@ Once the service is registered, the jenkins started from the administrator cmd s
 (Manage Jenkins > Global Tool Configuration)  
 Set the paths of the jdk and maven you already have
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![JDK and Maven paths in Jenkins](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### **8. Install the plugin for deploying to tomcat**
 (Manage Jenkins > Manage Plugins)  
 Go to the Available tab and search for deploy. You need to install Deploy to container Plugin to be able to deploy to Tomcat after a build
 
-[![](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
+[![Installing the Deploy to container plugin](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
 
 #### **9. Jenkins New Item**
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![Freestyle project selected for a new item](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### **10. Source Code Management**
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![Subversion configured under source code management](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - Enter the URL
   - Credentials -> Add, then enter the ID/password
 
 
 #### **11. Build Triggers**
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![Poll SCM schedule under build triggers](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : when the build will run (10 minutes in the picture)
 
 #### **12. Build**
@@ -81,7 +81,7 @@ Enter the build information in the input fields.
   - Enter Goals –> clean package
   - Click the Advanced button
   - Enter POM – pom.xml  (enter the location of pom.xml)
-[![](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
+[![Jenkins build steps: Maven clean package and Tomcat restart commands](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
 
 2) Run with timeout
 If the build does not finish within 3 minutes, raise an error and end the build.
@@ -99,7 +99,7 @@ cmd /c startup.bat
 
 #### **13. Post-build Actions**
 
-[![](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
+[![Post-build action deploying the WAR to Tomcat](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
 Enter the information needed to deploy to the WAS container after the build.
 - Enter the container information.
 - Enter the manager information configured in tomcat.

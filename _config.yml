@@ -11,11 +11,11 @@ username: Joel
 twitter_username: joelweon
 github_username:  joelweon
 
-# Google-analytics
+# Google Analytics 4 측정 ID (G-XXXXXXXXXX). 비워 두면 통계 코드를 넣지 않는다
 google-analytics:
-  id: ""
+  id: "G-M0CB2REE61"
 
-exclude: ['src', 'node_modules', 'threejs-keyframes', 'CLAUDE.md', 'docs']
+exclude: ['src', 'node_modules', 'threejs-keyframes', 'CLAUDE.md', 'docs', 'README.md', 'ori_README.md', 'ref.md', 'main.jpg', 'particle.jpg']
 
 # 검색엔진 소유 확인 (공개되는 값). _includes/seo.html 이 메인에 넣는다. 지우면 확인이 풀린다
 google_site_verification: YOS-0eM3smoVVcK6R4mC3w8O-BlZVq7H_5J7A0OfmH8
@@ -47,10 +47,3 @@ defaults:
     values: { layout: post, lang: en }
   - scope: { path: "", type: "zh" }
     values: { layout: post, lang: zh }
-  # 블로그 글이 아닌 파일은 사이트맵에서 뺀다
-  - scope: { path: "README.md" }
-    values: { sitemap: false }
-  - scope: { path: "ori_README.md" }
-    values: { sitemap: false }
-  - scope: { path: "ref.md" }
-    values: { sitemap: false }

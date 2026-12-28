@@ -51,7 +51,7 @@ TypeScript 编译选项配置文件。
 用于 TypeScript 的类型声明文件。
 
 ### e2e/
-存放 e2e（end-to-end）测试相关文件的文件夹。其中包含 [Protractor](https://protractor.angular.io/) 进行 e2e 测试时使用的
+存放 e2e（end-to-end）测试相关文件的文件夹。其中包含 [Protractor](https://github.com/angular/protractor) 进行 e2e 测试时使用的
 配置文件 `protractor.conf.js`。执行 `ng e2e` 命令时会引用它。
 
 ### node_modules

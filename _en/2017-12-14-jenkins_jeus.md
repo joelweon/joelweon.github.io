@@ -22,10 +22,10 @@ tags:
 
 #### **3. Go to localhost:8090**
 Enter the initial password found at the path shown (the password also appears in the command window)
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![Entering the initial Jenkins administrator password](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 Install suggested plugins
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![Choosing how to install Jenkins plugins](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![Suggested Jenkins plugins being installed](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 
 #### **4. Change the port to 9999**
@@ -39,9 +39,9 @@ Install suggested plugins
 
 - Go to Manage Jenkins > Install as Windows Service
 - Leave the path at its initial default. (where .jenkins is installed)
-[![](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
+[![Installing Jenkins as a Windows service](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
 - Check for the name jenkins in Services.
-[![](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
+[![Jenkins in the Windows services list](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
 Once the service is registered, the jenkins you started from the administrator cmd shuts down.
 
 #### **6. Jenkins running as a service**
@@ -51,21 +51,21 @@ Once the service is registered, the jenkins you started from the administrator c
 (Manage Jenkins > Global Tool Configuration)  
 Set the paths of the jdk and maven you already have (jdk1.5.0_22(x86)/maven 3.0.4)
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![JDK and Maven paths in Jenkins](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### **8. Jenkins New Item**
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![Freestyle project selected for a new item](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### **9. Source Code Management**
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![Subversion configured under source code management](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - Enter the URL
   - Credentials -> Add, then enter the ID/password
 
 #### **10. Build Triggers**
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![Poll SCM schedule under build triggers](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : when the build should run (10 minutes in the screenshot)  
 Set it to 2 minutes. `H/2 * * * *`  
 Check that the time shown at the bottom is right.
@@ -79,7 +79,7 @@ Enter Goals –> clean package
 Click the Advanced button  
 Enter POM – pom.xml (the location of pom.xml)
 
-[![](/assets/img/20171213_150400.jpg)](/assets/img/20171213_150400.jpg)
+[![Jenkins build steps: run Maven, then restart the JEUS container](/assets/img/20171213_150400.jpg)](/assets/img/20171213_150400.jpg)
 
 2) Run with timeout: if the build isn't done within 3 minutes, raise an error and end the build.
 

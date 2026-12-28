@@ -24,7 +24,7 @@ IMP-00000: Import terminated unsuccessfully
 It says only a DBA can import, so I used system as the username for imp from the start.
 
 4. I left everything else at the default. The .dmp file could not be found even with an absolute path, but it was recognized once I put it in the bin folder.
-[![](/assets/img/import1.png)](/assets/img/import1.png)
+[![Console importing a dump file with the imp command](/assets/img/import1.png)](/assets/img/import1.png)
 
 **Error during import**
 ```

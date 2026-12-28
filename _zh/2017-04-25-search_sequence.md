@@ -11,7 +11,7 @@ tags:
 
 ### 1. 搜索
 
-![](/assets/img/egov_search.jpg)
+![搜索条件下拉框和搜索按钮](/assets/img/egov_search.jpg)
 
 &nbsp; 1) 将搜索条件 (id,name) 改为 (name,description)
 
@@ -81,7 +81,7 @@ FROM
 ### 2. ID 序列
 Oracle 没有 MySQL 的 Autoincrement。一般使用序列来递增 ID 值。
 
-![](/assets/img/sequence.jpg)
+![Toad 的创建序列窗口](/assets/img/sequence.jpg)
 
 设置 NAME – 设置 start/min – max 设为 999999999999（9000 亿）。
 

@@ -14,7 +14,7 @@ tags:
 ```
 
 ```
-> mklink /d "C:\TmaxSoft\JEUS6.0\webhome\DESKTOP-G65KMCN_container1\***\***_war___\***\upload"  "C:/project/workspace/***/src/main/webapp/***/upload/"
+> mklink /d "C:\TmaxSoft\JEUS6.0\webhome\DESKTOP-EXAMPLE_container1\***\***_war___\***\upload"  "C:/project/workspace/***/src/main/webapp/***/upload/"
 ```
 
 mklink "링크" "원본"

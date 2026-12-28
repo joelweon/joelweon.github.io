@@ -115,7 +115,7 @@ Dusk uses **the dynamic approach by default, with the filter as a fallback**. Th
 
 ### Inkline: as few permissions as possible
 
-Inkline uses **only the `activeTab` permission**. It does not sit on every site; it enters a tab only at the moment you press the icon or shortcut there.
+For site access, Inkline uses **only `activeTab`** (its other permissions are `scripting` and `storage`). It does not sit on every site; it enters a tab only at the moment you press the icon or shortcut there.
 That means no "Read and change all your data on all websites" warning at install time, and a quicker review.
 
 - It does not modify the page's DOM, only appends its own element at the end of `<html>`. It draws inside a closed shadow root, so neither the page nor other extensions can change the line colors

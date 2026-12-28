@@ -29,7 +29,7 @@ tags:
 曾经提交过的 SVN 账户可以在 `tortoiseSVN` 中查看  
 `show log > Statistics > commits by author`
 
-[![](/assets/img/svn_commit_author.png)](/assets/img/svn_commit_author.png)
+[![TortoiseSVN 统计中的按作者提交图表](/assets/img/svn_commit_author.png)](/assets/img/svn_commit_author.png)
 
 ### 3. 从 SVN clone 到 Git
 ```

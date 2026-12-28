@@ -9,11 +9,11 @@ tags:
 
 **1. 创建项目 - New eGovFrame Web Project**
 
-[![](/assets/img/test_project1.jpg)](/assets/img/test_project1.jpg)
+[![新建 eGovFrame Web 项目窗口](/assets/img/test_project1.jpg)](/assets/img/test_project1.jpg)
 
 Next->
 
-[![](/assets/img/test_project2.jpg)](/assets/img/test_project2.jpg)
+[![勾选生成示例源码](/assets/img/test_project2.jpg)](/assets/img/test_project2.jpg)
 勾选（v）Generate 后点击 Finish
 
 **2. 将原有的 db 改为 Oracle（datasource）** (C:\workspace\test\src\main\resources\egovframework\spring\context-datasource.xml)

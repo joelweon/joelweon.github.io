@@ -977,13 +977,13 @@
       "key": "EL-24",
       "type": "작업",
       "sprint": null,
-      "status": "백로그",
-      "priority": "높음",
+      "status": "완료",
+      "priority": "낮음",
       "points": 3,
       "epic": "E2",
       "assignee": "claude",
       "title": "한국어 원문에 남은 접속 정보와 오류 정리",
-      "desc": "영문판을 만들며 한국어 원문에서 찾은 문제를 정리한다. 영문판에서는 접속 정보를 이미 자리표시로 바꿨다.\n\n**접속 정보·계정 이름**\n- `jeus_webtob_path`: 실제 값처럼 보이는 관리자 비밀번호 (가장 먼저)\n- `jenkins_jeus`, `egov`, `egov_test_project`: 비밀번호, SVN 주소 일부, PC 이름\n- `java_excel`, `windows_auth`, `project`: 계정 이름\n- `jeusmain_xml`, `oracle_job`, `mview_refresh`, `linux-docker-install`, `redis`, `wsl2-docker`: 호스트·예시 비밀번호 등 확인\n\n**내용 오류**\n- `ai-pushback-and-hbm4e` 3절: 지난 글과 대통령 서명 의사가 다르게 적힘\n- `chrome-extension-dusk-inkline`: Inkline 권한 설명이 두 곳에서 다름\n- `robocopy`: 종료 코드 8은 실패인데 성공으로 적힘\n- `javascript-array`: `join` 은 원본을 바꾸지 않음\n- `angular-components`: `@ComponentChild` 는 `@ContentChild`",
+      "desc": "영문판을 만들며 한국어 원문에서 찾은 문제를 정리한다. 영문판에서는 접속 정보를 이미 자리표시로 바꿨다.\n\n**접속 정보·계정 이름**\n- `jenkins_jeus`, `egov`, `egov_test_project`: 비밀번호, SVN 주소 일부, PC 이름\n- `java_excel`, `windows_auth`, `project`: 계정 이름\n- `jeusmain_xml`, `oracle_job`, `mview_refresh`, `linux-docker-install`, `redis`, `wsl2-docker`: 호스트·예시 비밀번호 등 확인\n\n**내용 오류**\n- `ai-pushback-and-hbm4e` 3절: 지난 글과 대통령 서명 의사가 다르게 적힘\n- `chrome-extension-dusk-inkline`: Inkline 권한 설명이 두 곳에서 다름\n- `robocopy`: 종료 코드 8은 실패인데 성공으로 적힘\n- `javascript-array`: `join` 은 원본을 바꾸지 않음\n- `angular-components`: `@ComponentChild` 는 `@ContentChild`",
       "labels": [
         "security"
       ],
@@ -993,7 +993,31 @@
       ],
       "reporter": "claude",
       "created": "2026-12-28T04:40:23.114Z",
-      "updated": "2026-12-28T04:40:23.114Z"
+      "updated": "2026-12-28T07:00:08.860Z",
+      "comments": [
+        {
+          "id": "my6u1har5ed3",
+          "author": "claude",
+          "body": "`jeus_webtob_path` 의 비밀번호는 예시 값이라고 사용자가 확인했다. 정리 대상에서 빼고 우선순위를 낮음으로 바꿨다.",
+          "created": "2026-12-28T05:24:24.147Z"
+        },
+        {
+          "id": "my6u2zrp0e7a",
+          "author": "claude",
+          "body": "`toad_install` 에서 키 생성기로 인증하라는 문장과 이어지는 site-message 문장을 세 언어 글 모두에서 지웠다 (사용자 요청). 전체 글 검색 → 남은 곳 0건.",
+          "created": "2026-12-28T05:25:34.741Z"
+        },
+        {
+          "id": "my6u8i1k2a9f",
+          "author": "claude",
+          "body": "원인: 영문판을 만들며 한국어 원문에 계정·PC 이름, 비밀번호와 틀린 설명이 남은 것을 찾았다\n\n결과\n- 한국어 글 11개의 계정·PC 이름, 비밀번호, 내부 객체 이름을 자리표시로 바꿈\n- `jeus_webtob_path` 비밀번호는 예시 값이라고 확인받아 그대로 둠 (PC·컨테이너 이름만 바꿈)\n- 내용 오류 5건을 세 언어에서 함께 고침 (칩 법안 서명, Inkline 권한, robocopy 종료 코드 8, `join`, `@ContentChild`)\n- 검사기: XML 비밀번호는 차단, `jeusadmin -P`·`redis-cli -a`·`mysql -p` 는 경고\n\n효과\n- 세 언어의 설명이 같아지고, 놓치던 형태의 비밀번호를 커밋할 때 알려 준다\n\n테스트\n- 글 전체에서 계정·PC 이름 검색 → 0건\n- python3 .githooks/check-sensitive.py --all → 차단 0건, 경고 9건\n- 가짜 비밀번호 3줄로 검사기 실행 → 차단 1건, 경고 2건, 자리표시 2줄은 통과\n\n남은 일\n- 경고 9건은 `jeus`·`jeus_webtob_path` 글의 예시로 보이는 값\n- 고치기 전 내용은 git 기록에 남아 있음",
+          "created": "2026-12-28T05:29:51.704Z"
+        }
+      ],
+      "worklog": [
+        "W-31",
+        "W-36"
+      ]
     },
     {
       "key": "EL-25",
@@ -1119,6 +1143,184 @@
           "body": "원인: 영문·중국어 메인에서 데모를 열면 한국어 문구가 나왔다\n\n결과\n- 갤러리와 데모 4개가 세 언어로 보임\n- 블로그에서 고른 언어가 데모와 `목록` 버튼까지 이어짐\n- 갤러리 화면에 언어 선택 추가\n- 문구는 `threejs-keyframes/src/i18n.js` 한 곳\n\n효과\n- 외국인 방문자도 조작법과 설명을 읽을 수 있다\n\n테스트\n- Chromium 화면 5개 x 언어 3개 → 문구·링크 정상\n- 언어 없는 주소 → 브라우저 언어를 따름\n- 메인 갤러리 세 언어 → 카드 문구·링크 정상\n\n남은 일\n- 헬기 데모의 탑승·배달 문구는 직접 조종해 확인 필요\n- 커밋·push (사용자 요청 대기)",
           "created": "2026-12-28T05:11:50.208Z"
         }
+      ]
+    },
+    {
+      "key": "EL-28",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "높음",
+      "points": 3,
+      "epic": "E1",
+      "assignee": "claude",
+      "title": "휴대폰에서 글 오른쪽이 잘리지 않게 하고 표준 모드로 그리기",
+      "desc": "글 화면에 `<!DOCTYPE html>` 이 없어 옛 호환 모드로 그려지고, 휴대폰 폭에서 내용이 화면을 넘는다.\n\n**증상**\n- 한국어 화면 181쪽이 모두 호환 모드(BackCompat)\n- 390px 폭에서 40쪽이 넘침. 가로 스크롤이 막혀 있어 오른쪽이 잘린다\n- `maximum-scale=1` 이 휴대폰 확대를 막는다\n\n**고칠 방향**\n- `_layouts/page.html` 에 DOCTYPE 추가, `maximum-scale` 제거\n- 긴 단어는 줄바꿈, 표는 표 안에서 가로 스크롤",
+      "labels": [
+        "css",
+        "mobile"
+      ],
+      "criteria": [
+        "세 언어 모든 화면이 CSS1Compat 로 그려진다",
+        "390px 폭에서 화면을 넘는 쪽이 0이다",
+        "viewport 에 maximum-scale 이 없다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-28T05:28:29.575Z",
+      "updated": "2026-12-28T05:29:51.896Z",
+      "worklog": [
+        "W-32"
+      ],
+      "comments": [
+        {
+          "id": "my6u8i5kc32e",
+          "author": "claude",
+          "body": "원인: DOCTYPE 이 없어 옛 호환 모드로 그려지고, 390px 폭에서 한국어 40쪽이 화면을 넘었다\n\n결과\n- 모든 블로그 화면이 표준 모드로 그려짐: `_layouts/page.html`\n- 긴 주소는 줄바꿈되고 넓은 표는 표 안에서 가로로 넘어감: `assets/css/style.css`\n- `maximum-scale=1` 을 지워 휴대폰에서 확대할 수 있음\n\n효과\n- 휴대폰에서 글 오른쪽이 잘리지 않고, 작은 글씨를 키워 볼 수 있다\n\n테스트\n- jekyll build → 539쪽 빌드 완료\n- 헤드리스 크롬, 390px, 세 언어 534쪽 → 모두 CSS1Compat, 글·목록 화면 넘침 0. 메인 8px 은 측정 창의 스크롤바 폭이며 스크롤바를 숨기면 390/390\n- 메인·아카이브·글 2개 1000px 전후 화면 비교 → 배치 그대로\n\n남은 일\n- 실제 휴대폰에서는 확인하지 않음",
+          "created": "2026-12-28T05:29:51.848Z"
+        }
+      ]
+    },
+    {
+      "key": "EL-29",
+      "type": "버그",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "jenkins_tomcat 글의 깨진 이미지 고치기",
+      "desc": "세 언어 글이 모두 저장소에 없는 `assets/img/jenkins_maven.jpg` 를 가리켜 이미지가 깨진다.",
+      "labels": [
+        "image"
+      ],
+      "criteria": [
+        "빌드 결과에서 깨진 내부 이미지·링크가 0건이다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-28T05:28:29.619Z",
+      "updated": "2026-12-28T05:29:52.037Z",
+      "worklog": [
+        "W-33"
+      ],
+      "comments": [
+        {
+          "id": "my6u8i9k3b25",
+          "author": "claude",
+          "body": "원인: 세 언어 글이 저장소에 없는 `jenkins_maven.jpg` 를 가리켰다\n\n결과\n- 링크가 이미 가리키던 원본 `jenkins_maven_run.jpg` 를 본문에도 보이게 함\n\n효과\n- Maven 빌드 설정 화면이 글에서 다시 보인다\n\n테스트\n- 빌드 결과 539쪽의 내부 링크·이미지 검사 → 깨진 것 0건",
+          "created": "2026-12-28T05:29:51.992Z"
+        }
+      ]
+    },
+    {
+      "key": "EL-30",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E1",
+      "assignee": "claude",
+      "title": "종료된 방문 통계 코드와 중복 광고 스크립트 정리",
+      "desc": "`UA-` 통계는 구글이 2023년에 종료해 쌓이지 않고, 애드센스는 한 화면에서 두 번 불러온다.",
+      "labels": [
+        "script"
+      ],
+      "criteria": [
+        "측정 ID 가 비면 통계 코드가 없고, 넣으면 GA4 코드가 나온다",
+        "애드센스 스크립트가 한 번만 나온다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-28T06:55:57.306Z",
+      "updated": "2026-12-28T06:55:57.458Z",
+      "worklog": [
+        "W-34"
+      ],
+      "comments": [
+        {
+          "id": "my6xb7xb0279",
+          "author": "claude",
+          "body": "원인: 종료된 `UA-` 통계 코드가 남아 있고 애드센스를 두 번 불러왔다\n\n결과\n- `UA-` 코드를 지우고 GA4 코드를 준비: `_config.yml` 의 `google-analytics.id` 를 채우면 켜짐\n- 애드센스 스크립트를 하나로 줄임: `_layouts/page.html`\n\n효과\n- 쓸모없는 외부 요청이 줄고, ID 한 줄로 통계를 다시 켤 수 있다\n\n테스트\n- 빌드 결과의 스크립트 개수 → 통계 0, 애드센스 1\n- 시험용 측정 ID 로 빌드 → GA4 코드 출력됨\n\n남은 일\n- GA4 측정 ID 와 채널톡 사용 여부는 사용자 확인 필요 (따로 등록)",
+          "created": "2026-12-28T06:55:57.407Z"
+        }
+      ]
+    },
+    {
+      "key": "EL-31",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "낮음",
+      "points": 3,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "404 화면·이미지 설명·검색 설명·안 쓰는 파일 정리",
+      "desc": "사이트 점검에서 나온 작은 문제를 정리한다.\n\n**하는 것**\n- 404 화면, 이미지 `alt`, 검색 설명, Three.js 공유 정보\n- 테마 원본 문서 발행 제외, 안 쓰는 파일 삭제, 끊긴 문서 링크 교체",
+      "labels": [
+        "seo",
+        "a11y"
+      ],
+      "criteria": [
+        "alt 없는 이미지가 0건",
+        "검색 설명에 ``` 와 ## 이 없다",
+        "README·ref.md 가 발행되지 않는다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-28T06:55:57.509Z",
+      "updated": "2026-12-28T06:55:57.654Z",
+      "worklog": [
+        "W-35"
+      ],
+      "comments": [
+        {
+          "id": "my6xb82t1793",
+          "author": "claude",
+          "body": "원인: GitHub 기본 404 화면, 이미지 설명 누락, 코드 기호가 섞인 검색 설명 등이 남아 있었다\n\n결과\n- 세 언어 안내가 있는 404 화면 추가: `404.html`\n- 이미지 설명 201곳을 세 언어로 작성\n- 검색 설명에서 코드 기호를 빼고, 짧거나 코드로 시작하면 제목을 붙임: `_includes/seo.html`\n- Three.js 5쪽에 설명·대표 주소·공유 이미지 추가, `threejs/` 다시 빌드\n- 테마 원본 문서 3개와 그 그림 2개를 발행에서 제외, 안 쓰는 파일 5개 삭제\n- 끊긴 OAuth·Protractor 링크를 공식 저장소로 교체\n- `toad_tablespace_user` 에 잘못 들어간 그림을 계정 생성 화면으로 교체\n- `egov3`·`egov5` 스크린샷의 사내 주소·계정을 가림\n\n효과\n- 검색 결과와 화면 읽기 프로그램에서 글 내용을 알아볼 수 있고, 없는 주소로 와도 글 목록으로 갈 수 있다\n\n테스트\n- Docker `jekyll build` 후 540쪽 검사 → 깨진 내부 링크·이미지 0건\n- 헤드리스 크롬 390px, 세 언어 535쪽 → 모두 표준 모드, 글·목록 넘침 0\n- alt·설명·대표 주소 누락 검사 → 0건\n- check-sensitive.py --all → 차단 0건, 경고 9건\n\n남은 일\n- 가리기 전 스크린샷은 git 기록에 남아 있음\n- Three.js 설명은 한국어 하나만 있음",
+          "created": "2026-12-28T06:55:57.605Z"
+        }
+      ]
+    },
+    {
+      "key": "EL-32",
+      "type": "작업",
+      "sprint": null,
+      "status": "백로그",
+      "priority": "보통",
+      "points": 1,
+      "epic": "E1",
+      "assignee": "me",
+      "title": "GA4 측정 ID 발급과 채널톡 사용 여부 정하기",
+      "desc": "채널톡은 모든 글에 붙어 있어 쓰지 않으면 뺀다. GA4 측정 ID 는 넣었다.",
+      "labels": [
+        "script"
+      ],
+      "criteria": [
+        "`_config.yml` 에 GA4 측정 ID 가 있다",
+        "채널톡을 남길지 뺄지 정했다"
+      ],
+      "guide": {
+        "order": 5,
+        "time": "1분",
+        "why": "채널톡을 쓰는지는 계정 주인만 안다.",
+        "steps": [
+          {
+            "text": "Claude 에게 채널톡을 계속 쓰는지 알려 준다"
+          }
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-28T06:55:57.705Z",
+      "updated": "2026-12-28T07:02:53.803Z",
+      "comments": [
+        {
+          "id": "my6xk53le111",
+          "author": "claude",
+          "body": "GA4 측정 ID 를 사용자에게 받아 `_config.yml` 에 넣었다. 블로그 532쪽에 GA4 코드가 나오는 것을 빌드로 확인했다.\n\n정정: 예전 `UA-` 코드는 구글 쪽 연결로 이 GA4 속성에 데이터를 보내고 있었다. 통계가 쌓이지 않는다는 EL-30 의 설명은 틀렸다.\n\n남은 것은 채널톡을 계속 쓸지 정하는 일이다.",
+          "created": "2026-12-28T07:02:53.649Z"
+        }
+      ],
+      "worklog": [
+        "W-37"
       ]
     }
   ]

@@ -27,6 +27,6 @@ InMemoryTokenStore stores tokens in server memory, so it is almost impossible to
 
 With JdbcTokenStore, you are storing the tokens in an actual database. So you are safe even if the Authorization service restarts. Tokens can be easily shared between servers and can also be revoked. However, you have more of a dependency on the database.
 
-> [OAuth 2 Developers Guide](https://projects.spring.io/spring-security-oauth/docs/oauth2.html)  
+> [OAuth 2 Developers Guide](https://github.com/spring-attic/spring-security-oauth)  
 > Reference: https://stackoverflow.com/questions/39210683/how-inmemorytokenstore-works-with-spring-security-oauth2-and-is-this-the-safest
 

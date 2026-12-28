@@ -24,7 +24,7 @@ IMP-00000: Import terminated unsuccessfully
 据说只有 DBA 才能 import，所以一开始执行 imp 时就把 username 设为 system。
 
 4. 其他部分保持默认。.dmp 文件即使输入绝对路径也找不到，放到 bin 文件夹后就识别到了。
-[![](/assets/img/import1.png)](/assets/img/import1.png)
+[![用 imp 命令导入转储文件的控制台](/assets/img/import1.png)](/assets/img/import1.png)
 
 **import 过程中发生错误**
 ```

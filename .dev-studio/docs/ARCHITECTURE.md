@@ -58,7 +58,7 @@ flowchart LR
 ## 외부 연동
 | 대상 | 용도 | 위치 |
 |---|---|---|
-| Google Analytics (UA) | 방문 분석 | `_layouts/page.html` |
+| Google Analytics 4 | 방문 분석 | `_config.yml`, `_layouts/page.html` |
 | Google AdSense | 광고 | `_layouts/page.html`, `ads.txt` |
 | Channel.io | 채팅 위젯 | `_layouts/page.html` |
 | 검색엔진·RSS | 사이트맵·robots.txt·RSS 는 `jekyll-sitemap`·`jekyll-feed`(Atom), 네이버 제출용 RSS 2.0 은 `rss.xml`, 제목·설명·공유 미리보기는 직접 만든 태그 | `_config.yml`, `_includes/seo.html` |
@@ -71,6 +71,5 @@ flowchart LR
 
 ## 확인 필요
 - `src/`(예전 gulp 의 원본 scss·js·이미지)는 쓰이지 않음. 지울지 정하지 않음
-- Google Analytics 가 UA 속성(`UA-…`)이라 이미 수집이 끝났을 수 있음
 
 ## 메모

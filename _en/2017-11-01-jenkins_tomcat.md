@@ -76,16 +76,16 @@ Insert role / user.
 
 #### 6. Open Jenkins
 `http://localhost:9999/jenkins/`
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![Entering the initial Jenkins administrator password](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 
 Enter the initial password found at the path shown
 
 #### 7. Click Install suggested plugins
 
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![Choosing how to install Jenkins plugins](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
 Installing..
 
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![Suggested Jenkins plugins being installed](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 #### 8. Configure the environment to connect Svn and automatically build and deploy to Tomcat
 (Manage Jenkins > Global Tool Configuration)
@@ -94,28 +94,28 @@ I am going to use the local JDK, so I unchecked it.
 Install Maven 3.5.0
 -> It is installed automatically when a job runs.
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![JDK and Maven paths in Jenkins](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### 9. Install the plugin for deploying to tomcat
 (Manage Jenkins > Manage Plugins)
 Go to the Available tab and search for deploy. You need to install Deploy to container Plugin to be able to deploy to Tomcat after a build
 
-[![](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
+[![Installing the Deploy to container plugin](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
 
 #### 10. Jenkins New Item
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![Freestyle project selected for a new item](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### 11. Source Code Management
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![Subversion configured under source code management](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - Enter the URL
   - Credentials -> Add, then enter the ID/password
 
 
 #### 12. Build Triggers
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![Poll SCM schedule under build triggers](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : when the build will run (10 minutes in the picture)
 
 #### 13. Build
@@ -125,7 +125,7 @@ Enter the build information in the input fields.
   - Enter Goals –> clean package
   - Click the Advanced button
   - Enter POM – pom.xml  (enter the location of pom.xml)
-[![](/assets/img/jenkins_maven.jpg)](/assets/img/jenkins_maven_run.jpg)
+[![Jenkins build steps: Maven clean package and Tomcat restart commands](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
 
 2) Run with timeout
 If the build does not finish within 3 minutes, raise an error and end the build.
@@ -143,7 +143,7 @@ cmd /c startup.bat
 
 #### 14. Post-build Actions
 
-[![](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
+[![Post-build action deploying the WAR to Tomcat](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
 Enter the information needed to deploy to the WAS container after the build.
 - Enter the container information.
 - Enter the manager information configured in tomcat.

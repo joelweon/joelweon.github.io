@@ -11,7 +11,7 @@ tags:
 
 ### 1. Search
 
-![](/assets/img/egov_search.jpg)
+![Search condition dropdowns and search button](/assets/img/egov_search.jpg)
 
 &nbsp; 1) Change the search conditions (id,name) to (name,description)
 
@@ -81,7 +81,7 @@ FROM
 ### 2. ID sequences
 Oracle has no equivalent of MySQL's Autoincrement. ID values are usually incremented with a sequence.
 
-![](/assets/img/sequence.jpg)
+![Create Sequence dialog in Toad](/assets/img/sequence.jpg)
 
 Set NAME – set start/min – set max to 999999999999 (900 billion).
 

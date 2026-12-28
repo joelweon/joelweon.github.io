@@ -27,6 +27,6 @@ InMemoryTokenStore 는 서버 메모리에 토큰을 저장하므로 다른 서�
 
 JdbcTokenStore의 경우 실제 데이터베이스에 토큰을 저장하고 있습니다. 따라서 Authorization 서비스가 다시 시작되는 경우에도 안전합니다. 토큰은 서버 간에 쉽게 공유되고 취소될 수도 있습니다. 그러나 데이터베이스에 대한 종속성이 더 많습니다.
 
-> [OAuth 2 Developers Guide](https://projects.spring.io/spring-security-oauth/docs/oauth2.html)  
+> [OAuth 2 Developers Guide](https://github.com/spring-attic/spring-security-oauth)  
 > 참고) https://stackoverflow.com/questions/39210683/how-inmemorytokenstore-works-with-spring-security-oauth2-and-is-this-the-safest
 

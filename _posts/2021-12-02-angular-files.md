@@ -51,7 +51,7 @@ TypeScript 컴파일 옵션 설정 파일이다.
 TypeScript를 위한 타입 선언 파일이다.
 
 ### e2e/
-e2e(end-to-end) 테스트 관련 파일을 위한 폴더이다. e2e 테스트를 위해 [Protractor](https://protractor.angular.io/)가 사용하는
+e2e(end-to-end) 테스트 관련 파일을 위한 폴더이다. e2e 테스트를 위해 [Protractor](https://github.com/angular/protractor)가 사용하는
 설정 파일인 `protractor.conf.js`가 담겨 있다. `ng e2e` 명령어 실행 시 참조된다.
 
 ### node_modules

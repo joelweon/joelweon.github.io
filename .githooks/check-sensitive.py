@@ -26,7 +26,7 @@ SAFE_EMAIL_DOMAIN = re.compile(
     r'(^|\.)(example\.(com|org|net)|example|test|invalid|localhost|email\.com|domain\.com|anon\.com|github\.com|users\.noreply\.github\.com)$'
     r'|^noreply\.|^no-reply\.', re.I)
 SAFE_EMAIL_LOCAL = re.compile(r'^(noreply|no-reply|user|username|name|email|mail|id|you|your[\w.-]*|foo|bar|test|admin|git|이메일|메일|아이디)$', re.I)
-PLACEHOLDER = re.compile(r'^(\*+|x+|X+|<[^>]*>|\$\{?\w+\}?|%\w+%|your[\w-]*|\.\.\.|…|changeme|changeit|password|secret|token|pass|admin|root|test|1234|0000|\{\{.*)$', re.I)
+PLACEHOLDER = re.compile(r'^(\*+|x+|X+|<[^>]*>|\$\{?\w+\}?|%\w+%|your[\w-]*|\.\.\.|…|changeme|changeit|password|secret|token|pass|암호|비밀번호|admin|root|test|1234|0000|\{\{.*)$', re.I)
 
 MONEY = r'\d[\d,.]*\s*(원|만\s*원|천만\s*원|억\s*원?|달러|\$|USD|KRW|BTC|ETH)'
 ASSET_KW = r'(연봉|월급|급여|성과급|잔고|잔액|예금|적금|대출|부채|보유\s*(주식|코인|자산|금액)|평가\s*금액|순자산|자산|재산|투자\s*금액|수익금|손실금|매수\s*금액|매도\s*금액|보증금|월세|전세)'
@@ -49,6 +49,10 @@ RULES = [
 ]
 SECRET_ASSIGN = re.compile(
     r'(?<![:\w])(password|passwd|pwd|비밀번호|비번|secret|api[_-]?key|access[_-]?key|token)\s*[:=]\s*["\']?([^\s"\'<>,;]{4,})', re.I)
+# XML 설정: <property name="password" value="..."/>
+XML_SECRET = re.compile(r'name=["\'](?:password|passwd|pwd|secret)["\']\s+value=["\']([^"\']{4,})["\']', re.I)
+# 명령줄에 붙인 비밀번호. 짧은 옵션이라 오탐이 있을 수 있어 경고만 한다
+CLI_SECRET = re.compile(r'(?:\bjeusadmin\b[^\n`]*?\s-P|\bredis-cli\b[^\n`]*?\s-a\s+|\bmysql(?:dump)?\b[^\n`]*?\s-p)([^\s`"\']{4,})')
 EMAIL = re.compile(r'[\w.+-]+@([\w-]+(\.[\w-]+)+)')
 PUBLIC_IP = re.compile(r'(?<![\w.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\w.])')
 
@@ -83,6 +87,10 @@ def check_line(line):
     for m in SECRET_ASSIGN.finditer(line):
         if not PLACEHOLDER.match(m.group(2)):
             hits.append(('비밀번호·키 값', mask(m.group(0)), True))
+    for rx, block in ((XML_SECRET, True), (CLI_SECRET, False)):
+        for m in rx.finditer(line):
+            if not PLACEHOLDER.match(m.group(1)):
+                hits.append(('비밀번호·키 값', mask(m.group(0)), block))
     for m in EMAIL.finditer(line):
         local, domain = m.group(0).split('@', 1)
         if re.search(r'\.\d+$', domain):  # 패키지@버전 (angular@10.0.0)

@@ -1456,6 +1456,224 @@
         }
       ],
       "reason": "데모를 고칠 때 한 번만 고치는 것을 더 중요하게 봤다"
+    },
+    {
+      "id": "W-31",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "문서",
+      "status": "완료",
+      "title": "한국어 원문의 접속 정보와 내용 오류 정리",
+      "summary": "한국어 글 11개의 계정·PC 이름, 비밀번호, 내부 객체 이름을 자리표시로 바꿈",
+      "cause": "영문판을 만들며 한국어 원문에 계정·PC 이름, 비밀번호와 틀린 설명이 남은 것을 찾았다",
+      "result": "- 한국어 글 11개의 계정·PC 이름, 비밀번호, 내부 객체 이름을 자리표시로 바꿈\n- `jeus_webtob_path` 비밀번호는 예시 값이라고 확인받아 그대로 둠 (PC·컨테이너 이름만 바꿈)\n- 내용 오류 5건을 세 언어에서 함께 고침 (칩 법안 서명, Inkline 권한, robocopy 종료 코드 8, `join`, `@ContentChild`)\n- 검사기: XML 비밀번호는 차단, `jeusadmin -P`·`redis-cli -a`·`mysql -p` 는 경고",
+      "tests": [
+        {
+          "cmd": "글 전체에서 계정·PC 이름 검색",
+          "result": "0건",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py --all",
+          "result": "차단 0건, 경고 9건",
+          "ok": true
+        },
+        {
+          "cmd": "가짜 비밀번호 3줄로 검사기 실행",
+          "result": "차단 1건, 경고 2건, 자리표시 2줄은 통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_posts/",
+        "_en/",
+        "_zh/",
+        ".githooks/check-sensitive.py"
+      ],
+      "issues": [
+        "경고 9건은 `jeus`·`jeus_webtob_path` 글의 예시로 보이는 값",
+        "고치기 전 내용은 git 기록에 남아 있음"
+      ]
+    },
+    {
+      "id": "W-32",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "버그",
+      "status": "완료",
+      "title": "휴대폰에서 글이 잘리지 않게 하고 표준 모드로 그리기",
+      "summary": "모든 블로그 화면이 표준 모드로 그려짐: _layouts/page.html",
+      "cause": "DOCTYPE 이 없어 옛 호환 모드로 그려지고, 390px 폭에서 한국어 40쪽이 화면을 넘었다",
+      "result": "- 모든 블로그 화면이 표준 모드로 그려짐: `_layouts/page.html`\n- 긴 주소는 줄바꿈되고 넓은 표는 표 안에서 가로로 넘어감: `assets/css/style.css`\n- `maximum-scale=1` 을 지워 휴대폰에서 확대할 수 있음",
+      "tests": [
+        {
+          "cmd": "jekyll build",
+          "result": "539쪽 빌드 완료",
+          "ok": true
+        },
+        {
+          "cmd": "헤드리스 크롬, 390px, 세 언어 534쪽",
+          "result": "모두 CSS1Compat, 글·목록 화면 넘침 0. 메인 8px 은 측정 창의 스크롤바 폭이며 스크롤바를 숨기면 390/390",
+          "ok": true
+        },
+        {
+          "cmd": "메인·아카이브·글 2개 1000px 전후 화면 비교",
+          "result": "배치 그대로",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_layouts/page.html",
+        "assets/css/style.css"
+      ],
+      "issues": [
+        "실제 휴대폰에서는 확인하지 않음"
+      ]
+    },
+    {
+      "id": "W-33",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "버그",
+      "status": "완료",
+      "title": "jenkins_tomcat 글의 깨진 이미지 고치기",
+      "summary": "링크가 이미 가리키던 원본 jenkins_maven_run.jpg 를 본문에도 보이게 함",
+      "cause": "세 언어 글이 저장소에 없는 `jenkins_maven.jpg` 를 가리켰다",
+      "result": "- 링크가 이미 가리키던 원본 `jenkins_maven_run.jpg` 를 본문에도 보이게 함",
+      "tests": [
+        {
+          "cmd": "빌드 결과 539쪽의 내부 링크·이미지 검사",
+          "result": "깨진 것 0건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_posts/2017-11-01-jenkins_tomcat.md",
+        "_en/2017-11-01-jenkins_tomcat.md",
+        "_zh/2017-11-01-jenkins_tomcat.md"
+      ]
+    },
+    {
+      "id": "W-34",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "설정",
+      "status": "완료",
+      "title": "종료된 방문 통계 코드와 중복 광고 스크립트 정리",
+      "summary": "종료된 방문 통계 코드와 중복 광고 스크립트 정리",
+      "cause": "종료된 `UA-` 통계 코드가 남아 있고 애드센스를 두 번 불러왔다",
+      "result": "- `UA-` 코드를 지우고 GA4 코드를 준비: `_config.yml` 의 `google-analytics.id` 를 채우면 켜짐\n- 애드센스 스크립트를 하나로 줄임: `_layouts/page.html`",
+      "tests": [
+        {
+          "cmd": "빌드 결과의 스크립트 개수",
+          "result": "통계 0, 애드센스 1",
+          "ok": true
+        },
+        {
+          "cmd": "시험용 측정 ID 로 빌드",
+          "result": "GA4 코드 출력됨",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_layouts/page.html",
+        "_config.yml"
+      ],
+      "issues": [
+        "GA4 측정 ID 와 채널톡 사용 여부는 사용자 확인 필요 (따로 등록)"
+      ]
+    },
+    {
+      "id": "W-35",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "404 화면·이미지 설명·검색 설명·안 쓰는 파일 정리",
+      "summary": "404 화면·이미지 설명·검색 설명·안 쓰는 파일 정리",
+      "cause": "GitHub 기본 404 화면, 이미지 설명 누락, 코드 기호가 섞인 검색 설명 등이 남아 있었다",
+      "result": "- 세 언어 안내가 있는 404 화면 추가: `404.html`\n- 이미지 설명 201곳을 세 언어로 작성\n- 검색 설명에서 코드 기호를 빼고, 짧거나 코드로 시작하면 제목을 붙임: `_includes/seo.html`\n- Three.js 5쪽에 설명·대표 주소·공유 이미지 추가, `threejs/` 다시 빌드\n- 테마 원본 문서 3개와 그 그림 2개를 발행에서 제외, 안 쓰는 파일 5개 삭제\n- 끊긴 OAuth·Protractor 링크를 공식 저장소로 교체\n- `toad_tablespace_user` 에 잘못 들어간 그림을 계정 생성 화면으로 교체\n- `egov3`·`egov5` 스크린샷의 사내 주소·계정을 가림",
+      "tests": [
+        {
+          "cmd": "Docker `jekyll build` 후 540쪽 검사",
+          "result": "깨진 내부 링크·이미지 0건",
+          "ok": true
+        },
+        {
+          "cmd": "헤드리스 크롬 390px, 세 언어 535쪽",
+          "result": "모두 표준 모드, 글·목록 넘침 0",
+          "ok": true
+        },
+        {
+          "cmd": "alt·설명·대표 주소 누락 검사",
+          "result": "0건",
+          "ok": true
+        },
+        {
+          "cmd": "check-sensitive.py --all",
+          "result": "차단 0건, 경고 9건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "404.html",
+        "_includes/seo.html",
+        "_config.yml",
+        "threejs-keyframes/",
+        "threejs/",
+        "assets/img/egov3.jpg",
+        "assets/img/egov5.jpg"
+      ],
+      "issues": [
+        "가리기 전 스크린샷은 git 기록에 남아 있음",
+        "Three.js 설명은 한국어 하나만 있음"
+      ]
+    },
+    {
+      "id": "W-36",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "문서",
+      "status": "완료",
+      "title": "토드 설치 글 삭제",
+      "summary": "toad_install 글을 세 언어에서 지웠다",
+      "cause": "사용자 요청",
+      "result": "- `toad_install` 한국어·영문·중국어 글과 이 글만 쓰던 그림 3개를 삭제\n- 다른 토드 글 2개(`toad_tablespace_user`, `toad_`)는 그대로 둠",
+      "tests": [
+        {
+          "cmd": "Docker jekyll build 후 537쪽 링크 검사",
+          "result": "깨진 내부 링크·이미지 0건, 삭제한 글을 가리키는 곳 0건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_posts/",
+        "_en/",
+        "_zh/",
+        "assets/img/"
+      ]
+    },
+    {
+      "id": "W-37",
+      "date": "2026-12-28",
+      "epic": "E1",
+      "category": "설정",
+      "status": "완료",
+      "title": "GA4 측정 ID 연결",
+      "summary": "블로그 화면이 GA4 로 직접 방문 통계를 보내게 했다",
+      "cause": "예전 UA 코드를 지운 뒤 통계를 이어 가려면 GA4 측정 ID 가 필요했다",
+      "result": "- `_config.yml` 에 측정 ID 를 넣음\n- 정정: W-34 에서 UA 통계가 쌓이지 않는다고 했으나, 구글 쪽 연결로 같은 GA4 속성에 수집되고 있었다",
+      "tests": [
+        {
+          "cmd": "Docker jekyll build 후 GA4 코드 검색",
+          "result": "블로그 532쪽 모두 있음, UA 코드 0건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_config.yml",
+        "_layouts/page.html"
+      ]
     }
   ]
 }

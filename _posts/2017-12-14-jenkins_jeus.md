@@ -22,10 +22,10 @@ https://192.168.---.--/svn/----2.0/----20
 
 #### **3. localhost:8090 접속**
 해당경로의 초기 패스워드 입력(커맨드창에도 패스워드뜸)
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![Jenkins 초기 관리자 비밀번호 입력 화면](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 Install suggested plugins
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![Jenkins 플러그인 설치 방식 선택 화면](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![Jenkins 추천 플러그인 설치 진행 화면](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 
 #### **4. 9999포트 변경**
@@ -39,9 +39,9 @@ Install suggested plugins
 
 - 젠킨스관리 > Install as Windows Service 이동
 - 경로는 초기 default로 하면된다. (.jenkins 설치된 곳)
-[![](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
+[![Jenkins 를 Windows 서비스로 설치하는 화면](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
 - 서비스에서 jenkins 이름 확인.
-[![](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
+[![Windows 서비스 목록에 등록된 Jenkins](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
 서비스 등록이 완료되면 cmd관리자권한으로 실행한 jenkins는 종료됨.
 
 #### **6. service 쪽 Jenkins**
@@ -51,21 +51,21 @@ Install suggested plugins
 (젠킨스 관리 > Global Tool Configration)  
 기존에 받은 jdk, maven 경로 설정(jdk1.5.0_22(x86)/maven 3.0.4)
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![Jenkins 의 JDK 와 Maven 경로 설정](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### **8. Jenkins 새로운 item**
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![새 작업에서 Freestyle project 를 고른 화면](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### **9. 소스 코드 관리**
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![소스 코드 관리에서 Subversion 을 설정한 화면](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - URL 입력
   - Credentials -> Add 해당 아이디/패스워드 입력
 
 #### **10. 빌드유발**
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![빌드 유발에서 Poll SCM 주기를 설정한 화면](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : 언제 빌드가 수행될 것인가(사진은 10분)  
 2분으로 설정해 줄것. `H/2 * * * *`  
 하단에 나타난 시간 잘 맞는지 확인.
@@ -79,7 +79,7 @@ Goals 입력 –> clean package
 고급 버튼을 누르고  
 POM 입력 – pom.xml (pom.xml 위치 입력)
 
-[![](/assets/img/20171213_150400.jpg)](/assets/img/20171213_150400.jpg)
+[![Jenkins 빌드 단계: Maven 실행 후 JEUS 컨테이너 재시작 명령](/assets/img/20171213_150400.jpg)](/assets/img/20171213_150400.jpg)
 
 2) Run with timeout 3분동안 빌드안될 경우 에러 내고 빌드 종료.
 
@@ -90,10 +90,10 @@ Command에 아래 입력
 
 ```
 C:\TmaxSoft\JEUS6.0\bin 경로에 start.bat 생성
-jeusadmin DESKTOP-0000000 -Uadministrator -Pjeusadmin startcon DESKTOP-0000000_container1
+jeusadmin DESKTOP-0000000 -Uadministrator -P<your-password> startcon DESKTOP-0000000_container1
 
 C:\TmaxSoft\JEUS6.0\bin 경로에 down.bat 생성
-jeusadmin DESKTOP-G65KMCN -Uadministrator -Pjeusadmin downcon DESKTOP-G65KMCN_container1
+jeusadmin DESKTOP-0000000 -Uadministrator -P<your-password> downcon DESKTOP-0000000_container1
 ```
 
 

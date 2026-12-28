@@ -35,7 +35,7 @@ tags:
 
 ### 装饰器的种类
 - 类装饰器：`@Component`, `@NgModule`, `@Directive`, `@Injectable`, `@Pipe` 
-- 属性装饰器：`@HostBinding`, `@Input`, `@Output`, `@ViewChild`, `@ViewChildren`, `@ComponentChild`, `@ComponentChildren`
+- 属性装饰器：`@HostBinding`, `@Input`, `@Output`, `@ViewChild`, `@ViewChildren`, `@ContentChild`, `@ContentChildren`
 - 方法装饰器：`@HostListener` 
 - 参数装饰器：`@Inject`
 

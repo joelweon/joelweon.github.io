@@ -65,19 +65,19 @@ wsdown
 ### [컨테이너 종료]
 `jeusadmin 호스트명 -U관리자id -P암호 downcon 컨테이너명`
 ### [컨테이너 기동]
-`jeusadmin 호스트명 -Uadministrator -Pqwer1212 startcon dohun-PC_container1`
+`jeusadmin 호스트명 -Uadministrator -Pqwer1212 startcon 컨테이너명`
 
 ### JEUS 종료
 `> jeusadmin HOSTNAME  -U관리자id -P암호 jeusexit`  
 또는  
 ```
-DESKTOP-G65KMCN> down
-Do you really want to shutdown the node [DESKTOP-G65KMCN]? (y : n):>y
-The JEUS node [DESKTOP-G65KMCN] is down.
+DESKTOP-EXAMPLE> down
+Do you really want to shutdown the node [DESKTOP-EXAMPLE]? (y : n):>y
+The JEUS node [DESKTOP-EXAMPLE] is down.
 ```
 
 ### JEUS MANAGER 종료
-DESKTOP-G65KMCN> jeusexit
+DESKTOP-EXAMPLE> jeusexit
 jeusexit successful
 
 ## JEUS 컴퓨터 부팅 시 자동 START
@@ -103,7 +103,7 @@ Set WinScriptHost = Nothing
   </web-component>
   <deployment-target>
     <target>
-      <engine-container-name>DESKTOP-G65KMCN_container2</engine-container-name>
+      <engine-container-name>DESKTOP-EXAMPLE_container2</engine-container-name>
       <web-context-group>
         <name>MyGroup</name>
       </web-context-group>
@@ -112,7 +112,7 @@ Set WinScriptHost = Nothing
 </application>
 ```
 
-2. `C:\TmaxSoft\JEUS6.0\webhome\DESKTOP-G65KMCN_container2`
+2. `C:\TmaxSoft\JEUS6.0\webhome\DESKTOP-EXAMPLE_container2`
 해당컨테이너로 들어가서 캐시된 _generated_ 폴더와 해당 프로젝트폴더도 삭제
 
 

@@ -35,7 +35,7 @@ tags:
 
 ### 데코레이터 종류
 - 클래스 데코레이터: `@Component`, `@NgModule`, `@Directive`, `@Injectable`, `@Pipe` 
-- 프로퍼티 데코레이터: `@HostBinding`, `@Input`, `@Output`, `@ViewChild`, `@ViewChildren`, `@ComponentChild`, `@ComponentChildren`
+- 프로퍼티 데코레이터: `@HostBinding`, `@Input`, `@Output`, `@ViewChild`, `@ViewChildren`, `@ContentChild`, `@ContentChildren`
 - 메소드 데코레이터: `@HostListener` 
 - 파라미터 데코레이터: `@Inject`
 

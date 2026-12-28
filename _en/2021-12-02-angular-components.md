@@ -35,7 +35,7 @@ Angular building blocks such as components, directives, pipes and services must 
 
 ### Types of decorators
 - Class decorators: `@Component`, `@NgModule`, `@Directive`, `@Injectable`, `@Pipe` 
-- Property decorators: `@HostBinding`, `@Input`, `@Output`, `@ViewChild`, `@ViewChildren`, `@ComponentChild`, `@ComponentChildren`
+- Property decorators: `@HostBinding`, `@Input`, `@Output`, `@ViewChild`, `@ViewChildren`, `@ContentChild`, `@ContentChildren`
 - Method decorators: `@HostListener` 
 - Parameter decorators: `@Inject`
 

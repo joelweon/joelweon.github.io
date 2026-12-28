@@ -76,16 +76,16 @@ tags:
 
 #### 6. 访问 Jenkins
 `http://localhost:9999/jenkins/`
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![输入 Jenkins 初始管理员密码](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 
 输入对应路径下的初始密码
 
 #### 7. 点击 Install suggested plugins
 
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![选择 Jenkins 插件安装方式](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
 安装中..
 
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![正在安装 Jenkins 推荐插件](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 #### 8. 需要进行环境配置，以便连接 Svn 并自动构建、部署到 Tomcat
 （系统管理（Manage Jenkins） > Global Tool Configuration）
@@ -94,28 +94,28 @@ tags:
 Maven 选择 3.5.0 进行 install
 -> 执行任务时会自动安装。
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![Jenkins 的 JDK 和 Maven 路径设置](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### 9. 安装用于部署到 tomcat 的插件
 （系统管理（Manage Jenkins） > Manage Plugins）
 转到“可选插件（Available）”选项卡搜索 deploy，需要安装 Deploy to container Plugin，构建后才能部署到 Tomcat
 
-[![](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
+[![安装 Deploy to container 插件](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
 
 #### 10. Jenkins 新建任务（New Item）
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![新建任务时选择 Freestyle project](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### 11. 源码管理（Source Code Management）
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![在源码管理中配置 Subversion](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - 输入 URL
   - Credentials -> Add，输入对应的用户名/密码
 
 
 #### 12. 构建触发器（Build Triggers）
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![在构建触发器中设置 Poll SCM 周期](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : 何时执行构建（图中为 10 分钟）
 
 #### 13. 构建（Build）
@@ -125,7 +125,7 @@ Poll SCM : 何时执行构建（图中为 10 分钟）
   - 输入 Goals –> clean package
   - 点击“高级（Advanced）”按钮
   - 输入 POM – pom.xml  （输入 pom.xml 的位置）
-[![](/assets/img/jenkins_maven.jpg)](/assets/img/jenkins_maven_run.jpg)
+[![Jenkins 构建步骤：Maven clean package 与重启 Tomcat 的命令](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
 
 2) Run with timeout
 如果 3 分钟内构建未完成，则报错并结束构建。
@@ -143,7 +143,7 @@ cmd /c startup.bat
 
 #### 14. 构建后操作（Post-build Actions）
 
-[![](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
+[![在构建后操作中设置将 WAR 部署到 Tomcat](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
 输入相关信息，以便构建后部署到 WAS 容器。
 - 输入容器信息。
 - 输入在 tomcat 中设置的 manager 信息。

@@ -9,11 +9,11 @@ tags:
 
 **1. Create the project - New eGovFrame Web Project**
 
-[![](/assets/img/test_project1.jpg)](/assets/img/test_project1.jpg)
+[![New eGovFrame Web Project dialog](/assets/img/test_project1.jpg)](/assets/img/test_project1.jpg)
 
 Next->
 
-[![](/assets/img/test_project2.jpg)](/assets/img/test_project2.jpg)
+[![Generate Example selected](/assets/img/test_project2.jpg)](/assets/img/test_project2.jpg)
 Check (v) Generate, then Finish
 
 **2. Change the existing db to Oracle (datasource)** (C:\workspace\test\src\main\resources\egovframework\spring\context-datasource.xml)

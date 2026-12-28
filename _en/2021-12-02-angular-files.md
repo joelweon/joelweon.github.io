@@ -51,7 +51,7 @@ TypeScript compiler option configuration files.
 A type declaration file for TypeScript.
 
 ### e2e/
-A folder for files related to e2e (end-to-end) tests. It contains `protractor.conf.js`, the configuration file used by [Protractor](https://protractor.angular.io/)
+A folder for files related to e2e (end-to-end) tests. It contains `protractor.conf.js`, the configuration file used by [Protractor](https://github.com/angular/protractor)
 for e2e testing. It is referenced when you run the `ng e2e` command.
 
 ### node_modules

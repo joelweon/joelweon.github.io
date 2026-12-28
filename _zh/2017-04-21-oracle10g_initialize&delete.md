@@ -15,20 +15,20 @@ tags:
 密码: `<your-password>`
 
 安装完成后
-[![](/assets/img/oracle1.jpg)](/assets/img/oracle1.jpg)
+[![Oracle 数据库创建完成并显示 SID](/assets/img/oracle1.jpg)](/assets/img/oracle1.jpg)
 
 
 #### 卸载步骤
 
 1. 右键点击“我的电脑” -> 管理 -> 服务 -> 将所有以 oracle 开头的服务设为停止状态
-[![](/assets/img/oracle2.png)](/assets/img/oracle2.png)
+[![Windows 服务列表中的 Oracle 服务](/assets/img/oracle2.png)](/assets/img/oracle2.png)
 
 2. 在菜单中选择 Oracle - Oracle Installation Products – Universal Installer - 卸载产品
-[![](/assets/img/oracle3.png)](/assets/img/oracle3.png)
+[![Oracle Universal Installer 的卸载确认窗口](/assets/img/oracle3.png)](/assets/img/oracle3.png)
 
 3. 清理注册表
 开始 – 运行 – regedit
-[![](/assets/img/oracle4.png)](/assets/img/oracle4.png)
+[![需要删除的 Oracle 注册表项列表](/assets/img/oracle4.png)](/assets/img/oracle4.png)
 
 4. 删除 D 盘或 C 盘中的 oracle 文件夹
 

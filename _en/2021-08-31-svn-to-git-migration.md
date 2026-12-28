@@ -29,7 +29,7 @@ Create `users.txt`
 Check which SVN accounts have committed in `tortoiseSVN`  
 `show log > Statistics > commits by author`
 
-[![](/assets/img/svn_commit_author.png)](/assets/img/svn_commit_author.png)
+[![Commits by author graph in TortoiseSVN statistics](/assets/img/svn_commit_author.png)](/assets/img/svn_commit_author.png)
 
 ### 3. Clone from SVN to Git
 ```

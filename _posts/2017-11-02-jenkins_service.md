@@ -21,10 +21,10 @@ tags:
 
 #### **3. localhost:8090 접속**
 해당경로의 초기 패스워드 입력
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![Jenkins 초기 관리자 비밀번호 입력 화면](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 Install suggested plugins
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![Jenkins 플러그인 설치 방식 선택 화면](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![Jenkins 추천 플러그인 설치 진행 화면](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 
 #### **4. 포트 변경**
@@ -38,9 +38,9 @@ Install suggested plugins
 
 - 젠킨스관리 > Install as Windows Service 이동
 - 경로는 초기 default로 하면된다. (.jenkins 설치된 곳)
-[![](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
+[![Jenkins 를 Windows 서비스로 설치하는 화면](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
 - 서비스에서 jenkins 이름 확인.
-[![](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
+[![Windows 서비스 목록에 등록된 Jenkins](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
 서비스 등록이 완료되면 cmd관리자권한으로 실행한 jenkins는 종료됨.
 
 #### **6. service 쪽 Jenkins**
@@ -50,28 +50,28 @@ Install suggested plugins
 (젠킨스 관리 > Global Tool Configration)  
 기존에 받은 jdk, maven 경로 설정
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![Jenkins 의 JDK 와 Maven 경로 설정](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### **8. tomcat으로 배포 하기위한 플러그인을 설치**
 (젠킨스 관리 > Manage Plugins)  
 설치 가능 탭으로 이동 하여 deploy 검색 시 Deploy to container Plugin을 설치 해야 빌드 후 톰캣으로 배포할 수 있다
 
-[![](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
+[![Deploy to container 플러그인 설치 화면](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
 
 #### **9. Jenkins 새로운 item**
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![새 작업에서 Freestyle project 를 고른 화면](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### **10. 소스 코드 관리**
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![소스 코드 관리에서 Subversion 을 설정한 화면](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - URL 입력
   - Credentials -> Add 해당 아이디/패스워드 입력
 
 
 #### **11. 빌드 유발**
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![빌드 유발에서 Poll SCM 주기를 설정한 화면](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : 언제 빌드가 수행될 것인가(사진은 10분)
 
 #### **12. 빌드**
@@ -81,7 +81,7 @@ Poll SCM : 언제 빌드가 수행될 것인가(사진은 10분)
   - Goals 입력 –> clean package
   - 고급 버튼을 누르고
   - POM 입력 – pom.xml  (pom.xml 위치 입력)
-[![](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
+[![Jenkins 빌드 단계: Maven clean package 와 Tomcat 재시작 명령](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
 
 2) Run with timeout
 3분동안 빌드안될 경우 에러 내고 빌드 종료.
@@ -99,7 +99,7 @@ cmd /c startup.bat
 
 #### **13. 빌드 후 조치**
 
-[![](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
+[![빌드 후 조치에서 WAR 배포 대상 Tomcat 을 설정한 화면](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
 빌드 후 WAS 컨테이너에 배포를 하기 위해 정보를 입력한다.
 - 컨테이너 정보를 입력한다.
 - tomcat에서 설정한 manager 정보를 입력한다.

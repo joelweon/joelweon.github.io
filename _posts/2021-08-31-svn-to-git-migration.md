@@ -29,7 +29,7 @@ gti scm 설치 - wsl에서 하려면 설치 필요 없음
 기존에 커밋한 svn 계정은 `tortoiseSVN`에서 확인  
 `show log > Statistics > commits by author`
 
-[![](/assets/img/svn_commit_author.png)](/assets/img/svn_commit_author.png)
+[![TortoiseSVN 통계의 작성자별 커밋 그래프](/assets/img/svn_commit_author.png)](/assets/img/svn_commit_author.png)
 
 ### 3. svn to git clone하기
 ```

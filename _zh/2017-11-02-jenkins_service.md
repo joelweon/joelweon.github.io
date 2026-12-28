@@ -21,10 +21,10 @@ tags:
 
 #### **3. 访问 localhost:8090**
 输入对应路径下的初始密码
-[![](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
+[![输入 Jenkins 初始管理员密码](/assets/img/jenkins_pw.jpg)](/assets/img/jenkins_pw.jpg)
 Install suggested plugins
-[![](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
-[![](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
+[![选择 Jenkins 插件安装方式](/assets/img/jenkins_install.jpg)](/assets/img/jenkins_install.jpg)
+[![正在安装 Jenkins 推荐插件](/assets/img/jenkins_install2.jpg)](/assets/img/jenkins_install2.jpg)
 
 
 #### **4. 修改端口**
@@ -38,9 +38,9 @@ Install suggested plugins
 
 - 转到 系统管理（Manage Jenkins） > Install as Windows Service
 - 路径保持初始默认值即可。（.jenkins 的安装位置）
-[![](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
+[![将 Jenkins 安装为 Windows 服务](/assets/img/jenkins_install_service.jpg)](/assets/img/jenkins_install_service.jpg)
 - 在“服务”中确认 jenkins 名称。
-[![](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
+[![Windows 服务列表中的 Jenkins](/assets/img/jenkins_service.jpg)](/assets/img/jenkins_service.jpg)
 服务注册完成后，以管理员权限 cmd 运行的 jenkins 会被终止。
 
 #### **6. 服务端的 Jenkins**
@@ -50,28 +50,28 @@ Install suggested plugins
 （系统管理（Manage Jenkins） > Global Tool Configuration）  
 设置之前已下载的 jdk、maven 的路径
 
-[![](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
+[![Jenkins 的 JDK 和 Maven 路径设置](/assets/img/jenkins.jpg)](/assets/img/jenkins.jpg)
 
 #### **8. 安装用于部署到 tomcat 的插件**
 （系统管理（Manage Jenkins） > Manage Plugins）  
 转到“可选插件（Available）”选项卡搜索 deploy，需要安装 Deploy to container Plugin，构建后才能部署到 Tomcat
 
-[![](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
+[![安装 Deploy to container 插件](/assets/img/jenkins_deploy.jpg)](/assets/img/jenkins_deploy.jpg)
 
 #### **9. Jenkins 新建任务（New Item）**
 
-[![](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
+[![新建任务时选择 Freestyle project](/assets/img/jenkins_test1.jpg)](/assets/img/jenkins_test1.jpg)
 
 #### **10. 源码管理（Source Code Management）**
 
-[![](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
+[![在源码管理中配置 Subversion](/assets/img/jenkins_test2.jpg)](/assets/img/jenkins_test2.jpg)
   - 输入 URL
   - Credentials -> Add，输入对应的用户名/密码
 
 
 #### **11. 构建触发器（Build Triggers）**
 
-[![](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
+[![在构建触发器中设置 Poll SCM 周期](/assets/img/jenkins_build.jpg)](/assets/img/jenkins_build.jpg)
 Poll SCM : 何时执行构建（图中为 10 分钟）
 
 #### **12. 构建（Build）**
@@ -81,7 +81,7 @@ Poll SCM : 何时执行构建（图中为 10 分钟）
   - 输入 Goals –> clean package
   - 点击“高级（Advanced）”按钮
   - 输入 POM – pom.xml  （输入 pom.xml 的位置）
-[![](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
+[![Jenkins 构建步骤：Maven clean package 与重启 Tomcat 的命令](/assets/img/jenkins_maven_run.jpg)](/assets/img/jenkins_maven_run.jpg)
 
 2) Run with timeout
 如果 3 分钟内构建未完成，则报错并结束构建。
@@ -99,7 +99,7 @@ cmd /c startup.bat
 
 #### **13. 构建后操作（Post-build Actions）**
 
-[![](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
+[![在构建后操作中设置将 WAR 部署到 Tomcat](/assets/img/jenkins_war.jpg)](/assets/img/jenkins_war.jpg)
 输入相关信息，以便构建后部署到 WAS 容器。
 - 输入容器信息。
 - 输入在 tomcat 中设置的 manager 信息。

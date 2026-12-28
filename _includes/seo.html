@@ -5,8 +5,14 @@
 {% endcomment %}
 {%- assign seo_title = page.title | default: "Joel의 개발 블로그" | strip_html | strip | escape_once %}
 {%- assign seo_desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | strip %}
-{%- if seo_desc == "" %}{% assign seo_desc = site.description %}{% endif %}
-{%- if page.date and seo_desc.size < 50 %}{% assign seo_desc = seo_desc | prepend: " - " | prepend: page.title %}{% endif %}
+{%- assign seo_marks = "```javascript,```java,```html,```xml,```sql,```cmd,```shell,```bash,```,``,######,#####,####,###,##,**" | split: "," %}
+{%- for m in seo_marks %}{% assign seo_desc = seo_desc | replace: m, " " %}{% endfor %}
+{%- assign seo_desc = seo_desc | normalize_whitespace | strip %}
+{%- if seo_desc == "" and page.date %}{% assign seo_desc = page.title %}{% elsif seo_desc == "" %}{% assign seo_desc = site.description %}{% endif %}
+{%- comment %} 짧거나 코드로 시작하면 제목을 앞에 붙인다 {% endcomment %}
+{%- assign seo_first = seo_desc | slice: 0 %}{% assign seo_code = "<>&/$[(" %}
+{%- assign seo_short = false %}{% if seo_desc.size < 50 or seo_code contains seo_first %}{% assign seo_short = true %}{% endif %}
+{%- if page.date and seo_short and seo_desc != page.title %}{% assign seo_desc = seo_desc | prepend: " - " | prepend: page.title %}{% endif %}
 {%- assign seo_desc = seo_desc | truncate: 155 | escape_once %}
 {%- assign seo_url = page.url | replace: "/index.html", "/" | absolute_url %}
 {%- assign seo_image = page.image | default: "/assets/img/og.png" | absolute_url %}

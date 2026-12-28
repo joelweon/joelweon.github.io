@@ -27,6 +27,6 @@ InMemoryTokenStore 将令牌存储在服务器内存中，因此几乎不可能�
 
 使用 JdbcTokenStore 时，令牌存储在实际的数据库中。因此即使 Authorization 服务重启也是安全的。令牌可以轻松地在服务器之间共享，也可以撤销。但是，对数据库的依赖会更多。
 
-> [OAuth 2 Developers Guide](https://projects.spring.io/spring-security-oauth/docs/oauth2.html)  
+> [OAuth 2 Developers Guide](https://github.com/spring-attic/spring-security-oauth)  
 > 参考：https://stackoverflow.com/questions/39210683/how-inmemorytokenstore-works-with-spring-security-oauth2-and-is-this-the-safest
 
