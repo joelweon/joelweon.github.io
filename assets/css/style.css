@@ -1,8 +1,8 @@
 /* 테마 공통: 글 본문·태그·아카이브 (page.html 을 쓰는 모든 화면). 색은 여기서만 정한다.
    html[data-theme] 은 _includes/theme_init.html 이 시스템 설정이나 고른 값으로 넣는다. */
 :root {
-    --bg: #111215; --surface: #1b1d22; --line: #2a2d34;
-    --text: #e6e7ea; --strong: #fff; --muted: #9a9da6; --accent: #f2807d; --code: #ff79c6;
+    --bg: #22252b; --surface: #2d3139; --line: #3f444e;
+    --text: #d6d9df; --strong: #eef0f3; --muted: #a5aab4; --accent: #e8a09a; --code: #e6a3c8;
     color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -44,6 +44,12 @@ h1, h2, h3, h4, h5, h6,
 code, pre { background-color: var(--surface); }
 code { color: var(--code); }
 .highlight .c, .highlight .c1, .highlight .cm { color: var(--muted) !important; font-style: italic; } /* syntax2.css 의 보라색 주석은 어두워 안 읽힌다 */
+/* 어두운 테마: syntax2.css 의 주황·청록은 이 바탕에서 명암비가 4.5 에 못 미친다 */
+:root:not([data-theme="light"]) .highlight .k,
+:root:not([data-theme="light"]) .highlight .kn,
+:root:not([data-theme="light"]) .highlight .o { color: #f0965a !important; }
+:root:not([data-theme="light"]) .highlight .n,
+:root:not([data-theme="light"]) .highlight .si { color: #6fb8b4 !important; }
 /* 밝은 테마의 코드 강조색. syntax2.css 는 어두운 배경용이고 !important 라 여기서도 붙인다 */
 [data-theme="light"] .highlight .k,
 [data-theme="light"] .highlight .kn,
