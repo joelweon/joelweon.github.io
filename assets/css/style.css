@@ -68,6 +68,12 @@ tbody tr:nth-child(odd) td, tbody tr:nth-child(odd) th { background-color: var(-
 .post-date, .related-posts li small { color: var(--muted); }
 .related { border-top-color: var(--line); }
 
+/* 푸터 (page.html): 글이 짧아도 화면 맨 아래에 둔다 */
+.wrap { display: flex; flex-direction: column; min-height: 100vh; }
+.wrap > * { flex: none; }
+.wrap > .container { width: 100%; }
+.site-footer { margin-top: auto; padding-top: 1.5rem; padding-bottom: 1.5rem; text-align: center; font-size: .85rem; color: var(--muted); }
+
 /* 태그 (tags.html) */
 #archives .archive-group { border-color: var(--line); }
 

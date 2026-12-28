@@ -1111,6 +1111,33 @@
         ".dev-studio/ext/blog-serve.css",
         "CLAUDE.md"
       ]
+    },
+    {
+      "id": "W-25",
+      "date": "2026-12-28",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "푸터 카피라이트 되살리기",
+      "summary": "모든 화면 맨 아래에 © 2017–<빌드 연도> Joel.W 를 넣었다",
+      "cause": "EL-19 메인 개편 때 _includes/footer.html 이 지워지면서 카피라이트도 함께 빠졌다",
+      "result": "1) 공통 레이아웃에 푸터 한 줄 추가. 예전에는 default 레이아웃에만 있었고, 이제 메인·글·아카이브·태그에 모두 나온다\n2) 끝 연도는 사이트를 빌드한 해로 자동 표시\n3) 글이 짧아도 화면 맨 아래에 붙는다. 색은 테마 변수(--muted)를 쓴다",
+      "tests": [
+        {
+          "cmd": "헤드리스 Chromium: 로컬 5개 화면 x (어두움 1200px, 밝음 390px), 라이브와 비교",
+          "result": "10개 모두 푸터 표시, 맨 아래 위치, 가로 넘침 0, JS 오류 없음, 본문 위치·폭은 라이브와 같음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py _layouts/page.html assets/css/style.css",
+          "result": "차단 없음",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_layouts/page.html",
+        "assets/css/style.css"
+      ]
     }
   ]
 }
