@@ -248,7 +248,7 @@ document.querySelectorAll('[data-won]').forEach(e=>{
   const name=e.parentNode.querySelector('label').textContent.replace(' (원)',''),row=document.createElement('div');row.className='adds';
   const btn=(cls,text,label,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.setAttribute('aria-label',name+' '+label);b.onclick=()=>{fn();calc()};return b};
   const add=n=>{e.value=comma(String(Math.min(Math.max(Math.round(val(e.id))+n,0),9999999999999)))};
-  for(const [t,n] of [['억',1e8],['천만',1e7],['백만',1e6]]){const g=document.createElement('div'),m=document.createElement('span');g.className='step';m.textContent=t;
+  for(const [t,n] of [['백만',1e6],['천만',1e7],['억',1e8]]){const g=document.createElement('div'),m=document.createElement('span');g.className='step';m.textContent=t;
     g.append(btn('','−','1'+t+' 빼기',()=>add(-n)),m,btn('','+','1'+t+' 더하기',()=>add(n)));row.append(g)}
   e.parentNode.prepend(btn('clear','초기화','초기화',()=>{e.value=''}));
   e.after(row)});
