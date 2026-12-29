@@ -53,29 +53,7 @@
     </div>
   </section>
 
-  <section id="about" aria-labelledby="about-title">
-    <div class="home-head"><h2 id="about-title">My Expertise</h2></div>
-    <div class="home-skills">
-      <div>
-        <h3>Design</h3>
-        <i class="devicon-html5-plain-wordmark" role="img" aria-label="HTML5"></i>
-        <i class="devicon-bootstrap-plain-wordmark" role="img" aria-label="Bootstrap"></i>
-        <i class="devicon-sass-original" role="img" aria-label="Sass"></i>
-      </div>
-      <div>
-        <h3>Code</h3>
-        <i class="devicon-javascript-plain" role="img" aria-label="JavaScript"></i>
-        <i class="devicon-react-original-wordmark" role="img" aria-label="React"></i>
-        <i class="devicon-nodejs-plain-wordmark" role="img" aria-label="Node.js"></i>
-      </div>
-      <div>
-        <h3>Tools</h3>
-        <i class="devicon-git-plain" role="img" aria-label="Git"></i>
-        <i class="devicon-docker-plain" role="img" aria-label="Docker"></i>
-        <i class="devicon-vitejs-plain" role="img" aria-label="Vite"></i>
-      </div>
-    </div>
-  </section>
+  {% include home_roadmap.html %}
 
   <section id="projects" aria-labelledby="projects-title">
     <div class="home-head"><h2 id="projects-title">Featured Projects</h2></div>
@@ -86,7 +64,7 @@
     </div>
     <div class="home-cards">
       <article class="home-card">
-        <img src="/assets/img/chrome-extension/dusk-before-after.png" alt="{{ t.dusk.alt }}" loading="lazy">
+        <a href="https://chromewebstore.google.com/detail/hfhamkbkofcpfomefgehknhdmnbjoomm{{ t.store_lang }}" target="_blank" rel="noopener"><img src="/assets/img/chrome-extension/dusk-before-after.png" alt="{{ t.dusk.alt }}" loading="lazy"></a>
         <div>
           <h3>{{ t.dusk.name }}</h3>
           <p>{{ t.dusk.desc }}</p>
@@ -94,7 +72,7 @@
         </div>
       </article>
       <article class="home-card">
-        <img src="/assets/img/chrome-extension/inkline-light.png" alt="{{ t.inkline.alt }}" loading="lazy">
+        <a href="https://chromewebstore.google.com/detail/ggkfhhfjnmemkgjdhndbogcbfgennofb{{ t.store_lang }}" target="_blank" rel="noopener"><img src="/assets/img/chrome-extension/inkline-light.png" alt="{{ t.inkline.alt }}" loading="lazy"></a>
         <div>
           <h3>{{ t.inkline.name }}</h3>
           <p>{{ t.inkline.desc }}</p>

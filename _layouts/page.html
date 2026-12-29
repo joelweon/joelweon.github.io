@@ -15,7 +15,7 @@
     {% include theme_init.html %}
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
     <link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    {% if page.pwa %}{% include pwa.html %}{% else %}<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">{% endif %}
     <link rel="stylesheet" href="/assets/css/poole.css">
     <link rel="stylesheet" href="/assets/css/syntax.css">
     <link rel="stylesheet" href="/assets/css/syntax2.css">
@@ -31,6 +31,10 @@
             <h3 class="masthead-title">
                 <a href="{{ ui.prefix }}/" title="Home">DevL</a>
                 <a href="{{ ui.prefix }}/archive"{% if pair_rest == '/archive.html' %} aria-current="page"{% endif %}><small>Archive</small></a>
+                <a href="{{ ui.prefix }}/roadmap/"{% if pair_rest == '/roadmap/' %} aria-current="page"{% endif %}><small>Roadmap</small></a>
+                {%- if lang == "ko" %}
+                <a href="/tools/"{% if page.url == '/tools/' %} aria-current="page"{% endif %}><small>Tools</small></a>
+                {%- endif %}
                 <a href="{{ ui.prefix }}/tags/"{% if pair_rest == '/tags/' %} aria-current="page"{% endif %}><small>Tags</small></a>
                 {% include lang_menu.html %}
             </h3>

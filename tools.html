@@ -1,0 +1,36 @@
+---
+layout: page
+permalink: /tools/
+pwa: true
+title: Tools - 바로 쓰는 계산기와 도구
+description: 설치나 가입 없이 브라우저에서 바로 쓰는 무료 도구 모음. 주택담보대출 한도·DSR 계산기가 있습니다.
+---
+<div class="archive-head">
+  <h1>Tools</h1>
+  <p>설치나 가입 없이 바로 쓰는 도구입니다. 앱으로 추가하면 인터넷이 없을 때도 열립니다.</p>
+  <button type="button" class="tools-install" id="tools-install" hidden>앱으로 추가</button>
+  <p id="tools-ios" hidden>아이폰·아이패드: 공유 버튼을 누르고 ‘홈 화면에 추가’를 고르세요.</p>
+</div>
+<ul class="tools">
+  {%- for tool in site.data.tools %}
+  <li>
+    <img src="{{ tool.image }}" width="1200" height="630" alt="">
+    <div>
+      <h2><a href="{{ tool.url }}">{{ tool.name }}</a></h2>
+      <p>{{ tool.desc }}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+<script>
+// 설치 버튼은 브라우저가 설치할 수 있다고 알릴 때만 보인다. iOS 는 그 신호가 없어 방법을 글로 안내한다.
+(function () {
+  var button = document.getElementById('tools-install');
+  var prompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); prompt = e; button.hidden = false; });
+  window.addEventListener('appinstalled', function () { button.hidden = true; });
+  button.addEventListener('click', function () { if (prompt) { prompt.prompt(); prompt = null; button.hidden = true; } });
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !navigator.standalone) document.getElementById('tools-ios').hidden = false;
+})();
+</script>

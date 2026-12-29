@@ -1,0 +1,48 @@
+{%- comment %} AI 학습 로드맵 전체 화면 (/roadmap/, /en/roadmap/, /zh/roadmap/). 내용은 _data/roadmap.yml {% endcomment %}
+{%- assign lang = page.lang | default: "ko" %}
+{%- assign r = site.data.roadmap %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+<div class="archive-head roadmap-head">
+  <h1 id="roadmap-title">{{ r.title[lang] }}</h1>
+  <p>{{ r.intro[lang] }}</p>
+  <p>{{ r.note[lang] }}</p>
+</div>
+<table class="roadmap-table roadmap-tools" aria-labelledby="roadmap-title">
+  <thead><tr><th scope="col">{{ r.columns.role[lang] }}</th><th scope="col">{{ r.columns.tools[lang] }}</th></tr></thead>
+  {%- for s in r.stages %}
+  <tbody id="stage-{{ forloop.index }}">
+    <tr class="roadmap-group"><th colspan="2" scope="rowgroup">
+      <h2>{{ forloop.index }}. {{ s.name[lang] }}</h2>
+      <p>{{ s.topics[lang] }}</p>
+      <p><strong>{{ r.build_label[lang] }}</strong> {{ s.build[lang] }}</p>
+      <p><strong>{{ r.done_label[lang] }}</strong> {{ s.done[lang] }}</p>
+    </th></tr>
+    {% include roadmap_icons.html groups=s.groups %}
+  </tbody>
+  {%- endfor %}
+</table>
+<h2 class="roadmap-sub" id="roadmap-tracks">{{ r.tracks_title[lang] }}</h2>
+<table class="roadmap-table roadmap-tools" aria-labelledby="roadmap-tracks">
+  <thead><tr><th scope="col">{{ r.columns.role[lang] }}</th><th scope="col">{{ r.columns.tools[lang] }}</th></tr></thead>
+  {%- for s in r.tracks %}
+  <tbody>
+    <tr class="roadmap-group"><th colspan="2" scope="rowgroup">
+      <h3>{{ s.name[lang] }}</h3>
+      <p>{{ s.topics[lang] }}</p>
+    </th></tr>
+    {% include roadmap_icons.html groups=s.groups %}
+  </tbody>
+  {%- endfor %}
+</table>
+<h2 class="roadmap-sub" id="roadmap-terms">{{ r.terms_title[lang] }}</h2>
+<table class="roadmap-table" aria-labelledby="roadmap-terms">
+  <thead><tr><th scope="col">{{ r.columns.term[lang] }}</th><th scope="col">{{ r.columns.desc[lang] }}</th></tr></thead>
+  {%- for g in r.terms %}
+  <tbody>
+    <tr class="roadmap-group"><th colspan="2" scope="rowgroup"><h3>{{ g.group[lang] }}</h3></th></tr>
+    {%- for i in g.items %}
+    <tr><th scope="row">{{ i.term[lang] }}</th><td>{{ i.desc[lang] }}</td></tr>
+    {%- endfor %}
+  </tbody>
+  {%- endfor %}
+</table>

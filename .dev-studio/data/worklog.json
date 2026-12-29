@@ -1757,6 +1757,698 @@
         "loan/index.html"
       ],
       "updated": "2026-12-28"
+    },
+    {
+      "id": "W-41",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "주담대 계산기에 DSR 한도 반영",
+      "summary": "맨 위 대출금·부족 금액에 DSR 한도를 반영하고 감정가 기본값을 110%로 바꿨다.",
+      "cause": "소득을 넣어도 맨 위 부족 금액이 그대로라 실제보다 적게 보였다. 표의 '부족' 표기도 모자란 금액으로 읽혔다.",
+      "result": "1) 맨 위 대출금은 LTV·상한·DSR(1금융권 40%, 30년, 금리 A) 중 가장 작은 값\n2) 한도를 넘으면 'DSR 한도 초과' 안내, 표는 한도와 초과 금액을 나눠 표시\n3) 감정가 기본값 115% → 110% (사용자 결정)\n4) 수도권 선택 시 40년 만기 줄은 접어 둠, LTV 100% 제한, 복사 내용에 조건 추가, 도움말 보완",
+      "tests": [
+        {
+          "cmd": "Playwright 42개 조합을 별도 계산과 비교 (로컬 Jekyll)",
+          "result": "불일치 0",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 360·768·1100·1440px",
+          "result": "가로 넘침 0, 스크립트 오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py loan/index.html",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "loan/index.html"
+      ]
+    },
+    {
+      "id": "W-42",
+      "date": "2026-12-29",
+      "category": "문서",
+      "status": "완료",
+      "title": "아키텍처 문서 갱신",
+      "summary": "다국어, 주담대 계산기, 로컬 실행 버튼을 구조 문서에 반영했다.",
+      "cause": "문서 기준 커밋 이후 커밋이 12개 쌓였다.",
+      "result": "구조도·구성요소·주요 흐름·외부 연동·실행 절에 다국어 화면과 `/loan/` 계산기를 추가했다.",
+      "tests": [
+        "실행 안 함: 문서만 바뀜"
+      ],
+      "files": [
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "W-43",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "주담대 계산기 검색 최적화",
+      "summary": "/loan/ 의 제목·소개 문구를 고치고 통계, 공유 이미지, 구조화 데이터를 넣었다.",
+      "cause": "많이 찾는 말인 주택담보대출이 페이지에 없고, 방문 통계와 전용 공유 이미지가 빠져 있었다.",
+      "result": "- 제목·설명·h1·소개 문구에 주택담보대출을 넣음\n- 방문 통계(GA4) 추가. 코드는 `_includes/analytics.html` 로 빼서 블로그와 같이 쓴다\n- 계산기 전용 공유 이미지 `assets/img/og-loan.png` 추가\n- 구조화 데이터(`WebApplication`) 추가\n- 내부 링크는 사용자 결정으로 넣지 않음",
+      "tests": [
+        {
+          "cmd": "브라우저 검사 스크립트 (360·768·1100·1440px)",
+          "result": "가로 넘침 0, 스크립트 오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "통계 전송 검사 (시세·연봉·기존 대출 입력 후 저장)",
+          "result": "page_view·user_engagement 전송 시도, 입력 금액 포함 없음",
+          "ok": true
+        },
+        {
+          "cmd": "JSON-LD 파싱",
+          "result": "올바른 JSON",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py loan/index.html _includes/analytics.html _layouts/page.html",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "loan/index.html",
+        "_includes/analytics.html",
+        "_layouts/page.html",
+        "assets/img/og-loan.png"
+      ]
+    },
+    {
+      "id": "W-44",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "주담대 계산기에 AdSense 코드 추가",
+      "summary": "/loan/ 에 블로그와 같은 AdSense 코드를 넣고 안내 문구를 고쳤다.",
+      "cause": "계산기가 공용 레이아웃을 쓰지 않아 AdSense 코드가 빠져 있었고, 사용자가 넣기로 했다.",
+      "result": "- `/loan/` 에 블로그와 같은 AdSense 코드 추가. 코드는 `_includes/adsense.html` 로 빼서 같이 쓴다\n- 알아 둘 점에 광고와 쿠키 안내 추가",
+      "tests": [
+        {
+          "cmd": "로컬 Jekyll 에서 /loan/, /archive 확인",
+          "result": "두 페이지 모두 AdSense 코드 1개",
+          "ok": true
+        },
+        {
+          "cmd": "브라우저 검사 (360·768·1100·1440px, 금액 입력 후 저장)",
+          "result": "스크립트 200, 금액 전송 없음, 가로 넘침 0, 오류 없음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py loan/index.html _includes/adsense.html _layouts/page.html",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "loan/index.html",
+        "_includes/adsense.html",
+        "_layouts/page.html"
+      ]
+    },
+    {
+      "id": "W-45",
+      "date": "2026-12-29",
+      "category": "구현",
+      "status": "완료",
+      "title": "홈 기술 스택에서 Bootstrap 아이콘 제거",
+      "summary": "홈 My Expertise 의 Design 칸에서 Bootstrap 로고를 뺐다",
+      "cause": "블로그가 Bootstrap 을 쓰지 않고, 사용자가 홈의 아이콘도 빼 달라고 요청",
+      "result": "Design 칸에 HTML5, Sass 만 남는다 (한국어·영문·중국어 홈 공통 틀)",
+      "tests": [
+        {
+          "cmd": "docker run … jekyll build 후 index.html, en/index.html, zh/index.html 확인",
+          "result": "세 홈 모두 bootstrap 0, html5·sass 아이콘 유지",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_includes/home.html"
+      ]
+    },
+    {
+      "id": "W-46",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "메인에 2027 학습 로드맵 추가",
+      "summary": "메인에 5단계와 심화 3갈래로 된 학습 로드맵을 아이콘으로 넣었다",
+      "cause": "사용자가 2027년 학습 로드맵을 메인에서 아이콘으로 보고 싶어 했고, 미국·한국 자료로 내용도 확인해 달라고 했다",
+      "result": "1) My Expertise 아래에 별도 구역과 상단 메뉴 Roadmap 추가\n2) 내용은 `_data/roadmap.yml` 한 곳에 ko·en·zh 로 둔다\n3) devicon 에 없는 아이콘 8개는 Simple Icons SVG 를 `assets/img/icons/` 에 저장\n4) 자료 확인 후 시스템 설계와 문제 정의를 추가",
+      "source": [
+        "LinkedIn U.S. Software Engineer Talent Landscape (2026-02)",
+        "CoderPad State of Tech Hiring 2026",
+        "LeadDev 2026-04-22 기사",
+        "SPRi IS-193 (2025-01-07, 개발자 7명 심층 인터뷰)"
+      ],
+      "tests": [
+        {
+          "cmd": "docker run … jekyll build",
+          "result": "성공",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 검사 (ko·en·zh × 360·768·1024·1440px × 어두운·밝은 테마)",
+          "result": "24개 조합 모두 가로 넘침 0, 아이콘 누락 0",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py (글·템플릿·CSS)",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/home_roadmap.html",
+        "_includes/roadmap_icons.html",
+        "_includes/home.html",
+        "_includes/home_nav.html",
+        "assets/css/style.css",
+        "assets/img/icons/"
+      ]
+    },
+    {
+      "id": "W-47",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "메인에서 My Expertise 구역 제거",
+      "summary": "기술 스택 구역을 없애고 학습 로드맵만 남겼다",
+      "cause": "학습 로드맵이 생겨 기술 스택 구역이 필요 없다고 사용자가 판단",
+      "result": "1) My Expertise 구역과 상단 메뉴 About 제거\n2) 그 구역만 쓰던 `.home-skills` CSS 제거",
+      "tests": [
+        {
+          "cmd": "jekyll build + Playwright 검사 (3개 언어 × 4개 폭 × 2개 테마)",
+          "result": "24개 조합 모두 구역·About 메뉴 없음, 가로 넘침 0, 아이콘 누락 0",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_includes/home.html",
+        "_includes/home_nav.html",
+        "assets/css/style.css"
+      ]
+    },
+    {
+      "id": "W-48",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "AI 학습 로드맵으로 이름 바꾸고 항목 보강",
+      "summary": "제목을 2027 AI 학습 로드맵으로 바꾸고 Python·AWS·Langfuse 와 단계별 기준을 넣었다",
+      "cause": "사용자가 제목에 AI 를 넣고 권한 항목을 추가해 달라고 요청",
+      "result": "1) 제목 변경 (ko·en·zh)\n2) Python(1~2월), Langfuse(5~7월), AWS(8~10월) 추가\n3) 5단계마다 끝났다는 기준 한 줄 추가 (`_data/roadmap.yml` 의 done)",
+      "tests": [
+        {
+          "cmd": "jekyll build",
+          "result": "성공",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 검사 (3개 언어 × 4개 폭 × 2개 테마)",
+          "result": "24개 조합 모두 가로 넘침 0, 아이콘 누락 0",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/home_roadmap.html",
+        "assets/css/style.css",
+        "assets/img/icons/langfuse.svg"
+      ]
+    },
+    {
+      "id": "W-49",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "메인 확장 프로그램 이미지에 웹 스토어 링크 추가",
+      "summary": "Dusk·Inkline 카드 이미지를 눌러도 Chrome 웹 스토어가 열린다",
+      "cause": "이미지를 눌러도 이동하지 않아 아래 설치 문구만 눌러야 했다 (사용자 요청)",
+      "result": "두 카드 이미지를 설치 문구와 같은 주소로 연결 (새 탭, 언어별 주소 유지)",
+      "tests": [
+        {
+          "cmd": "Playwright 이미지 클릭 검사 (3개 언어 × 360·1440px × 카드 2개)",
+          "result": "12번 모두 설치 문구와 같은 스토어 주소가 새 탭으로 열림, 이미지 크기·가로 넘침 이상 없음",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_includes/home.html"
+      ]
+    },
+    {
+      "id": "W-50",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "결정",
+      "status": "완료",
+      "title": "AI 학습 로드맵을 월별·제품 중심에서 단계·키워드 중심으로 변경",
+      "summary": "월을 없애고 5단계 순서로, 제품 아이콘을 개념 아이콘과 키워드로 바꿨다",
+      "cause": "월별 일정이 유용한지, 특정 제품(PostgreSQL, Claude 등)에 묶이는 게 맞는지 사용자가 물었고 키워드 추가를 제안했다",
+      "result": "1) 월 → 1~5단계. 기준을 채우면 다음으로 넘어간다\n2) 단계·심화마다 개념 키워드 표시 (모두 47개)\n3) 제품 이름은 '도구 예'에 대안과 함께 작게 표시\n4) 제품 로고 SVG 9개를 지우고 Lucide 개념 아이콘 8개로 교체",
+      "options": [
+        {
+          "name": "단계 + 개념 키워드",
+          "chosen": true,
+          "pros": [
+            "속도가 달라도 어긋나지 않는다",
+            "제품이 바뀌어도 고칠 것이 적다"
+          ],
+          "cons": [
+            "언제까지 할지는 보이지 않는다"
+          ]
+        },
+        {
+          "name": "월별 + 제품 아이콘",
+          "chosen": false,
+          "pros": [
+            "일정이 분명하다",
+            "로고가 익숙하다"
+          ],
+          "cons": [
+            "밀리면 바로 틀린 계획이 된다",
+            "특정 제품을 권하는 것처럼 보인다"
+          ]
+        }
+      ],
+      "reason": "일정과 제품보다 오래 쓸 수 있는 개념과 순서를 더 중요하게 봤다",
+      "tests": [
+        {
+          "cmd": "jekyll build",
+          "result": "성공 (첫 시도는 include 문법 오류, 변수로 넘기게 고침)",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 검사 (3개 언어 × 4개 폭 × 2개 테마)",
+          "result": "24개 조합 모두 가로 넘침 0, 아이콘 8/8, 키워드 47개",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/home_roadmap.html",
+        "_includes/roadmap_icon.html",
+        "_includes/roadmap_keywords.html",
+        "assets/css/style.css",
+        "assets/img/icons/"
+      ]
+    },
+    {
+      "id": "W-51",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "로드맵에 기술 아이콘을 되살리고 용어 모음을 따로 추가",
+      "summary": "단계에는 기술 로고를 두고, 개념은 '알아두면 좋은 용어'로 나눴다",
+      "cause": "사용자가 앞의 기술 아이콘은 그대로 두고 알아보면 좋을 용어를 따로 적어 달라고 했다 (W-50 의 개념 아이콘·키워드 안을 대신함)",
+      "result": "1) 단계·심화에 기술 로고 복원. 안내 문구에 대표 도구의 예라고 밝힘\n2) 단계 순서는 유지, 월은 넣지 않음\n3) 알아두면 좋은 용어 16개를 네 묶음으로 추가하고 한 줄 설명을 붙임 (ko·en·zh)",
+      "tests": [
+        {
+          "cmd": "jekyll build",
+          "result": "성공",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 검사 (3개 언어 × 4개 폭 × 2개 테마)",
+          "result": "24개 조합 모두 가로 넘침 0, 아이콘 누락 0, 용어 16개",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/home_roadmap.html",
+        "_includes/roadmap_icons.html",
+        "assets/css/style.css",
+        "assets/img/icons/"
+      ]
+    },
+    {
+      "id": "W-52",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "도구 목록 페이지와 Tools 메뉴",
+      "summary": "/tools/ 목록과 메뉴를 만들고 페이지 이동 메뉴에 표시를 붙였다.",
+      "cause": "도구를 하나씩 늘릴 자리가 없었고, 메인 메뉴에서 같은 화면 안 이동과 다른 페이지로 가는 항목이 구분되지 않았다.",
+      "result": "- `/tools/` 카드 목록 추가. 도구는 `_data/tools.yml` 에 항목을 더하면 늘어난다\n- 한국어 메인과 글 화면 머리글에 Tools 메뉴 추가\n- 메인 메뉴의 Tools·Archive 는 구분선 뒤에 두고 화살표를 붙임\n- 좁은 화면 머리글을 왼쪽 정렬해 테마 버튼과 겹치지 않게 함",
+      "tests": [
+        {
+          "cmd": "브라우저 검사 (메인·도구·아카이브, 360~1440px, ko·en·zh)",
+          "result": "가로 넘침 0, 오류 없음, 카드에서 /loan/ 이동, Tools 는 한국어만",
+          "ok": true
+        },
+        {
+          "cmd": "머리글 검사 (320·360·600·768px)",
+          "result": "테마 버튼과 겹치지 않음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py (바꾼 파일)",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "options": [
+        {
+          "name": "Tools 목록 페이지",
+          "chosen": true,
+          "pros": [
+            "도구가 늘어도 메뉴가 그대로다"
+          ],
+          "cons": [
+            "한 번 더 눌러야 한다"
+          ]
+        },
+        {
+          "name": "도구마다 메뉴 추가",
+          "chosen": false,
+          "pros": [
+            "바로 들어간다"
+          ],
+          "cons": [
+            "몇 개만 돼도 메뉴가 넘친다"
+          ]
+        },
+        {
+          "name": "드롭다운 메뉴",
+          "chosen": false,
+          "pros": [
+            "한 번에 다 보인다"
+          ],
+          "cons": [
+            "휴대폰에서 불편하다"
+          ]
+        }
+      ],
+      "reason": "도구를 계속 늘릴 계획이라 메뉴가 늘지 않는 쪽을 골랐다.",
+      "files": [
+        "tools.html",
+        "_data/tools.yml",
+        "_includes/home_nav.html",
+        "_layouts/page.html",
+        "assets/css/style.css"
+      ]
+    },
+    {
+      "id": "W-53",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "로드맵 도구를 역할별로 묶고 비슷한 도구 추가",
+      "summary": "도구를 27개 역할 묶음, 74개로 넓히고 묶음 안은 이름순으로 정렬했다",
+      "cause": "특정 도구 하나만 보이면 종속적으로 읽혀, 비슷한 도구도 함께 묶어 달라고 사용자가 요청",
+      "result": "1) 단계·심화마다 역할 묶음으로 표시 (예: 벡터 검색 = Milvus, pgvector, Qdrant)\n2) 묶음 안은 우열로 읽히지 않게 이름순\n3) 안내 문구: 대부분 묶음마다 하나씩만 골라도 충분하다\n4) 추가 아이콘은 `assets/img/icons/` 31개 파일, 약 40KB",
+      "tests": [
+        {
+          "cmd": "jekyll build",
+          "result": "성공",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 검사 (3개 언어 × 4개 폭 × 2개 테마)",
+          "result": "24개 조합 모두 가로 넘침 0, 아이콘 누락 0, 글자 잘림 0, 이름순 확인",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/home_roadmap.html",
+        "_includes/roadmap_icons.html",
+        "assets/css/style.css",
+        "assets/img/icons/"
+      ]
+    },
+    {
+      "id": "W-54",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "로드맵을 표로 변경",
+      "summary": "도구 묶음 상자를 역할·도구 두 열의 표로, 용어를 용어·뜻 표로 바꿨다",
+      "cause": "상자 27개의 크기가 제각각이라 훑어보기 어려웠고 사용자가 표를 제안",
+      "result": "1) 단계마다 제목 줄(주제, 끝났다는 기준) 아래 역할별 한 행\n2) 아이콘을 이름 옆에 작게 표시\n3) 심화와 용어도 같은 모양의 표\n4) 로드맵 구역 높이: 360px 폭 약 6,200 → 약 4,400px, 1440px 폭 3,075 → 3,517px (용어가 두 단에서 한 단이 됨)",
+      "tests": [
+        {
+          "cmd": "jekyll build",
+          "result": "성공",
+          "ok": true
+        },
+        {
+          "cmd": "Playwright 검사 (3개 언어 × 4개 폭 × 2개 테마)",
+          "result": "24개 조합 모두 가로 넘침 0, 아이콘 누락 0, 칸 잘림 0",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/home_roadmap.html",
+        "_includes/roadmap_icons.html",
+        "assets/css/style.css"
+      ]
+    },
+    {
+      "id": "W-55",
+      "date": "2026-12-29",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "로드맵을 독자용 가이드로 고치고 /roadmap/ 페이지로 나누기",
+      "summary": "틀린 도구·기준을 바로잡고, 메인에는 5단계 요약만 두고 전체는 세 언어의 /roadmap/ 페이지로 옮겼다",
+      "cause": "로드맵의 목적이 불특정 독자에게 주는 가이드인데, 종료된 도구와 역할에 맞지 않는 항목이 있었고 메인 길이의 절반 이상(PC 56%, 휴대폰 59%)을 차지했다",
+      "result": "1) 바로잡음: Gemini CLI → Antigravity CLI (개인용 2026-06-18 종료), 단위 테스트·로그 수집 묶음 추가, 5단계 기준을 확인할 수 있는 문장으로\n2) 뺌: GPU 제조사, 리눅스 배포판, 모델 줄의 Ollama, Nomad, CircleCI, Airflow\n3) 더함: OpenBao, OWASP LLM·Agentic Top 10, 용어 4개 (샌드박스, 에이전트 스킬, 구조화된 출력, LLM 심사)\n4) 화면: 메인은 5단계 요약과 링크, 전체는 /roadmap/, /en/roadmap/, /zh/roadmap/. 메인에서 차지하는 비율은 PC 21%, 휴대폰 23%",
+      "tests": [
+        {
+          "cmd": "로컬 Docker jekyll serve 재빌드",
+          "result": "성공. /, /roadmap/ 과 en·zh 6개 화면 200",
+          "ok": true
+        },
+        {
+          "cmd": "헤드리스 Chromium: 3개 언어 × 2개 화면 × 360·390·1280px × 두 테마 (36가지)",
+          "result": "가로 넘침 0, 아이콘 누락 0, 깨진 링크 0, 페이지 오류 0",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py <로드맵 파일 6개>",
+          "result": "통과 (exit 0)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/roadmap.html",
+        "_includes/home_roadmap.html",
+        "_includes/lang_pair.html",
+        "roadmap.html",
+        "en/roadmap.html",
+        "zh/roadmap.html",
+        "assets/css/style.css",
+        "assets/img/icons/antigravity.svg",
+        "assets/img/icons/openbao.svg",
+        "_data/langs.yml",
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "id": "W-56",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "도구를 PWA 로 설치해 쓰기",
+      "summary": "/tools/ 와 도구 페이지에 매니페스트와 서비스 워커를 붙였다.",
+      "cause": "도구를 앱처럼 설치해 쓰고, 나중에 스토어 앱의 내용물로도 쓸 수 있게 하기로 했다.",
+      "result": "- `/tools/` 를 휴대폰·PC 에 DevL Tools 앱으로 설치할 수 있다\n- 설치할 수 있는 브라우저에는 `앱으로 추가` 버튼, 아이폰·아이패드에는 방법 안내\n- 인터넷이 끊기면 저장해 둔 화면으로 열고, 연결되면 새 내용을 받는다\n- 오프라인 저장 대상은 `_data/tools.yml` 에서 자동으로 만든다\n- 앱 안에서 돌아갈 수 있게 계산기 위쪽에 Tools 링크 추가",
+      "tests": [
+        {
+          "cmd": "Chromium 설치 판정",
+          "result": "오류 없음, 설치 버튼 표시",
+          "ok": true
+        },
+        {
+          "cmd": "오프라인에서 /tools/ → /loan/ 이동 후 시세 입력",
+          "result": "열리고 다시 계산됨",
+          "ok": true
+        },
+        {
+          "cmd": "저장본을 옛 내용으로 바꾸고 온라인에서 열기",
+          "result": "새 내용이 보이고 저장본도 바뀜",
+          "ok": true
+        },
+        {
+          "cmd": "/archive, / 요청",
+          "result": "서비스 워커가 처리하지 않음",
+          "ok": true
+        },
+        {
+          "cmd": "360·390·1100px",
+          "result": "가로 넘침 0",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py (바꾼 파일)",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "manifest.webmanifest",
+        "sw.js",
+        "_includes/pwa.html",
+        "tools.html",
+        "loan/index.html",
+        "_layouts/page.html",
+        "_data/tools.yml",
+        "assets/css/style.css"
+      ]
+    },
+    {
+      "id": "W-57",
+      "date": "2026-12-29",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "로드맵에 묶음별 입문 추천과 메인 대표 로고 넣기",
+      "summary": "묶음 26곳에 '처음이라면' 추천과 이유를 세 언어로 적고, 메인 단계마다 대표 로고 4개와 남은 개수(+N)를 넣었다",
+      "cause": "독자용 가이드인데 하나만 고르라고만 하고 무엇을 고를지는 알려 주지 않았고, 메인 요약은 글자뿐이라 어떤 도구를 다루는지 보이지 않았다",
+      "result": "1) 추천: 도구가 둘 이상인 묶음 26곳. 24곳은 도구 하나와 이유, 코딩 에이전트와 모델은 특정 제품 대신 고르는 기준만 적음\n2) 메인: 단계마다 대표 로고 4개와 +N, 누르면 /roadmap/ 의 그 단계로 이동. N 은 데이터에서 자동 계산\n3) Grok: 모델에 추가. 코딩 에이전트의 Cursor 는 Grok Build (Cursor) 로 변경 (cursor.com 에 'Cursor is now Grok Build' 로 공지)\n4) AI 도구 등 20곳의 공식 사이트에서 이름이 바뀐 것이 더 없는지 확인",
+      "tests": [
+        {
+          "cmd": "로컬 Docker jekyll serve 재빌드",
+          "result": "성공",
+          "ok": true
+        },
+        {
+          "cmd": "헤드리스 Chromium: 3개 언어 × 2개 화면 × 360·390·1280px × 두 테마 (36가지)",
+          "result": "가로 넘침·아이콘 누락·깨진 링크·페이지 오류 0, 메인의 로고 + N = 단계별 도구 수 (17·8·13·15·9)",
+          "ok": true
+        },
+        {
+          "cmd": "roadmap.yml 검사 스크립트",
+          "result": "추천·대표 로고 이름이 모두 해당 묶음·단계 안에 있음, 세 언어 문구 빠짐 없음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py <로드맵 파일과 style.css>",
+          "result": "통과 (exit 0)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/roadmap_icon.html",
+        "_includes/roadmap_icons.html",
+        "_includes/home_roadmap.html",
+        "assets/css/style.css",
+        "assets/img/icons/grok.svg"
+      ]
+    },
+    {
+      "id": "W-58",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "도구 전용 레이아웃",
+      "summary": "도구 페이지의 공통 코드를 레이아웃 하나로 모으고 계산기를 옮겼다.",
+      "cause": "도구 페이지마다 검색 태그, 통계, 광고, PWA 코드를 따로 넣어야 해서 빠뜨리기 쉬웠다.",
+      "result": "- 도구 전용 레이아웃 `_layouts/tool.html` 추가. 새 도구는 `layout: tool` 과 본문만 쓴다\n- `/loan/` 을 이 레이아웃으로 옮김. 화면과 계산은 그대로\n- 만드는 법은 `_layouts/tool.html` 맨 위 주석에 적음",
+      "tests": [
+        {
+          "cmd": "옮기기 전후 화면 비교 (360·768·1100·1440px, 밝게·어둡게, 입력 전후 16장)",
+          "result": "모두 픽셀까지 같음",
+          "ok": true
+        },
+        {
+          "cmd": "옮기기 전후 검색·공유·통계·광고 태그 비교",
+          "result": "같음",
+          "ok": true
+        },
+        {
+          "cmd": "오프라인 검사",
+          "result": "/tools/, /loan/ 열리고 계산됨",
+          "ok": true
+        },
+        {
+          "cmd": "저장소 밖 복사본에서 layout: tool 샘플 빌드",
+          "result": "통계·광고·PWA·검색 태그가 자동으로 들어감",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_layouts/tool.html",
+        "loan/index.html",
+        "_data/tools.yml"
+      ]
+    },
+    {
+      "id": "W-59",
+      "date": "2026-12-29",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "로드맵 재검토 반영: 틀린 안내 수정과 단계별 만들어 볼 것 추가",
+      "summary": "틀리거나 낡은 안내를 세 언어로 고치고, 메모 서비스 하나를 5단계까지 키우는 흐름을 넣었다",
+      "cause": "사용자가 로드맵이 유효하고 유용한지, 낡지 않았는지 재검토를 요청했다. 공식 문서와 대조하니 그대로 따라 하면 안 되는 안내가 있었다",
+      "result": "1) Trivy: 버전 고정 → 커밋 SHA·digest 고정 (2026-03 공격에서 기존 버전 태그가 바뀌었다)\n2) K3s: 리눅스는 바로 설치, 맥·윈도우는 k3d 로 Docker 위에\n3) LlamaIndex → Vercel AI SDK (회사 중심이 LlamaParse 로 이동, TypeScript 판 지원 종료)\n4) 로그 수집 → 로그 저장·검색, 수집은 Grafana Alloy 같은 수집기가 맡는다고 적음\n5) 보안은 3단계부터 → 2단계부터\n6) '묶음마다 하나면 충분' 문구는 사용자 결정으로 뺌\n7) 단계마다 만들어 볼 것 한 줄 추가 (전체 화면에만)\n8) 3단계를 API → 평가 세트 → RAG → 에이전트 순서로, 도구 묶음도 같은 순서로\n9) 메인 보안 로고를 추천과 맞춤 (Bitwarden, OpenBao)",
+      "source": [
+        "Trivy 공지 GHSA-69fq-xp46-6x23",
+        "K3s 문서 installation/requirements, k3d.io",
+        "run-llama/llama_index README, LlamaIndexTS README",
+        "Grafana Loki 문서 overview"
+      ],
+      "tests": [
+        {
+          "cmd": "로컬 Docker jekyll serve 재빌드",
+          "result": "성공",
+          "ok": true
+        },
+        {
+          "cmd": "roadmap.yml 검사 스크립트",
+          "result": "도구 73개, 추천·대표 로고·이름순·세 언어 빠짐 문제 0",
+          "ok": true
+        },
+        {
+          "cmd": "헤드리스 Chromium: 3개 언어 × 2개 화면 × 360·390·1280px × 두 테마 (36가지)",
+          "result": "가로 넘침·아이콘 누락·페이지 오류·옛 문구 0. devicon 파일은 검사용 브라우저가 CDN 인증서를 믿지 않아 curl 로 받아 넣음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py _data/roadmap.yml _includes/roadmap.html",
+          "result": "통과 (exit 0)",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/roadmap.html",
+        "assets/img/icons/vercel.svg"
+      ]
     }
   ]
 }

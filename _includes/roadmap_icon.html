@@ -1,0 +1,7 @@
+{%- comment %} 로드맵 도구 로고 하나. include.icon = _data/roadmap.yml 의 icons 항목 {% endcomment %}
+{%- if include.icon.svg -%}
+{%- assign src = "/assets/img/icons/" | append: include.icon.svg | append: ".svg" | prepend: site.baseurl -%}
+<span class="roadmap-svg" style="-webkit-mask-image:url({{ src }});mask-image:url({{ src }})" aria-hidden="true"></span>
+{%- else -%}
+<i class="devicon-{{ include.icon.devicon }}" aria-hidden="true"></i>
+{%- endif -%}

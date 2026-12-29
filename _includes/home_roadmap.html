@@ -1,0 +1,29 @@
+{%- comment %} 메인의 로드맵 요약. 도구·용어는 /roadmap/ (_includes/roadmap.html). 내용은 _data/roadmap.yml {% endcomment %}
+{%- assign r = site.data.roadmap %}
+  <section id="roadmap" aria-labelledby="roadmap-title">
+    <div class="home-head">
+      <h2 id="roadmap-title">{{ r.title[lang] }}</h2>
+      <a href="{{ t.prefix }}/roadmap/">{{ r.more[lang] }}</a>
+    </div>
+    <p class="home-note roadmap-note">{{ r.intro[lang] }}</p>
+    <ol class="roadmap-steps">
+      {%- for s in r.stages %}
+      {%- assign rest = 0 | minus: s.logos.size %}
+      {%- for g in s.groups %}{% assign rest = rest | plus: g.icons.size %}{% endfor %}
+      {%- capture logo_names %}{{ s.logos | join: ", " }} +{{ rest }}{% endcapture %}
+      <li>
+        <h3><a href="{{ t.prefix }}/roadmap/#stage-{{ forloop.index }}">{{ forloop.index }}. {{ s.name[lang] }}</a></h3>
+        <div>
+          <p>{{ s.topics[lang] }}</p>
+          <p><strong>{{ r.done_label[lang] }}</strong> {{ s.done[lang] }}</p>
+        </div>
+        <a class="roadmap-logos" href="{{ t.prefix }}/roadmap/#stage-{{ forloop.index }}" aria-label="{{ logo_names }}" title="{{ logo_names }}">
+          {%- for name in s.logos %}{% for g in s.groups %}{% for icon in g.icons %}{% if icon.name == name %}
+          {% include roadmap_icon.html icon=icon %}
+          {%- endif %}{% endfor %}{% endfor %}{% endfor %}
+          <span class="roadmap-more">+{{ rest }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>

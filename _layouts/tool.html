@@ -1,0 +1,55 @@
+{%- comment %}
+  도구 페이지 틀 (loan/index.html 참고). 검색 태그, 통계, 광고, PWA, 테마, 위쪽 링크, 바닥글을 모두 넣는다.
+  새 도구: front matter 에 layout: tool, title, description, image, (선택) alt_name 을 쓰고, 본문에 아래를 쓴다.
+    <style>그 도구만 쓰는 CSS</style>
+    <div class="title"><div class="intro"><h1>이름</h1><p>한 줄 소개</p></div></div>
+    <main><section class="card">...</section></main>
+    <script>...</script>
+  그리고 _data/tools.yml 에 항목을 더하면 /tools/ 목록과 오프라인 저장에 들어간다.
+{% endcomment -%}
+<!DOCTYPE html>
+{% include lang_pair.html %}{% assign lang = "ko" %}{% assign ui = site.data.ui.ko %}{% assign lang_info = site.data.langs | where: "key", lang | first %}<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% include seo.html %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":{{ page.title | jsonify }},{% if page.alt_name %}"alternateName":{{ page.alt_name | jsonify }},{% endif %}"description":{{ page.description | jsonify }},"url":{{ seo_url | jsonify }},"image":{{ seo_image | jsonify }},"applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":{{ site.author | jsonify }}}}
+</script>
+{% include analytics.html %}
+{% include adsense.html %}
+{% include theme_init.html %}
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
+{% include pwa.html %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#14161a);--panel:light-dark(#fff,#1e2126);--field:light-dark(#fff,#14161a);--ink:light-dark(#15181c,#f1f3f5);--sub:light-dark(#4a5058,#c0c5cc);--line:light-dark(#cdd2d8,#3d434b);--edge:light-dark(#868d96,#7a828c);--loan:light-dark(#1d5fc4,#4c8bf0);--on:light-dark(#1d5fc4,#2a66c8);--ok:light-dark(#1a56b4,#8fbcff);--hot:light-dark(#e8590c,#f0763a);--hotink:light-dark(#b03a00,#ffa07a);--tip:light-dark(#fff,#2d323a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+/* 여백은 8·16·24·32, 배경은 바탕(bg) > 카드(panel) > 안쪽 상자(bg) 세 층만 쓴다 */
+.head,.title,main,footer{width:min(1240px,100% - 32px);margin-inline:auto}
+.head{padding-top:24px}.title{margin-bottom:24px}.title h1{margin:0}.intro{flex:1 1 380px}.intro p{margin:8px 0 0;color:var(--sub)}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.card>:last-child{margin-bottom:0}
+footer{padding:24px 0;font-size:14px;color:var(--sub)}
+.top{margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:0 14px;border-color:var(--line);border-radius:999px}
+.theme-toggle [data-icon]{display:none}
+[data-theme-choice=system] [data-icon=system],[data-theme-choice=light] [data-icon=light],[data-theme-choice=dark] [data-icon=dark]{display:inline}
+.links{display:flex;gap:20px}.home{display:inline-flex;align-items:center;min-height:44px;color:var(--sub);text-decoration:none}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin-top:0;margin-bottom:24px;font-weight:600}
+h2{font-size:22px;line-height:1.25;margin-top:0;margin-bottom:16px;font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+button{font-family:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+.title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:680px){.head,.title,main,footer{width:calc(100% - 24px)}.card{padding:20px 16px}}
+</style></head><body>
+<header class="head">
+<div class="top"><nav class="links"><a class="home" href="/">DevL</a><a class="home" href="/tools/">Tools</a></nav>{% include theme_toggle.html %}</div>
+</header>
+{{ content }}
+<footer>&copy; {{ site.time | date: "%Y" }} Joel.W</footer>
+</body></html>
