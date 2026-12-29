@@ -4,8 +4,7 @@
   <button type="button" class="home-nav-button" aria-label="{{ t.menu }}" aria-expanded="false" aria-controls="home-nav-links"><span></span></button>
   <div class="home-nav-links" id="home-nav-links">
     <a href="#main" aria-current="true">Main</a>
-    <a href="#projects">Project</a>
-    {%- comment %} 다른 페이지로 가는 메뉴는 nav-page: 앞에 구분선, 이름 뒤에 화살표. 도구는 한국어만 있다 {% endcomment %}
+    {%- comment %} 다른 페이지로 가는 메뉴는 nav-page: 앞에 구분선. 도구는 한국어만 있다 {% endcomment %}
     <a class="nav-page" href="{{ t.prefix }}/roadmap/">Roadmap</a>
     {%- if lang == "ko" %}
     <a class="nav-page" href="/tools/">Tools</a>

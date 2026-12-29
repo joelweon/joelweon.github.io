@@ -172,8 +172,7 @@ html:has(.home) { scroll-behavior: smooth; }
 .home-nav a:hover { text-decoration: none; }
 .home-nav a[aria-current] { color: #ef4035; background: #fff; }
 .home-nav-button { display: none; }
-/* 같은 화면 안 이동(Main 등)과 다른 페이지로 가는 메뉴(nav-page)를 구분선과 화살표로 나눈다 */
-.home-nav .nav-page::after { content: "\2192"; content: "\2192" / ""; margin-left: .35rem; opacity: .75; }
+/* 같은 화면 안 이동(Main 등)과 다른 페이지로 가는 메뉴(nav-page)를 구분선으로 나눈다 */
 .home-nav a:not(.nav-page) + .nav-page { position: relative; }
 .home-nav a:not(.nav-page) + .nav-page::before { content: ""; position: absolute; left: -.625rem; top: 25%; bottom: 25%; border-left: 1px solid rgba(255, 255, 255, .5); }
 
@@ -214,7 +213,6 @@ html:has(.home) { scroll-behavior: smooth; }
     border-right: 4px solid #fff; border-bottom: 4px solid #fff; opacity: .6; transform: rotate(45deg);
 }
 @media (min-width: 768px) {
-    .home-nav .nav-page + .nav-page, .home-nav .nav-page + .lang-menu { margin-left: -1rem; } /* 화살표가 사이를 나눠 주므로 좁게 */
     .home-title h1 { font-size: 100px; }
     .home-title p { font-size: 40px; }
     .theme-base-08 .home-icons a { width: 59px; height: 59px; font-size: 35px; }

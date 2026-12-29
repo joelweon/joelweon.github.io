@@ -104,6 +104,14 @@ stages:
           - { name: Gemini, svg: "googlegemini", url: "https://ai.google.dev/gemini-api/docs" }
           - { name: Grok, svg: "grok", url: "https://docs.grok.com/" }
           - { name: OpenAI, svg: "openai", url: "https://developers.openai.com/api/docs" }
+      - role: { ko: "공개 모델", en: "Open models", zh: "开放模型" }
+        pick: "Gemma"
+        why: { ko: "작은 모델은 노트북에서도 돌아가고, 입력한 내용이 밖으로 나가지 않습니다. 메모리가 넉넉하면 Qwen도 돌려 보세요. DeepSeek와 Kimi의 최신 모델은 서버급 크기라 보통 API로 씁니다. 이때는 입력한 내용이 제공 회사로 가니 민감한 정보는 넣지 마세요.", en: "The small models run on a laptop, and what you type stays there. If you have plenty of memory, try Qwen too. The latest DeepSeek and Kimi models are server-sized, so most people use them through an API. What you send then goes to the provider, so leave out anything sensitive.", zh: "小模型在笔记本上就能运行，输入的内容不会外传。内存充足的话，也可以试试 Qwen。DeepSeek 和 Kimi 的最新模型是服务器级大小，一般通过 API 使用。这时输入的内容会发送给提供方，请不要填入敏感信息。" }
+        icons:
+          - { name: DeepSeek, svg: "deepseek", url: "https://huggingface.co/deepseek-ai" }
+          - { name: Gemma, svg: "gemma", url: "https://gemma.ai/" }
+          - { name: Kimi, svg: "kimi", url: "https://huggingface.co/moonshotai" }
+          - { name: Qwen, svg: "qwen", url: "https://huggingface.co/Qwen" }
       - role: { ko: "평가와 추적", en: "Evals and tracing", zh: "评估与追踪" }
         pick: "Langfuse"
         why: { ko: "오픈소스라 직접 띄울 수 있고, 추적과 평가를 한곳에서 봅니다.", en: "It is open source, so you can host it yourself, and it keeps traces and evals in one place.", zh: "开源，可以自行部署，追踪和评估都在一处查看。" }
