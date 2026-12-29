@@ -2558,6 +2558,59 @@
       "issues": [
         "남은 금액보다 큰 단위를 빼면 0원이 됨 (EL-43)"
       ]
+    },
+    {
+      "id": "W-62",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "설정",
+      "status": "완료",
+      "title": "안 쓰는 예전 테마 파일과 CSS 정리",
+      "summary": "예전 테마 파일 16개와 글 화면에서 쓰지 않는 CSS 를 지우고 README 를 다시 썼다",
+      "cause": "예전 테마(Particle·Lanyon)에서 남은 파일이 있었고, 없는 사이드바·페이지 번호·편집기용 CSS 를 방문자가 글마다 내려받고 있었다. EL-6 에서 남겨 둔 src/ 는 사용자가 지우기로 정했다",
+      "result": "1) src/, .idea/, ori_README.md, ref.md, main.jpg, particle.jpg, _posts/README.md 삭제\n2) 글 화면 CSS 29.9KB → 9.2KB, 전체가 주석이던 syntax.css 삭제\n3) sw.js 의 오프라인 저장 목록에서 syntax.css 를 뺌. 남겨 두면 도구 앱 설치가 통째로 실패한다\n4) README.md 를 지금 블로그 설명으로 다시 씀, .gitignore 에 /.idea/ 추가\n5) 안 쓰는 로드맵 아이콘 3개와 글 5개의 comments: 삭제",
+      "tests": [
+        {
+          "cmd": "Docker jekyll build 전후 비교",
+          "result": "지운 CSS·아이콘 4개만 빠짐, 본문 차이 0, 깨진 내부 링크 0",
+          "ok": true
+        },
+        {
+          "cmd": "지운 CSS 선택자 171개를 빌드된 539쪽에서 검사",
+          "result": "걸리는 것은 strong 하나(style.css 가 원래 덮음), 남은 규칙은 순서까지 같음",
+          "ok": true
+        },
+        {
+          "cmd": "헤드리스 크롬으로 전후 계산된 스타일 비교 (1280px 어두운, 390px 밝은 테마)",
+          "result": ".wrap 의 쓰지 않는 transition 만 다름",
+          "ok": true
+        },
+        {
+          "cmd": "서버를 끈 뒤 /tools/, /loan/ 열기",
+          "result": "저장된 화면이 정상으로 열림",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py README.md _posts/(고친 글 5개)",
+          "result": "차단 0건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "README.md",
+        ".gitignore",
+        "_config.yml",
+        "_layouts/page.html",
+        "sw.js",
+        "assets/css/lanyon.css",
+        "assets/css/poole.css",
+        "assets/css/syntax2.css",
+        "assets/css/style.css",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ],
+      "issues": [
+        "threejs-keyframes/src 의 menu.js 와 embed.js 가 많이 겹쳐, 데모를 추가할 때 두 곳을 고쳐야 한다"
+      ]
     }
   ]
 }

@@ -12,7 +12,6 @@ const FILES = [
   '/assets/img/apple-touch-icon.png',
   '/assets/img/pwa-192.png',
   '/assets/css/poole.css',
-  '/assets/css/syntax.css',
   '/assets/css/syntax2.css',
   '/assets/css/lanyon.css',
   '/assets/css/style.css',

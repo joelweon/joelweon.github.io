@@ -1803,6 +1803,119 @@
       "reporter": "claude",
       "created": "2026-12-29T08:37:25.888Z",
       "updated": "2026-12-29T08:37:25.888Z"
+    },
+    {
+      "key": "EL-44",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "완료",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E1",
+      "assignee": "claude",
+      "title": "안 쓰는 예전 테마 파일과 CSS 정리",
+      "desc": "예전 테마에서 남은 파일과, 모든 글에서 내려받지만 쓰이지 않는 CSS 를 지운다.\n\n**왜**\n- `src/`·`ori_README.md` 등은 지금 블로그가 쓰지 않는다. EL-6 에서 원본 자료로 남겼고, 지우기로 정했다\n- `.idea/` 는 개인 IDE 작업 상태인데 공개 저장소에 올라가 있다\n- 방문자가 글을 열 때마다 없는 사이드바·페이지 번호·편집기용 CSS 까지 받는다\n\n**하는 것**\n- 예전 테마 파일 16개 삭제, `.idea/` 를 `.gitignore` 에 추가\n- `README.md` 를 지금 블로그에 맞게 다시 쓰기\n- 안 쓰는 CSS 규칙, 로드맵 아이콘 3개, 글 5개의 `comments:` 삭제\n\n**범위 밖**\n- `threejs-keyframes/src/menu.js` 와 `embed.js` 의 겹치는 코드",
+      "labels": [
+        "cleanup"
+      ],
+      "criteria": [
+        "Jekyll 빌드가 성공하고, 고치기 전과 비교해 발행 페이지가 빠지지 않는다",
+        "CSS 를 고친 전후로 모든 종류의 화면에서 두 테마의 계산된 스타일이 같다",
+        "지운 파일을 가리키는 참조가 저장소에 없다",
+        "발행된 페이지에 깨진 내부 링크·이미지가 새로 생기지 않는다"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-29T08:57:21.179Z",
+      "updated": "2026-12-29T09:07:00.995Z",
+      "comments": [
+        {
+          "id": "my8hfm2ya4bd",
+          "author": "claude",
+          "body": "원인: 예전 테마에서 남은 파일과, 글을 열 때마다 내려받지만 쓰지 않는 CSS 가 남아 있었다\n\n결과\n- 예전 테마 파일 16개 삭제: `src/`, `.idea/`, `ori_README.md`, `ref.md`, 그림 2개, 빈 `_posts/README.md`\n- 글 화면 CSS 를 29.9KB 에서 9.2KB 로 줄이고 전체가 주석이던 `syntax.css` 삭제\n- `README.md` 를 지금 블로그 설명으로 다시 씀, `.gitignore` 에 `/.idea/` 추가\n- 도구 앱의 오프라인 저장 목록 `sw.js` 에서도 `syntax.css` 를 뺌\n- 안 쓰는 로드맵 아이콘 3개, 글 5개의 `comments:` 삭제\n\n효과\n- 방문자가 글을 열 때 받는 CSS 가 압축 전 약 21KB, 요청 1개 줄어든다\n- 저장소 첫 화면(README)이 지금 블로그를 설명한다\n\n테스트\n- Docker `jekyll build` 전후 비교 → 지운 CSS·아이콘 4개만 빠짐, 본문 차이 0\n- 깨진 내부 링크·이미지 → 0건\n- 지운 선택자 171개를 539쪽에서 검사 → 걸리는 것은 `strong` 하나, `style.css` 가 원래 덮던 규칙\n- 헤드리스 크롬으로 두 테마·두 너비 비교 → `.wrap` 의 쓰지 않는 transition 만 다름\n- 서버를 끈 뒤 `/tools/`, `/loan/` 열기 → 정상\n- `check-sensitive.py` → 차단 0건\n\n남은 일\n- 커밋·push (사용자)\n- `menu.js` 와 `embed.js` 의 겹치는 코드는 데모를 추가할 때 정리",
+          "created": "2026-12-29T09:07:00.874Z"
+        }
+      ],
+      "worklog": [
+        "W-62"
+      ]
+    },
+    {
+      "key": "EL-45",
+      "type": "작업",
+      "sprint": "S1",
+      "status": "할 일",
+      "priority": "보통",
+      "points": 2,
+      "epic": "E2",
+      "assignee": "me",
+      "title": "인프런 파트너스 가입하고 로드맵 강의 링크 만들기",
+      "desc": "로드맵 단계에 맞는 인프런 강의를 골라 두었다. 파트너스에 가입하고 강의마다 내 링크를 만들어야 로드맵에 넣을 수 있다.\n\n**왜**\n- 파트너 링크는 로그인한 뒤 강의 페이지의 `공유하고 수익받기` 버튼으로만 나온다\n- 정책 본문은 자동으로 읽히지 않아 (403) 직접 확인이 필요하다\n\n**강의 표** (2026-12-29 기준, 가격은 정가)\n- 넣을 강의만 맨 오른쪽 `내 링크` 칸에 링크를 붙여 넣는다. 비워 둔 강의는 로드맵에 넣지 않는다\n- 굵은 글씨는 먼저 권하는 강의다\n\n| 단계 | 배우는 것 | 강의 | 별점 (후기) | 정가 | 내 링크 |\n|---|---|---|---|---|---|\n| 1 기본기 | Python | **[프로그래밍 시작하기: 파이썬 입문](https://www.inflearn.com/course/프로그래밍-파이썬-입문-인프런-오리지널)** | 4.8 (1,451) | 33,000원 |  |\n| 1 기본기 | HTTP·인증 | **[모든 개발자를 위한 HTTP 웹 기본 지식](https://www.inflearn.com/course/http-웹-네트워크)** | 5.0 (4,110) | 44,000원 |  |\n| 1 기본기 | 느린 쿼리 (MySQL) | **[MySQL 성능 최적화 (SQL 튜닝편)](https://www.inflearn.com/course/비전공자-mysql-성능최정확-sql튜닝)** | 5.0 (157) | 88,000원 |  |\n| 1 기본기 | PostgreSQL·pgvector | [실리콘 밸리 AI 개발자의 PostgreSQL](https://www.inflearn.com/course/postgresql-from-a-si) | 4.5 (21) | 152,900원 |  |\n| 1 기본기 | 운영체제 | [혼자 공부하는 컴퓨터구조 + 운영체제](https://www.inflearn.com/course/혼자-공부하는-컴퓨터구조-운영체제) | 4.9 (472) | 무료 |  |\n| 1 기본기 | TypeScript | [한 입 크기로 잘라먹는 타입스크립트](https://www.inflearn.com/course/한입-크기-타입스크립트) | 5.0 (807) | 48,400원 |  |\n| 2 AI와 개발 | Git | **[제대로 파는 Git & GitHub](https://www.inflearn.com/course/제대로-파는-깃)** | 4.9 (648) | 44,000원 |  |\n| 2 AI와 개발 | 스펙 작성·검증 | **[AI 체계적으로 일 시키기 (SDD)](https://www.inflearn.com/course/claude-code-developm)** | 4.7 (90) | 39,600원 |  |\n| 2 AI와 개발 | Claude Code·Codex | [한 입 크기로 잘라먹는 바이브코딩](https://www.inflearn.com/course/bite-sized-vibe-codi) | 4.9 (259) | 99,000원 |  |\n| 2 AI와 개발 | Claude Code | [혼자 공부하는 바이브 코딩 with 클로드 코드](https://www.inflearn.com/course/바이브-코딩-입문-강의-혼자-공부하는) | 4.9 (964) | 무료 |  |\n| 3 LLM 앱 | LangChain | **[입문자를 위한 LangChain 기초](https://www.inflearn.com/course/입문자를위한-랭체인-기초)** | 4.8 (519) | 무료 |  |\n| 3 LLM 앱 | RAG | **[RAG를 활용한 LLM Application 개발](https://www.inflearn.com/course/rag-llm-application개발-langchain)** | 4.9 (656) | 66,000원 |  |\n| 3 LLM 앱 | 평가 | [LLM 평가 하네스 엔지니어링](https://www.inflearn.com/course/is-your-llm-safe-llm) | 4.9 (18) | 108,900원 |  |\n| 3 LLM 앱 | 공개 모델·Ollama | [Local LLM 완전 정복](https://www.inflearn.com/course/mastering-local-llm) | 4.8 (56) | 77,000원 |  |\n| 4 배포·운영 | AWS | **[비전공자도 이해할 수 있는 AWS 입문/실전](https://www.inflearn.com/course/비전공자-이해할수있는-aws-입문실전)** | 4.9 (414) | 77,000원 |  |\n| 4 배포·운영 | Docker | **[비전공자도 이해할 수 있는 Docker 입문/실전](https://www.inflearn.com/course/비전공자-docker-입문-실전)** | 4.9 (716) | 88,000원 |  |\n| 4 배포·운영 | GitHub Actions | **[비전공자도 이해할 수 있는 CI/CD 입문·실전](https://www.inflearn.com/course/비전공자-ci-cd-입문-실전)** | 4.9 (165) | 77,000원 |  |\n| 4 배포·운영 | Kubernetes | [대세는 쿠버네티스 (초급~중급편)](https://www.inflearn.com/course/쿠버네티스-기초) | 4.9 (647) | 44,000원 |  |\n| 4 배포·운영 | Prometheus·Grafana·Loki | **[쿠버네티스 어나더 클래스 Sprint4](https://www.inflearn.com/course/쿠버네티스-어나더-클래스-해수편-sprint4)** | 4.9 (65) | 64,900원 |  |\n| 5 보안 | 웹 보안 | **[웹 해킹 & 시큐어 코딩](https://www.inflearn.com/course/웹해킹-보안-시큐어코딩)** | 4.8 (305) | 55,000원 |  |\n| 5 보안 | Trivy | **[도커 마스터즈 (CI/CD, DevSecOps)](https://www.inflearn.com/course/도커-마스터즈-cicd-devseco)** | 4.9 (29) | 99,000원 |  |\n| 심화 | LangGraph | **[LangGraph를 활용한 AI Agent 개발](https://www.inflearn.com/course/랭그래프-활용한-llm에이전트-개발)** | 4.9 (285) | 69,300원 |  |\n| 심화 | n8n | [n8n 완벽 가이드](https://www.inflearn.com/course/ai-자동화-n8n) | 4.8 (309) | 68,200원 |  |\n| 심화 | Argo CD | **[쿠버네티스 어나더 클래스 Sprint 1, 2](https://www.inflearn.com/course/쿠버네티스-어나더-클래스-지상편-sprint1)** | 4.9 (815) | 82,500원 |  |\n| 심화 | Terraform | [실리콘밸리 엔지니어와 함께하는 테라폼](https://www.inflearn.com/course/실리콘밸리-엔지니어-테라폼) | 4.8 (48) | 44,000원 |  |\n| 심화 | vLLM | **[LLM 아키텍처 이해와 GPU 활용전략](https://www.inflearn.com/course/understanding-llm-ar)** | 5.0 (37) | 143,000원 |  |\n\n**맞는 강의를 못 찾은 도구**\n- Langfuse, Vercel AI SDK, OpenBao·Vault, Temporal\n- pytest, 프롬프트 인젝션은 강의가 있지만 후기가 0~2개다",
+      "labels": [
+        "content"
+      ],
+      "criteria": [
+        "파트너스 가이드의 표시 문구와 금지 행위를 확인했다",
+        "로드맵에 넣을 강의와 파트너 링크 목록이 있다"
+      ],
+      "guide": {
+        "order": 2,
+        "time": "30분",
+        "why": "파트너 링크는 계정 주인만 만들 수 있고, 링크가 있어야 로드맵에 넣을 수 있다.",
+        "steps": [
+          {
+            "text": "파트너스 가이드·운영 정책·이용약관을 읽고 확인한다: 대가성 표시 문구, 금지 행위, 구매 인정 기간, 최소 정산액과 세금, 강의 썸네일 사용 가능 여부",
+            "link": {
+              "href": "https://www.inflearn.com/policy/partners-guide",
+              "label": "파트너스 가이드 열기"
+            }
+          },
+          {
+            "text": "인프런에 로그인하고 파트너스에 가입한다",
+            "link": {
+              "href": "https://www.inflearn.com/partners/new",
+              "label": "파트너스 가입 열기"
+            }
+          },
+          {
+            "text": "이슈 설명의 강의 표에서 넣을 강의를 고른다. 단계마다 1~2개를 권한다"
+          },
+          {
+            "text": "고른 강의 페이지에서 `공유하고 수익받기`를 눌러 링크를 복사하고, 설명을 수정해 그 줄의 마지막 `내 링크` 칸에 붙여 넣는다"
+          },
+          {
+            "text": "Claude 에게 \"EL-45 끝났어\"라고 알리고, 1단계에서 확인한 표시 문구를 함께 적는다"
+          }
+        ]
+      },
+      "reporter": "claude",
+      "created": "2026-12-29T09:00:47.743Z",
+      "updated": "2026-12-29T09:05:50.593Z"
+    },
+    {
+      "key": "EL-46",
+      "type": "스토리",
+      "sprint": null,
+      "status": "백로그",
+      "priority": "보통",
+      "points": 3,
+      "epic": "E2",
+      "assignee": "claude",
+      "title": "로드맵에 인프런 강의 추천 넣기",
+      "desc": "로드맵 단계마다 이어서 들을 강의를 보여 주고, 제휴 링크라는 것을 먼저 알린다.\n\n**왜**\n- 지금 로드맵에는 도구와 공식 사이트만 있어, 처음 배우는 사람이 무엇으로 시작할지 정하기 어렵다\n\n**하는 것**\n- `_data/roadmap.yml` 단계에 강의 목록을 넣고 `_includes/roadmap.html` 에서 보여 준다\n- 강의가 한국어라 한국어 `/roadmap/` 에만 보인다\n- 제휴 표시는 페이지 첫 부분에 \"수수료를 받습니다\"처럼 단정하는 문장으로 쓴다\n- 고른 기준(후기와 커리큘럼, 직접 들은 강의가 아님)을 적고, 링크에 `rel=\"sponsored\"` 를 붙인다\n\n**범위 밖**\n- 강의 썸네일 (사용 가능 여부 확인 전)",
+      "labels": [
+        "content"
+      ],
+      "criteria": [
+        "한국어 /roadmap/ 에 강의 링크와 제휴 표시가 보이고, en·zh 에는 없다",
+        "제휴 표시가 첫 강의 링크보다 위에 있다",
+        "폭 360·1280px, 두 테마에서 가로 넘침이 없다"
+      ],
+      "blockedBy": [
+        "EL-45"
+      ],
+      "reporter": "claude",
+      "created": "2026-12-29T09:00:47.901Z",
+      "updated": "2026-12-29T09:00:47.901Z"
     }
   ]
 }

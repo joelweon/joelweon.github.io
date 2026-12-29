@@ -84,7 +84,4 @@ flowchart LR
 - 갤러리 개발: `cd threejs-keyframes && pnpm dev` (http://localhost:5173), 배포본 확인 `pnpm build && pnpm preview`
 - 블로그 전체 로컬 실행: Docker `jekyll/jekyll:pages` 이미지로 `jekyll serve` (http://localhost:4000, 명령은 `CLAUDE.md` 로컬 실행). Studio 버튼은 `.dev-studio/ext/blog-serve.js` 가 `.dev-studio/blog-serve.sh` 를 부른다
 
-## 확인 필요
-- `src/`(예전 gulp 의 원본 scss·js·이미지)는 쓰이지 않음. 지울지 정하지 않음
-
 ## 메모

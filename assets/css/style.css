@@ -11,7 +11,7 @@
     color-scheme: light;
 }
 body { color: var(--text); background-color: var(--bg); }
-strong { color: var(--strong) !important; } /* syntax2.css 의 흰색 고정을 덮는다 */
+strong { color: var(--strong) !important; } /* 링크 안의 굵은 글씨도 같은 색으로 */
 h1, h2, h3, h4, h5, h6,
 .theme-base-08 .post-title,
 .page-title { color: var(--text); }
