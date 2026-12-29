@@ -1,12 +1,18 @@
 ---
 layout: null
-title: 주담대 한도·DSR 계산기
-description: 공시가격이나 시세로 감정가, LTV 대출금, 부족 금액을 구하고 30년·40년 만기별 월 납입금과 스트레스 DSR 40%·50%에 필요한 연봉을 계산합니다.
+title: 주택담보대출 한도 계산기 - LTV·DSR·월 납입금
+description: 주택담보대출(주담대)을 얼마나 받을 수 있는지 시세나 공시가격으로 계산합니다. LTV 대출금, 부족 금액, 30년·40년 만기별 월 납입금과 스트레스 DSR 40%·50%에 필요한 연봉을 보여 줍니다.
+image: /assets/img/og-loan.png
 ---
 <!DOCTYPE html>
 {% include lang_pair.html %}{% assign lang = "ko" %}{% assign ui = site.data.ui.ko %}{% assign lang_info = site.data.langs | where: "key", lang | first %}<html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {% include seo.html %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":{{ page.title | jsonify }},"alternateName":"주담대 한도·DSR 계산기","description":{{ page.description | jsonify }},"url":{{ seo_url | jsonify }},"image":{{ seo_image | jsonify }},"applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":{{ site.author | jsonify }}}}
+</script>
+{% include analytics.html %}
+{% include adsense.html %}
 {% include theme_init.html %}
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
@@ -18,7 +24,7 @@ description: 공시가격이나 시세로 감정가, LTV 대출금, 부족 금�
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 /* 여백은 8·16·24·32, 배경은 바탕(bg) > 카드(panel) > 안쪽 상자(bg) 세 층만 쓴다 */
 .head,main,footer{width:min(1240px,100% - 32px);margin-inline:auto}
-.head{padding:24px 0}.head h1{margin:0}
+.head{padding:24px 0}.head h1{margin:0}.intro{flex:1 1 380px}.intro p{margin:8px 0 0;color:var(--sub)}
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .card{padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .card>:last-child{margin-bottom:0}
@@ -110,7 +116,8 @@ thead :is(.c3,.c4,.c5,.c6){grid-row:2}
 </style></head><body>
 <header class="head">
 <div class="top"><a class="home" href="/">DevL</a>{% include theme_toggle.html %}</div>
-<div class="title"><h1>주담대 한도·DSR 계산기</h1>
+<div class="title"><div class="intro"><h1>주택담보대출 한도·DSR 계산기</h1>
+<p>집값과 연봉을 넣으면 주담대로 빌릴 수 있는 금액, 직접 마련할 돈, 월 납입금을 바로 계산합니다.</p></div>
 <div class="acts"><span id="msg" role="status"></span><button id="forget" type="button" hidden>저장 지우기</button><button id="copy" type="button">결과 복사</button><button id="save" type="button">브라우저에 저장</button><button id="reset" type="button">처음 값으로</button><button id="clear" type="button">금액 비우기</button></div></div>
 </header>
 <main>
@@ -160,7 +167,7 @@ thead :is(.c3,.c4,.c5,.c6){grid-row:2}
 <div><dt>DSR</dt><dd>1년에 갚는 모든 대출의 원금과 이자 ÷ 연봉. 이 비율을 넘으면 담보가 충분해도 한도가 줄어듭니다.</dd></div>
 <div><dt>부족 금액</dt><dd>총 필요 자금 − 대출금. 직접 마련해야 할 돈입니다. 연봉을 넣으면 DSR 한도까지 반영합니다.</dd></div></dl>
 <h2>알아 둘 점</h2><ul>
-<li>처음 보이는 시세 7억 원은 예시입니다. 분양가·매매가와 취득세를 비워 두면 시세와 전용면적으로 자동 계산합니다. 입력한 값은 어디에도 보내지 않습니다. ‘브라우저에 저장’을 누르면 이 브라우저에만 남아 다음에 열 때 다시 나오고, 누르지 않으면 새로고침할 때 사라집니다. 함께 쓰는 PC에서는 저장하지 마세요.</li>
+<li>처음 보이는 시세 7억 원은 예시입니다. 분양가·매매가와 취득세를 비워 두면 시세와 전용면적으로 자동 계산합니다. 방문 통계(Google 애널리틱스)와 광고(Google 애드센스)가 쿠키를 쓸 수 있지만, 입력한 값은 어디에도 보내지 않습니다. ‘브라우저에 저장’을 누르면 이 브라우저에만 남아 다음에 열 때 다시 나오고, 누르지 않으면 새로고침할 때 사라집니다. 함께 쓰는 PC에서는 저장하지 마세요.</li>
 <li>원리금균등상환 기준입니다. 월 납입금과 연간 상환액은 실제 금리로, 필요한 연봉과 DSR 한도는 스트레스 금리를 더해 계산합니다.</li>
 <li>DSR은 1금융권 40%, 2금융권 50%로 봅니다. 필요한 연봉에는 기존 대출 상환액도 포함됩니다. 맨 위 대출금과 부족 금액은 1금융권, 30년 만기, 예상 금리 A로 DSR 한도를 구해 반영합니다.</li>
 <li>소액임차보증금(방공제)을 빼는 대출이면 한도가 여기 나온 금액보다 줄 수 있습니다.</li>

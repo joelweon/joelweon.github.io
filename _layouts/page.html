@@ -10,20 +10,8 @@
     {% include seo.html %}
     {% feed_meta %}
 
-    {%- assign ga_id = site["google-analytics"].id %}
-    {%- if ga_id and ga_id != "" %}
-    <!-- Google Analytics 4: _config.yml 의 google-analytics.id -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', '{{ ga_id }}');
-    </script>
-    {%- endif %}
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9086557083143929"
-            crossorigin="anonymous"></script>
+    {% include analytics.html %}
+    {% include adsense.html %}
     {% include theme_init.html %}
     <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
     <link rel="icon" href="/assets/img/favicon.svg?v=2" type="image/svg+xml">
