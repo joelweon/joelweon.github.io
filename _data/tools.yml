@@ -5,3 +5,7 @@
   desc: 시세나 공시가격과 연봉으로 대출 한도, 부족 금액, 월 납입금을 계산합니다.
   url: /loan/
   image: /assets/img/og-loan.png
+- name: 연말정산 미리 계산기
+  desc: 홈택스 간소화 자료의 금액으로 돌려받을 돈과 항목마다 줄어든 세금을 계산합니다.
+  url: /yearend/
+  image: /assets/img/og-yearend.png

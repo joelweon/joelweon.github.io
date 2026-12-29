@@ -1,7 +1,7 @@
 <!-- dev-studio:architecture analyzed=2026-12-29 commit=0bfe361 -->
 # 아키텍처
 
-GitHub Pages가 서버에서 Jekyll로 빌드하는 정적 개인 블로그다. 크게 **Jekyll 블로그**(한국어·영문·중국어 간체의 글·홈·아카이브), **Three.js 데모 갤러리**(Vite로 따로 빌드해 산출물을 커밋), 혼자 도는 **주담대 계산기**(`/loan/`)로 나뉜다.
+GitHub Pages가 서버에서 Jekyll로 빌드하는 정적 개인 블로그다. 크게 **Jekyll 블로그**(한국어·영문·중국어 간체의 글·홈·아카이브), **Three.js 데모 갤러리**(Vite로 따로 빌드해 산출물을 커밋), 혼자 도는 **계산기**(주담대 `/loan/`, 연말정산 `/yearend/`)로 나뉜다.
 
 ## 구조도
 ```mermaid
@@ -11,7 +11,7 @@ flowchart LR
     posts["_posts · _en · _zh 글"]
     tpl["_layouts · _includes"]
     data["_data 언어·문구·주제"]
-    loan["loan (주담대 계산기)"]
+    loan["loan · yearend (계산기)"]
     src["threejs-keyframes (Vite 소스)"]
     out["threejs (빌드 산출물)"]
   end
@@ -37,6 +37,7 @@ flowchart LR
 | 도구 앱(PWA) | `manifest.webmanifest`, `sw.js`, `_includes/pwa.html`, 도구 페이지 틀 `_layouts/tool.html` | `/tools/` 와 도구 페이지를 설치하고 오프라인에서 연다. 저장 대상은 `_data/tools.yml` 에서 만든다. 블로그 글은 다루지 않는다 | 서비스 워커 |
 | 언어 전환 | `_data/langs.yml`·`ui.yml`·`home.yml`, `_includes/lang_pair.html`·`lang_menu.html` | 언어 목록·문구, 같은 화면의 언어별 주소 찾기, 지구본 메뉴 | Liquid |
 | 주담대 계산기 | `loan/index.html` | 대출금·부족 금액·월 납입금·필요 연봉 계산. 레이아웃 없이 한 파일, 한국어만 | 바닐라 JS |
+| 연말정산 계산기 | `yearend/index.html` | 간소화 자료 금액으로 환급액과 항목별 줄어든 세금 계산. 2026년 귀속 세법 수치가 파일 안에 있어 해마다 고친다. 한국어만 | 바닐라 JS |
 | 데모 갤러리 소스 | `threejs-keyframes/` | Three.js 데모 4종 + 홈 임베드 진입점 `src/embed.js` | Vite 6, Three.js |
 | 데모 갤러리 산출물 | `threejs/` | 위 소스의 빌드 결과. `/threejs/` 로 발행, `embed.js` 는 고정 파일명 | 정적 파일 |
 | 사이트 정적 파일 | `assets/` (css·js·img·files) | 레이아웃 스타일, 글 이미지 | CSS, jQuery |

@@ -13,6 +13,7 @@
 | `_layouts/`, `_includes/`, `_data/` | 화면 틀과 문구 |
 | `assets/` | CSS, JS, 이미지 |
 | `loan/` | 주담대 계산기 |
+| `yearend/` | 연말정산 미리 계산기 (2026년 귀속) |
 | `threejs-keyframes/` | Three.js 데모 갤러리 소스 (발행하지 않음) |
 | `threejs/` | 갤러리 빌드 결과 (발행) |
 
