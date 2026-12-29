@@ -2506,6 +2506,58 @@
         "assets/img/icons/kimi.svg",
         "assets/img/icons/qwen.svg"
       ]
+    },
+    {
+      "id": "W-61",
+      "date": "2026-12-29",
+      "epic": "E1",
+      "category": "결정",
+      "status": "완료",
+      "title": "계산기 금액 버튼을 작은 단위부터 놓기",
+      "summary": "금액 버튼 순서를 백만 → 천만 → 억으로 바꿨다",
+      "cause": "버튼 순서와 −·+ 위치가 맞는지 검토했고, 사용자가 작은 단위부터 놓기로 정했다",
+      "result": "1) 모든 금액 칸의 버튼이 백만 → 천만 → 억 순서\n2) − 왼쪽, + 오른쪽은 그대로",
+      "tests": [
+        {
+          "cmd": "로컬 /loan/ 을 360·390·1280px 헤드리스 Chromium 으로 열어 금액 칸 8개의 순서·배치·더하기·빼기 확인",
+          "result": "폭마다 48번 눌러 틀린 것 0, 가로 넘침 없음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py loan/index.html",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "loan/index.html"
+      ],
+      "options": [
+        {
+          "name": "작은 단위부터 (백만 → 천만 → 억)",
+          "chosen": true,
+          "pros": [
+            "송금 화면의 +1만·+5만·+10만 버튼과 같은 방향"
+          ],
+          "cons": [
+            "숫자 자리 순서와 반대"
+          ]
+        },
+        {
+          "name": "큰 단위부터 (억 → 천만 → 백만)",
+          "chosen": false,
+          "pros": [
+            "숫자 자리·읽는 순서와 같음"
+          ],
+          "cons": [
+            "작은 것부터 놓는 버튼에 익숙하면 반대로 느껴짐"
+          ]
+        }
+      ],
+      "reason": "두 순서를 비교한 뒤 사용자가 작은 단위부터로 정했다",
+      "issues": [
+        "남은 금액보다 큰 단위를 빼면 0원이 됨 (EL-43)"
+      ]
     }
   ]
 }

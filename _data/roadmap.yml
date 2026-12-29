@@ -137,9 +137,9 @@ stages:
           - { name: MCP, svg: "modelcontextprotocol", url: "https://modelcontextprotocol.io/" }
   - name: { ko: "배포와 운영", en: "Deploy and operate", zh: "部署与运维" }
     logos: ["AWS", "Docker", "Kubernetes", "Grafana"]
-    topics: { ko: "클라우드, 컨테이너, CI/CD, 관측성, 장애 대응", en: "Cloud, containers, CI/CD, observability, incident response", zh: "云、容器、CI/CD、可观测性、故障响应" }
+    topics: { ko: "클라우드, 컨테이너, CI/CD, 관측성, 장애 대응, 모델 비용과 응답 속도 관리, 모델 장애 대비(재시도, 대체 모델)", en: "Cloud, containers, CI/CD, observability, incident response, managing model cost and latency, preparing for model outages (retries, fallback models)", zh: "云、容器、CI/CD、可观测性、故障响应、模型成本与响应速度管理、模型故障应对（重试、备用模型）" }
     build: { ko: "서비스를 클라우드에 올리고 지표와 로그를 한 화면에서 본다", en: "Put the service in the cloud and watch its metrics and logs on one screen", zh: "把服务部署到云上，在一个界面查看指标和日志" }
-    done: { ko: "장애를 일부러 내고 지표와 로그로 원인을 찾는다", en: "You can break it on purpose and find the cause from metrics and logs", zh: "能主动制造故障，并通过指标和日志找到原因" }
+    done: { ko: "장애를 일부러 내고 지표와 로그로 원인을 찾으며, 질문 하나에 드는 비용과 응답 시간을 수치로 말한다", en: "You can break it on purpose and find the cause from metrics and logs, and you can put numbers on the cost and response time of one question", zh: "能主动制造故障，并通过指标和日志找到原因，还能用数字说明一次提问的成本和响应时间" }
     groups:
       - role: { ko: "클라우드", en: "Cloud", zh: "云" }
         pick: "AWS"
