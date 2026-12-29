@@ -1,0 +1,13 @@
+{%- comment %} 묶음에 붙는 추천 강의. include.courses = _data/roadmap.yml 의 courses. 그 언어의 강의가 없으면 그리지 않는다.
+광고 설명은 화면 맨 아래에 있으므로, 강의 옆의 광고 표시를 빼지 않는다 {% endcomment %}
+{%- assign courses = include.courses[lang] %}
+{%- if courses %}
+<div class="roadmap-course">
+  <p>{{ r.course_label[lang] }} <span class="roadmap-ad">{{ r.ad_label[lang] }}</span></p>
+  <ul>
+  {%- for c in courses %}
+    <li><a href="{{ c.url }}" target="_blank" rel="sponsored noopener">{{ c.name | escape }}</a> <span>{{ c.topic }}</span></li>
+  {%- endfor %}
+  </ul>
+</div>
+{%- endif %}

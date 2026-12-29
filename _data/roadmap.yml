@@ -5,6 +5,8 @@
 #   icons 의 url 은 공식 사이트 (이름이나 로고를 누르면 새 탭으로 열린다)
 #   pick: 처음 배우는 사람에게 권하는 도구 (icons 의 name 과 같게. 하나로 권하기 어려우면 뺀다), why: 고르는 이유나 기준
 # build: 단계마다 만들어 볼 것. 1단계에서 만든 메모 서비스 하나를 5단계까지 키우는 흐름이라, 하나를 고치면 앞뒤 단계도 본다
+# courses: 묶음에 붙는 강의 추천. 언어별로 적고, 적은 언어의 화면에만 보인다 (지금은 한국어 강의만 있어 ko 만)
+#   url 은 인프런 파트너 링크(광고). 강의를 넣은 언어에는 ad_label 과 ad_note 가 꼭 있어야 한다. 링크가 그 강의로 가는지 열어 보고 넣는다
 # logos: 메인 요약에 보일 대표 로고 (icons 의 name 과 같게). 나머지 개수는 +N 으로 자동 계산
 # 아이콘: devicon 은 devicon 글꼴의 클래스, svg 는 assets/img/icons/ 의 파일 이름
 #   (Simple Icons, CC0. antigravity·codex·grok·openai·llamaindex·langfuse·langsmith 는 LobeHub Icons, MIT)
@@ -17,6 +19,10 @@ note:
   ko: 역할이 비슷한 도구끼리 묶었습니다. 고르기 어려우면 "처음이라면"에 적은 것부터 시작하세요. 로고를 누르면 공식 사이트가 새 탭으로 열립니다. 추천은 입문자를 기준으로 한 의견이고, 도구 정보는 2026년 12월 기준입니다.
   en: Tools with similar roles are grouped. If you are not sure which to choose, start with the "New here?" pick. Select a logo to open the official site in a new tab. Picks are opinions aimed at beginners, and tool information is as of December 2026.
   zh: 作用相近的工具归为一组。拿不准时，先从“初学推荐”开始。点击图标会在新标签页中打开官方网站。推荐是面向初学者的个人看法，工具信息截至 2026 年 12 月。
+ad_note: # 광고 설명. 화면 맨 아래에 나온다. 위에서는 강의 옆마다 붙는 ad_label 이 광고임을 알리므로 빼지 않는다. "받을 수 있다"처럼 흐리게 쓰지 않는다 (공정위 추천·보증 심사지침)
+  ko: 이 페이지의 인프런 강의 링크는 광고입니다. 링크로 구매하시면 제가 수익을 받습니다.<br>강의는 커리큘럼과 수강 후기를 보고 골랐습니다.
+course_label: { ko: 추천 강의 }
+ad_label: { ko: 광고 }
 pick_label: { ko: 처음이라면, en: "New here?", zh: 初学推荐 }
 more: { ko: 도구와 용어까지 전체 보기 →, en: See the full roadmap with tools and terms →, zh: 查看包含工具和术语的完整路线图 → }
 columns: # 표의 열 이름
@@ -41,6 +47,10 @@ stages:
           - { name: Java, devicon: "java-plain", url: "https://dev.java/" }
           - { name: Python, devicon: "python-plain", url: "https://www.python.org/" }
           - { name: TypeScript, devicon: "typescript-plain", url: "https://www.typescriptlang.org/" }
+        courses:
+          ko:
+            - { name: "프로그래밍 시작하기: 파이썬 입문", topic: "Python", url: "https://inf.run/3vcJ6" }
+            - { name: "한 입 크기로 잘라먹는 타입스크립트", topic: "TypeScript", url: "https://inf.run/JwpRt" }
       - role: { ko: "데이터베이스", en: "Databases", zh: "数据库" }
         pick: "PostgreSQL"
         why: { ko: "pgvector를 더하면 3단계의 벡터 검색까지 같은 DB로 할 수 있습니다.", en: "Add pgvector and the same database also handles the vector search in step 3.", zh: "加上 pgvector，第 3 步的向量检索也能用同一个数据库完成。" }
@@ -49,6 +59,10 @@ stages:
           - { name: MySQL, devicon: "mysql-plain", url: "https://www.mysql.com/" }
           - { name: PostgreSQL, devicon: "postgresql-plain", url: "https://www.postgresql.org/" }
           - { name: SQLite, devicon: "sqlite-plain", url: "https://sqlite.org/" }
+        courses:
+          ko:
+            - { name: "비전공자도 이해할 수 있는 MySQL 성능 최적화", topic: "느린 쿼리(MySQL)", url: "https://inf.run/1Ljta" }
+            - { name: "실리콘 밸리 AI 개발자의 PostgreSQL", topic: "PostgreSQL·pgvector", url: "https://inf.run/Qm8ZS" }
       - role: { ko: "단위 테스트", en: "Unit testing", zh: "单元测试" }
         pick: "pytest"
         why: { ko: "Python과 짝이 맞고, 짧은 함수만으로 테스트를 쓸 수 있습니다. Java는 JUnit, TypeScript는 Vitest를 고르세요.", en: "It pairs with Python, and a test is just a short function. Use JUnit for Java and Vitest for TypeScript.", zh: "与 Python 搭配，写个短函数就是一个测试。Java 选 JUnit，TypeScript 选 Vitest。" }
@@ -70,6 +84,12 @@ stages:
           - { name: JWT, svg: "jsonwebtokens", url: "https://www.jwt.io/" }
           - { name: OAuth, devicon: "oauth-plain", url: "https://oauth.net/2/" }
           - { name: OpenID, svg: "openid", url: "https://openid.net/" }
+      - role: { ko: "컴퓨터 기초" } # 도구 없이 강의만 있는 묶음. 역할 이름이 없는 언어에서는 보이지 않는다
+        courses:
+          ko:
+            - { name: "웹/네트워크/HTTP 베이스캠프", topic: "HTTP·네트워크", url: "https://inf.run/jpgjr" }
+            - { name: "그림으로 쉽게 배우는 운영체제", topic: "운영체제", url: "https://inf.run/cw3df" }
+            - { name: "CS 지식의 정석", topic: "CS 전반", url: "https://inf.run/gMDFz" }
   - name: { ko: "AI와 함께 개발", en: "Building with AI", zh: "与 AI 一起开发" }
     logos: ["Claude Code", "Codex", "GitHub Copilot", "Git"]
     topics: { ko: "문제 정의, 스펙 작성, 코드 리뷰, 테스트로 검증, 에이전트 권한과 샌드박스", en: "Problem definition, writing specs, code review, verifying with tests, agent permissions and sandboxing", zh: "定义问题、编写规格、代码评审、用测试验证、智能体权限与沙箱" }
@@ -84,6 +104,12 @@ stages:
           - { name: Codex, svg: "codex", url: "https://openai.com/codex/" }
           - { name: GitHub Copilot, svg: "githubcopilot", url: "https://github.com/features/copilot" }
           - { name: Grok Build (Cursor), svg: "grok", url: "https://docs.grok.com/build" }
+        courses:
+          ko:
+            - { name: "클로드 코드 완벽 마스터: AI 개발 워크플로우", topic: "Claude Code", url: "https://inf.run/uGSs3" }
+            - { name: "클로드 코드 완벽 가이드: 기초부터 서비스 배포까지", topic: "Claude Code", url: "https://inf.run/iJEr6" }
+            - { name: "한 입 크기로 잘라먹는 바이브코딩", topic: "Claude Code·Codex", url: "https://inf.run/2Kr7a" }
+            - { name: "AI 체계적으로 일 시키기(SDD 에이전트 구축)", topic: "스펙 작성·검증", url: "https://inf.run/u8fnT" }
       - role: { ko: "버전 관리", en: "Version control", zh: "版本管理" }
         pick: "Git"
         why: { ko: "GitHub와 GitLab 모두 Git 위에서 돌아갑니다. 저장소는 공개 프로젝트가 많은 GitHub로 시작하면 무난합니다.", en: "GitHub and GitLab both run on Git. For hosting, GitHub is a safe start because so many public projects live there.", zh: "GitHub 和 GitLab 都基于 Git。托管平台可以先用公开项目众多的 GitHub。" }
@@ -91,6 +117,9 @@ stages:
           - { name: Git, devicon: "git-plain", url: "https://git-scm.com/" }
           - { name: GitHub, devicon: "github-original", url: "https://github.com/" }
           - { name: GitLab, devicon: "gitlab-plain", url: "https://about.gitlab.com/" }
+        courses:
+          ko:
+            - { name: "제대로 파는 Git & GitHub", topic: "Git", url: "https://inf.run/fbMxy" }
   - name: { ko: "LLM 앱", en: "LLM apps", zh: "LLM 应用" }
     logos: ["Gemini", "OpenAI", "LangChain", "MCP"]
     topics: { ko: "API·도구 호출과 구조화된 출력 → 평가 세트 → RAG → 에이전트 (비용과 응답 속도는 내내 확인)", en: "APIs, tool use and structured output → eval set → RAG → agents (watch cost and latency throughout)", zh: "API、工具调用与结构化输出 → 评估集 → RAG → 智能体（全程关注成本与响应速度）" }
@@ -112,6 +141,9 @@ stages:
           - { name: Gemma, svg: "gemma", url: "https://gemma.ai/" }
           - { name: Kimi, svg: "kimi", url: "https://huggingface.co/moonshotai" }
           - { name: Qwen, svg: "qwen", url: "https://huggingface.co/Qwen" }
+        courses:
+          ko:
+            - { name: "Local LLM 완전 정복", topic: "공개 모델·Ollama", url: "https://inf.run/7TPkQ" }
       - role: { ko: "평가와 추적", en: "Evals and tracing", zh: "评估与追踪" }
         pick: "Langfuse"
         why: { ko: "오픈소스라 직접 띄울 수 있고, 추적과 평가를 한곳에서 봅니다.", en: "It is open source, so you can host it yourself, and it keeps traces and evals in one place.", zh: "开源，可以自行部署，追踪和评估都在一处查看。" }
@@ -119,6 +151,9 @@ stages:
           - { name: Langfuse, svg: "langfuse", url: "https://langfuse.com/" }
           - { name: LangSmith, svg: "langsmith", url: "https://www.langchain.com/langsmith" }
           - { name: MLflow, svg: "mlflow", url: "https://mlflow.org/" }
+        courses:
+          ko:
+            - { name: "LLM 평가 하네스 엔지니어링", topic: "평가", url: "https://inf.run/CvmWZ" }
       - role: { ko: "벡터 검색", en: "Vector search", zh: "向量检索" }
         pick: "pgvector"
         why: { ko: "1단계에서 익힌 PostgreSQL에 더하면 되어, 새 DB를 운영하지 않아도 됩니다.", en: "It adds on to the PostgreSQL you learned in step 1, so there is no new database to run.", zh: "在第 1 步学过的 PostgreSQL 上添加即可，不必再运维新的数据库。" }
@@ -132,6 +167,9 @@ stages:
         icons:
           - { name: LangChain, svg: "langchain", url: "https://www.langchain.com/langchain" }
           - { name: Vercel AI SDK, svg: "vercel", url: "https://ai-sdk.dev/" }
+        courses:
+          ko:
+            - { name: "RAG를 활용한 LLM Application 개발", topic: "RAG·LangChain", url: "https://inf.run/mSiUg" }
       - role: { ko: "연결 규약", en: "Protocol", zh: "连接协议" }
         icons:
           - { name: MCP, svg: "modelcontextprotocol", url: "https://modelcontextprotocol.io/" }
@@ -148,24 +186,36 @@ stages:
           - { name: AWS, devicon: "amazonwebservices-plain-wordmark", url: "https://aws.amazon.com/" }
           - { name: Azure, devicon: "azure-plain", url: "https://azure.microsoft.com/" }
           - { name: Google Cloud, devicon: "googlecloud-plain", url: "https://cloud.google.com/" }
+        courses:
+          ko:
+            - { name: "비전공자도 이해할 수 있는 AWS 입문/실전", topic: "AWS", url: "https://inf.run/6T7TR" }
       - role: { ko: "컨테이너", en: "Containers", zh: "容器" }
         pick: "Docker"
         why: { ko: "널리 쓰여 자료를 찾기 쉽고, 익힌 명령을 Podman에서도 거의 그대로 씁니다.", en: "It is widely used, so help is easy to find, and nearly all of its commands carry over to Podman.", zh: "使用广泛，资料好找，学会的命令在 Podman 中也几乎可以照用。" }
         icons:
           - { name: Docker, devicon: "docker-plain", url: "https://www.docker.com/" }
           - { name: Podman, devicon: "podman-plain", url: "https://podman.io/" }
+        courses:
+          ko:
+            - { name: "비전공자도 이해할 수 있는 Docker 입문/실전", topic: "Docker", url: "https://inf.run/RhMU6" }
       - role: { ko: "오케스트레이션", en: "Orchestration", zh: "编排" }
         pick: "K3s"
         why: { ko: "가벼운 Kubernetes라 연습하기 좋고, 명령도 같습니다. 리눅스에서는 바로 설치하고, 맥과 윈도우에서는 k3d로 Docker 위에 띄우세요.", en: "It is a lightweight Kubernetes that is good for practice, with the same commands. Install it directly on Linux. On macOS or Windows, use k3d to run it in Docker.", zh: "它是轻量版 Kubernetes，适合练习，命令也相同。Linux 上可直接安装，macOS 和 Windows 上请用 k3d 在 Docker 中运行。" }
         icons:
           - { name: K3s, devicon: "k3s-plain", url: "https://k3s.io/" }
           - { name: Kubernetes, devicon: "kubernetes-plain", url: "https://kubernetes.io/" }
+        courses:
+          ko:
+            - { name: "대세는 쿠버네티스(초급~중급편)", topic: "Kubernetes", url: "https://inf.run/FfUmr" }
       - role: { ko: "CI/CD", en: "CI/CD", zh: "CI/CD" }
         pick: "GitHub Actions"
         why: { ko: "GitHub 저장소에 설정 파일 하나만 더하면, 서버를 따로 두지 않고 시작할 수 있습니다.", en: "Add one config file to a GitHub repository and you can start without running a server.", zh: "在 GitHub 仓库里加一个配置文件即可开始，无需自备服务器。" }
         icons:
           - { name: GitHub Actions, devicon: "githubactions-plain", url: "https://github.com/features/actions" }
           - { name: Jenkins, devicon: "jenkins-plain", url: "https://www.jenkins.io/" }
+        courses:
+          ko:
+            - { name: "비전공자도 이해할 수 있는 CI/CD 입문·실전", topic: "GitHub Actions", url: "https://inf.run/xfPz4" }
       - role: { ko: "지표 수집", en: "Metrics collection", zh: "指标采集" }
         pick: "Prometheus"
         why: { ko: "수집부터 저장, 조회까지 한 번에 되고 Grafana와 바로 이어집니다.", en: "It collects, stores and queries metrics in one place, and connects straight to Grafana.", zh: "采集、存储、查询一步到位，并能直接接入 Grafana。" }
@@ -184,6 +234,9 @@ stages:
         icons:
           - { name: Datadog, devicon: "datadog-original", url: "https://www.datadoghq.com/" }
           - { name: Grafana, devicon: "grafana-plain", url: "https://grafana.com/oss/grafana/" }
+        courses:
+          ko:
+            - { name: "쿠버네티스 어나더 클래스 Sprint 4", topic: "Prometheus·Grafana·Loki", url: "https://inf.run/Fmqe3" }
   - name: { ko: "보안", en: "Security", zh: "安全" }
     logos: ["Bitwarden", "OpenBao", "Trivy", "OWASP LLM Top 10"]
     topics: { ko: "프롬프트 인젝션, 최소 권한, 비밀값 관리, 개인정보 보호", en: "Prompt injection, least privilege, secrets management, privacy", zh: "提示词注入、最小权限、密钥管理、隐私保护" }
@@ -205,12 +258,18 @@ stages:
           - { name: Snyk, svg: "snyk", url: "https://snyk.io/" }
           - { name: SonarQube, devicon: "sonarqube-plain", url: "https://www.sonarsource.com/products/sonarqube/" }
           - { name: Trivy, svg: "trivy", url: "https://trivy.dev/" }
+        courses:
+          ko:
+            - { name: "도커 마스터즈! CI/CD, DevSecOps", topic: "Trivy", url: "https://inf.run/nq2Ep" }
       - role: { ko: "보안 지침", en: "Guidance", zh: "安全指南" }
         pick: "OWASP LLM Top 10"
         why: { ko: "LLM 앱의 대표 위험 10가지를 먼저 보고, 에이전트를 만들 때 Agentic Top 10으로 넘어가세요.", en: "Start with the ten main risks for LLM apps, then move to the Agentic Top 10 when you build agents.", zh: "先了解 LLM 应用的十大风险，开发智能体时再看 Agentic Top 10。" }
         icons:
           - { name: OWASP Agentic Top 10, svg: "owasp", url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" }
           - { name: OWASP LLM Top 10, svg: "owasp", url: "https://genai.owasp.org/top-10-for-llm-applications-2026/" }
+        courses:
+          ko:
+            - { name: "웹 해킹 & 시큐어 코딩", topic: "웹 보안", url: "https://inf.run/3M3rh" }
 tracks_title: { ko: 심화는 하나만 고르기, en: Pick one deep dive, zh: 专项只选一个 }
 tracks:
   - name: { ko: "제품 개발", en: "Product", zh: "产品开发" }
@@ -222,12 +281,19 @@ tracks:
         icons:
           - { name: CrewAI, svg: "crewai", url: "https://crewai.com/" }
           - { name: LangGraph, svg: "langgraph", url: "https://www.langchain.com/langgraph" }
+        courses:
+          ko:
+            - { name: "LangGraph를 활용한 AI Agent 개발", topic: "LangGraph", url: "https://inf.run/n38iQ" }
+            - { name: "회사에서 바로 쓰는 업무자동화 AI 에이전트", topic: "n8n·LangGraph", url: "https://inf.run/PW1m5" }
       - role: { ko: "워크플로 실행", en: "Workflow engines", zh: "工作流引擎" }
         pick: "n8n"
         why: { ko: "화면에서 단계를 이어 붙이며 흐름을 먼저 익힐 수 있습니다. 중간에 멈춰도 이어서 실행해야 한다면 Temporal이 맞습니다.", en: "You can learn the flow by connecting steps on screen. If work must resume after a failure, Temporal fits better.", zh: "可以在界面上连接步骤，先熟悉流程。如果中断后必须接着执行，Temporal 更合适。" }
         icons:
           - { name: n8n, svg: "n8n", url: "https://n8n.io/" }
           - { name: Temporal, svg: "temporal", url: "https://temporal.io/" }
+        courses:
+          ko:
+            - { name: "코딩 없이 AI 자동화 전문가가 되는 법, n8n 완벽 가이드", topic: "n8n", url: "https://inf.run/7RAD8" }
   - name: { ko: "플랫폼", en: "Platform", zh: "平台" }
     topics: { ko: "컨테이너 오케스트레이션, GitOps", en: "Container orchestration, GitOps", zh: "容器编排、GitOps" }
     groups:
@@ -237,6 +303,9 @@ tracks:
         icons:
           - { name: Argo CD, devicon: "argocd-plain", url: "https://argo-cd.readthedocs.io/" }
           - { name: Flux, svg: "flux", url: "https://fluxcd.io/" }
+        courses:
+          ko:
+            - { name: "쿠버네티스 어나더 클래스 Sprint 1, 2", topic: "Argo CD", url: "https://inf.run/WioyE" }
       - role: { ko: "코드형 인프라", en: "Infrastructure as code", zh: "基础设施即代码" }
         pick: "Terraform"
         why: { ko: "널리 쓰여 자료를 찾기 쉽고, 배운 문법을 OpenTofu에서도 거의 그대로 씁니다.", en: "It is widely used, so help is easy to find, and nearly all of the syntax carries over to OpenTofu.", zh: "使用广泛，资料好找，学会的语法在 OpenTofu 中也几乎可以照用。" }
@@ -244,6 +313,9 @@ tracks:
           - { name: OpenTofu, svg: "opentofu", url: "https://opentofu.org/" }
           - { name: Pulumi, devicon: "pulumi-plain", url: "https://www.pulumi.com/" }
           - { name: Terraform, devicon: "terraform-plain", url: "https://developer.hashicorp.com/terraform" }
+        courses:
+          ko:
+            - { name: "실리콘밸리 엔지니어와 함께하는 테라폼", topic: "Terraform", url: "https://inf.run/RkrRE" }
   - name: { ko: "AI 인프라", en: "AI infrastructure", zh: "AI 基础设施" }
     topics: { ko: "모델 서빙, GPU 관리", en: "Model serving, GPU management", zh: "模型服务、GPU 管理" }
     groups:
@@ -253,6 +325,9 @@ tracks:
         icons:
           - { name: Ollama, svg: "ollama", url: "https://ollama.com/" }
           - { name: vLLM, svg: "vllm", url: "https://vllm.ai/" }
+        courses:
+          ko:
+            - { name: "LLM 아키텍처 이해와 GPU 활용전략", topic: "vLLM", url: "https://inf.run/g6vtv" }
 # 특정 제품에 묶이지 않는 개념만 적는다
 terms_title: { ko: 알아두면 좋은 용어, en: Terms worth knowing, zh: 值得了解的术语 }
 terms:

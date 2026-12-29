@@ -2611,6 +2611,54 @@
       "issues": [
         "threejs-keyframes/src 의 menu.js 와 embed.js 가 많이 겹쳐, 데모를 추가할 때 두 곳을 고쳐야 한다"
       ]
+    },
+    {
+      "id": "W-63",
+      "date": "2026-12-29",
+      "epic": "E2",
+      "category": "구현",
+      "status": "완료",
+      "title": "로드맵에 인프런 강의 추천과 광고 표시 넣기",
+      "summary": "한국어 로드맵의 도구 묶음마다 추천 강의를 붙이고 광고 표시를 달았다",
+      "cause": "로드맵에 도구와 공식 사이트만 있어 배우기 시작할 강의가 없었고, 사용자가 인프런 파트너스 링크를 만들었다",
+      "result": "1) 강의 28개를 묶음 20곳에 붙임. 한국어 화면에만 보임\n2) 맞는 묶음이 없는 HTTP·운영체제·CS 강의는 1단계에 \"컴퓨터 기초\" 줄로 넣음\n3) 강의 옆마다 \"광고\" 표시, 설명은 페이지 맨 아래 한 번 (사용자가 정한 위치)\n4) 문구는 \"받을 수 있어요\" 대신 \"수익을 받습니다\"로 단정해 씀\n5) 사용자가 바꾼 강의 6개는 링크가 실제로 가는 강의 이름으로 넣음\n6) LangChain 과 RAG 는 같은 링크라 한 줄로 합침",
+      "tests": [
+        {
+          "cmd": "inf.run 링크 28개의 이동 주소 확인 (링크마다 한 번)",
+          "result": "모두 인프런 강의 페이지로 이동",
+          "ok": true
+        },
+        {
+          "cmd": "로컬 Docker 블로그의 /roadmap/ 과 en·zh, 메인 3개 HTML 검사",
+          "result": "한국어에만 링크 28개, 광고 표시 20곳, 모두 rel=sponsored, 설명은 맨 아래",
+          "ok": true
+        },
+        {
+          "cmd": "헤드리스 크롬 360·390·1280px, 밝은·어두운 테마",
+          "result": "6가지 모두 가로 넘침 0",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py <바꾼 파일>",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/roadmap.yml",
+        "_includes/roadmap.html",
+        "_includes/roadmap_icons.html",
+        "_includes/roadmap_courses.html",
+        "assets/css/style.css"
+      ],
+      "terms": [
+        {
+          "term": "파트너 링크",
+          "desc": "인프런 파트너스가 강의마다 만들어 주는 짧은 주소(inf.run). 이 링크로 구매하면 블로그 주인이 수익을 받아, 넣은 화면에는 광고 표시가 필요하다",
+          "cat": "블로그 구조"
+        }
+      ],
+      "updated": "2026-12-29"
     }
   ]
 }

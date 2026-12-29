@@ -1,18 +1,20 @@
 {%- comment %} 로드맵 표의 도구 행. include.groups = _data/roadmap.yml 의 groups {% endcomment %}
 {%- for g in include.groups %}
+{%- unless g.role[lang] %}{% continue %}{% endunless %}
 <tr>
 <th scope="row">{{ g.role[lang] }}</th>
-<td><ul class="roadmap-icons">
+<td>{% if g.icons %}<ul class="roadmap-icons">
   {%- for icon in g.icons %}
   <li><a href="{{ icon.url }}" target="_blank" rel="noopener">{% include roadmap_icon.html icon=icon %}{{ icon.name }}</a></li>
   {%- endfor %}
-</ul>
+</ul>{% endif %}
 {%- if g.why %}
 {%- comment %} 이유는 문장마다 줄을 바꾼다 {% endcomment %}
 <div class="roadmap-pick">
   <p><span>{{ r.pick_label[lang] }}</span>{% if g.pick %} <b>{{ g.pick }}</b>{% endif %}</p>
   <p>{{ g.why[lang] | replace: ". ", ".<br>" | replace: "。", "。<br>" }}</p>
 </div>
-{%- endif %}</td>
+{%- endif %}
+{%- include roadmap_courses.html courses=g.courses %}</td>
 </tr>
 {%- endfor %}

@@ -46,3 +46,6 @@
   </tbody>
   {%- endfor %}
 </table>
+{%- if r.ad_note[lang] %}
+<p class="roadmap-ad-note">{{ r.ad_note[lang] }}</p>
+{%- endif %}

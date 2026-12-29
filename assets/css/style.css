@@ -283,6 +283,16 @@ html:has(.home) { scroll-behavior: smooth; }
 .roadmap-pick p { margin: 0; color: var(--text); }
 .roadmap-pick span { margin-right: .35rem; color: var(--accent); font-size: .8rem; font-weight: 700; }
 .roadmap-pick b { font-size: 1rem; }
+/* 묶음에 붙는 추천 강의(광고): 왼쪽에 이름표, 오른쪽에 강의. 강의 이름 뒤에 배우는 것을 작게 */
+.roadmap-course { display: flex; flex-wrap: wrap; gap: .1rem .75rem; margin: .75rem 0 .25rem; line-height: 1.6; }
+.roadmap-course:first-child { margin-top: 0; }
+.roadmap-course p { flex: none; margin: 0; font-size: .8rem; font-weight: 700; line-height: 1.8; }
+.roadmap-course ul { flex: 1 1 18rem; margin: 0; padding: 0; list-style: none; }
+.roadmap-course li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem; }
+.roadmap-course li + li { margin-top: .25rem; }
+.roadmap-course li span { color: var(--muted); font-size: .8rem; }
+.roadmap-ad { display: inline-block; margin-left: .15rem; padding: 0 .35rem; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: .75rem; font-weight: 400; line-height: 1.5; }
+.roadmap-ad-note { margin: 2rem 0 0; color: var(--muted); font-size: .9rem; text-align: center; word-break: keep-all; }
 .roadmap-table tbody th[scope="row"] { vertical-align: top; }
 .roadmap-svg { background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 @media (max-width: 38em) {
