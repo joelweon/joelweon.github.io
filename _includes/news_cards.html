@@ -1,0 +1,50 @@
+{%- comment %} 카드 뉴스 화면 (/cards/, /en/cards/, /zh/cards/). 문구와 쓰는 법은 _data/cards.yml {% endcomment %}
+{%- include lang_posts.html %}
+<h1 class="page-title">{{ page.title }}</h1>
+{%- for deck in site.data.cards %}
+{%- assign cards = deck[lang] %}
+<section class="news-cards" id="{{ deck.date | date: "%Y-%m-%d" }}">
+  <h2>{{ deck.date | date: ui.date }}</h2>
+  <ol class="news-cards-track" tabindex="0" aria-label="{{ deck.date | date: ui.date }}">
+    {%- for card in cards %}
+    <li class="news-card">
+      <p class="news-card-label">{{ card.label }}</p>
+      <h3>{{ card.title }}</h3>
+      <p>{{ card.text }}</p>
+    </li>
+    {%- endfor %}
+  </ol>
+  <div class="news-cards-nav" hidden>
+    <button type="button" data-step="-1" aria-label="{{ ui.cards.prev }}">&larr;</button>
+    <span aria-live="polite">1 / {{ cards.size }}</span>
+    <button type="button" data-step="1" aria-label="{{ ui.cards.next }}">&rarr;</button>
+  </div>
+</section>
+{%- endfor %}
+<script>
+document.querySelectorAll('.news-cards').forEach(function (root) {
+  var track = root.querySelector('ol'), cards = track.children;
+  if (cards.length < 2) return;
+  var nav = root.querySelector('.news-cards-nav'), count = nav.querySelector('span'), buttons = nav.querySelectorAll('button');
+  function step() { return cards[1].offsetLeft - cards[0].offsetLeft; }
+  function current() {
+    // 끝까지 넘기면 마지막 카드로 센다 (넓은 화면은 두 장이 함께 보인다)
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) return cards.length - 1;
+    return Math.round(track.scrollLeft / step());
+  }
+  function update() {
+    var i = current(), text = (i + 1) + ' / ' + cards.length;
+    if (count.textContent !== text) count.textContent = text;
+    buttons[0].disabled = track.scrollLeft <= 2;
+    buttons[1].disabled = i === cards.length - 1;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) track.scrollLeft = (Math.round(track.scrollLeft / step()) + Number(b.dataset.step)) * step();
+  });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  nav.hidden = false;
+  update();
+});
+</script>

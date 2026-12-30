@@ -78,6 +78,7 @@ flowchart LR
 |---|---|---|
 | Google Analytics 4 | 방문 분석 | `_config.yml`, `_includes/analytics.html` |
 | Google AdSense | 광고 | `_includes/adsense.html`, `ads.txt` |
+| 채널톡 | 방문자 문의 버튼 (도구 화면 제외) | `_includes/channel.html`, `_layouts/page.html` |
 | 검색엔진·RSS | 사이트맵·robots.txt·RSS 는 `jekyll-sitemap`·`jekyll-feed`(Atom), 네이버 제출용 RSS 2.0 은 `rss.xml`, 제목·설명·공유 미리보기·글 구조화 데이터(`BlogPosting`)는 직접 만든 태그. 설명은 `description`, 없으면 본문 앞부분(목차 앞까지) | `_config.yml`, `_includes/seo.html` |
 | CDN (jsDelivr) | particles.js, devicon CSS (홈) | `_includes/home.html` |
 | Google Fonts | 계산기 글꼴 | `_layouts/tool.html` |

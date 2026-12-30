@@ -34,6 +34,7 @@
                 {%- if lang == "ko" %}
                 <a href="/tools/"{% if page.url == '/tools/' %} aria-current="page"{% endif %}><small>Tools</small></a>
                 {%- endif %}
+                <a class="nav-wide" href="{{ ui.prefix }}/cards/"{% if pair_rest == '/cards/' %} aria-current="page"{% endif %}><small>Cards</small></a>
                 <a href="{{ ui.prefix }}/tags/"{% if pair_rest == '/tags/' %} aria-current="page"{% endif %}><small>Tags</small></a>
                 {% include lang_menu.html %}
             </h3>
@@ -49,5 +50,6 @@
     </div>
     <footer class="container site-footer">&copy; 2017&ndash;{{ site.time | date: "%Y" }} Joel.W</footer>
 </div>
+{% include channel.html %}
 </body>
 </html>

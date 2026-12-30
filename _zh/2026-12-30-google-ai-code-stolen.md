@@ -9,16 +9,17 @@ tags:
 - ai-agents
 ---
 
-以下是截至韩国时间2026年12月30日早晨挑选的3条消息。谷歌公开承认 AI 模型的代码被盗；韩国政府首次发布了人与人形机器人一起工作时的安全指南；韩国常用的聊天软件 KakaoTalk 里，新的 AI 助手开始测试。
+以下是截至韩国时间2026年12月30日早晨挑选的消息。谷歌公开承认 AI 模型的代码被盗；韩国政府首次发布了人与人形机器人一起工作时的安全指南；韩国常用的聊天软件 KakaoTalk 里，新的 AI 助手开始测试。另外还有几条短消息：美国针对 AI 蒸馏的法律，以及 OpenAI 和 Anthropic 的动态。
 
 **目录**
 
 1. [谷歌两款 Gemini 4 模型的代码被盗](#gemini-code)
 2. [不设围栏，怎样才能和人形机器人一起工作](#humanoid-guide)
 3. [KakaoTalk 的 AI 助手“Hearts”开始测试](#kakao-hearts)
-4. [今天试一试：看看谁登录了你的 AI 账号](#try-today)
-5. [相关股票](#stocks)
-6. [今日术语：权重](#term)
+4. [短消息：蒸馏、Codex、Claude](#briefs)
+5. [今天试一试：看看谁登录了你的 AI 账号](#try-today)
+6. [相关股票](#stocks)
+7. [今日术语：权重](#term)
 
 ---
 
@@ -28,12 +29,12 @@ tags:
 
 **发生了什么？** 谷歌于12月29日（美国时间）公开了一起入侵事件。12月24日至25日之间，入侵者进入一个存放 Gemini 模型的云端测试环境，复制了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的代码。突破口是一个与员工登录凭证有关的漏洞。谷歌表示已切断访问，没有发现模型被篡改，也没有发现客户或用户数据被访问的迹象（[谷歌](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)）。
 
-更值得关注的是还不清楚的部分。谷歌没有说明有多少代码外流（[ABC News](https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416)）。其中是否包括模型最核心的“权重”，谷歌既没有证实，也没有否认（[CTOL](https://www.ctol.digital/news/google-gemini-4-hydrogen-carbon-code-theft-alphabet-sec-filing/)）。什么是权重，请看第6节。
+更值得关注的是还不清楚的部分。谷歌没有说明有多少代码外流（[ABC News](https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416)）。其中是否包括模型最核心的“权重”，谷歌既没有证实，也没有否认（[CTOL](https://www.ctol.digital/news/google-gemini-4-hydrogen-carbon-code-theft-alphabet-sec-filing/)）。什么是权重，请看第7节。
 
 ### 对你意味着什么
 
 - **IT 企业：** 这次被攻破的是测试环境，不是正式服务。如果你负责的测试环境里放着重要的代码或模型，请确认它的访问权限和登录凭证是否管得和正式环境一样严。
-- **一般企业：** 从目前公布的内容看，使用 Gemini 的人不需要马上做什么。不过，大公司也可能因为一个账号出问题，所以不妨先检查自己的工作账号。方法见第4节。
+- **一般企业：** 从目前公布的内容看，使用 Gemini 的人不需要马上做什么。不过，大公司也可能因为一个账号出问题，所以不妨先检查自己的工作账号。方法见第5节。
 
 ---
 
@@ -67,9 +68,35 @@ tags:
 
 ---
 
+<a id="briefs"></a>
+
+## 4. 短消息：蒸馏、Codex、Claude
+
+<a id="distillation"></a>
+
+### 美国要找出用“蒸馏”复制 AI 的企业
+
+蒸馏是让一个 AI 学习另一个 AI 的回答的训练方法，许多公司都在合法使用。美国国会通过的出口管制法案针对的是其中一种情况：借助虚假账号等手段，暗中大规模复制美国的闭源模型。政府需要查找这类案例，并编制“AI 模型提取攻击者名单”。公布名称之前，会先向相关公司发出警告，并给予答复的机会。被提到最多的是中国公司，但法案没有点名任何一家公司（[TNW](https://thenextweb.com/news/us-chip-law-china-open-weight-ai-models-distillation-list)）。
+
+这项法案目前还没有生效。特朗普总统表示不会签署，但会让它自行生效（[TNW](https://thenextweb.com/news/us-chip-law-china-open-weight-ai-models-distillation-list)）。如果到1月1日他仍未采取行动，法案将不经签署成为法律（[路透社](https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html)）。
+
+<a id="codex-ios"></a>
+
+### OpenAI：在浏览器里直接试用 iPhone 应用
+
+在 Codex Cloud 里描述想做的应用，就可以在对话旁边显示的 iPhone 或 iPad 画面上直接点击试用。面向能够使用 Codex Cloud 的 ChatGPT Plus、Pro 和 Business 用户（[The Decoder](https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/)）。要把做好的应用安装到 iPhone 上，仍然需要装有 Xcode 的 Mac（[TNW](https://thenextweb.com/news/openai-codex-cloud-iphone-apps-without-xcode)）。
+
+<a id="claude-device"></a>
+
+### Anthropic 移除 Claude 应用中的设备识别功能
+
+Anthropic 被发现曾在 Claude 桌面应用中进行一项收集设备识别信息的测试，事先没有告知用户。测试从12月15日持续到27日，涉及使用桌面应用的个人套餐账号中的不到10%。公司解释说，目的是找出批量注册账号或转售使用权的人，测试没有读取聊天、文档或用户输入的内容。公司表示正在从桌面和手机应用中移除这段代码，并删除收集到的信息。如果你使用桌面应用，需要更新到最新版本才能清除残留的代码（[Engadget](https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/)）。
+
+---
+
 <a id="try-today"></a>
 
-## 4. 今天试一试：看看谁登录了你的 AI 账号
+## 5. 今天试一试：看看谁登录了你的 AI 账号
 
 10分钟就够。检查一个你最常用的 AI 服务，以及登录它时使用的账号（例如谷歌账号）。
 
@@ -84,7 +111,7 @@ tags:
 
 <a id="stocks"></a>
 
-## 5. 相关股票
+## 6. 相关股票
 
 以下只是介绍与消息相关的股票，并非买入或卖出建议。
 
@@ -102,7 +129,7 @@ tags:
 
 <a id="term"></a>
 
-## 6. 今日术语：权重
+## 7. 今日术语：权重
 
 **简单来说：** AI 在学习过程中一点点调整出来的大量数字。什么该看得多重，就记录在这些数字里（[斯坦福 HAI](https://hai.stanford.edu/ai-definitions/what-are-weights)）。
 

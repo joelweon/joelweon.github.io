@@ -1,0 +1,71 @@
+# 카드 뉴스 (/cards/, _includes/news_cards.html). 블로그 글과 따로 쓴다. 최신 날짜를 맨 위에 둔다.
+# 순서: 오늘의 인사이트(가장 흥미롭거나 쓸모 있는 소식 1개: 소식, 이유, 활용법) → 새 키워드(용어 1개와 쉬운 뜻)
+#       → 모델 업데이트(알아 두면 쓸모 있는 것만, 최대 3개)
+# 세 언어의 장수와 순서를 맞춘다. 사실은 출처를 확인하고 쓴다.
+- date: 2026-12-30
+  ko:
+  - label: 오늘의 인사이트
+    title: "구글, 제미나이 4 코드 도난"
+    text: "해커가 24~25일 구글의 시험 환경에 들어와 제미나이 4 모델 두 종의 코드를 복사해 갔습니다. 고객 정보에 접근한 흔적은 없다고 합니다. 모델의 핵심인 가중치가 나갔는지는 확인되지 않았습니다."
+  - label: 오늘의 인사이트 · 이유
+    title: "뚫린 곳은 시험 환경"
+    text: "실제 서비스가 아니라 시험 환경이 뚫렸고, 직원 인증 정보와 관련된 취약점이 통로였습니다. 구글 같은 회사도 덜 지켜보는 곳에서 문제가 시작될 수 있다는 뜻입니다."
+  - label: 오늘의 인사이트 · 활용법
+    title: "내 계정과 시험 환경 점검"
+    text: "자주 쓰는 AI 계정에서 모르는 기기를 로그아웃하고 2단계 인증을 켜세요. 시험 환경을 맡고 있다면 접근 권한을 실제 서비스만큼 엄격하게 관리하는지 확인하세요."
+  - label: 새 키워드
+    title: "증류"
+    text: "다른 AI가 내놓은 답을 배워 성능을 따라가는 학습 방법입니다. 많은 회사가 합법적으로 쓰지만, 미국 AI를 몰래 대규모로 베낀 곳을 가려내는 법이 곧 미국에서 발효될 예정입니다."
+  - label: 모델 업데이트 · 오픈AI
+    title: "아이폰 앱을 브라우저에서 시험"
+    text: "코덱스 클라우드로 만든 아이폰·아이패드 앱을 바로 눌러 볼 수 있습니다. 플러스, 프로, 비즈니스 요금제가 대상입니다. 아이폰에 설치하려면 여전히 맥이 필요합니다."
+  - label: 모델 업데이트 · Anthropic
+    title: "Claude 앱의 기기 확인 기능 제거"
+    text: "미리 알리지 않고 시험하던 기기 식별 코드를 없애고, 모은 정보도 지우고 있다고 밝혔습니다. 데스크톱 앱은 최신 버전으로 업데이트해야 남은 코드가 없어집니다."
+  - label: 모델 업데이트 · 카카오
+    title: "카카오톡 AI 비서 '하츠'"
+    text: "초대받은 일부 이용자가 먼저 써 봅니다. 안 읽은 메시지를 요약하고 답장을 씁니다. 정식 출시는 내년 상반기 예정입니다."
+  en:
+  - label: Today's insight
+    title: "Gemini 4 code stolen from Google"
+    text: "On December 24–25, an intruder got into a Google testing environment and copied code for two Gemini 4 models. Google sees no sign that customer data was reached. Whether the weights, the core of a model, were taken is unconfirmed."
+  - label: Today's insight · Why it matters
+    title: "The way in was a test environment"
+    text: "The breach hit a testing environment, not a live service, through a vulnerability involving an employee credential. Even at a company like Google, trouble can start in a place that gets less attention."
+  - label: Today's insight · How to use it
+    title: "Check your account and test setups"
+    text: "In the AI account you use most, sign out devices you don't know and turn on two-step verification. If you look after a test environment, check that access is managed as strictly as in production."
+  - label: New keyword
+    title: "Distillation"
+    text: "Training an AI on another AI's answers so it can catch up. Many companies do this legally, but a U.S. law aimed at those who secretly copy American AI on a huge scale is due to take effect soon."
+  - label: Model update · OpenAI
+    title: "Try iPhone apps in your browser"
+    text: "You can tap through iPhone and iPad apps built in Codex Cloud right away. It's open to Plus, Pro and Business users. Installing the app on an iPhone still takes a Mac."
+  - label: Model update · Anthropic
+    title: "Claude apps drop a device check"
+    text: "Anthropic says it is removing device-identifying code it tested without telling users in advance, and deleting the data it collected. Update the desktop app to clear the leftover code."
+  - label: Model update · Kakao
+    title: "Hearts, KakaoTalk's AI assistant"
+    text: "A limited group of invited users gets it first. It summarizes unread messages and writes replies. The full launch is planned for the first half of next year."
+  zh:
+  - label: 今日洞察
+    title: "谷歌 Gemini 4 代码被盗"
+    text: "12月24日至25日，入侵者进入谷歌的测试环境，复制了两款 Gemini 4 模型的代码。谷歌称没有发现客户数据被访问的迹象。模型最核心的权重是否外流，尚未得到证实。"
+  - label: 今日洞察 · 为什么重要
+    title: "被攻破的是测试环境"
+    text: "出问题的不是正式服务，而是测试环境，突破口是一个与员工登录凭证有关的漏洞。这说明即使是谷歌这样的公司，问题也可能从关注较少的地方开始。"
+  - label: 今日洞察 · 怎么用
+    title: "检查自己的账号和测试环境"
+    text: "在最常用的 AI 账号里，把不认识的设备退出登录，并打开两步验证。如果你负责测试环境，请确认访问权限是否管得和正式环境一样严。"
+  - label: 新关键词
+    title: "蒸馏"
+    text: "让 AI 学习另一个 AI 给出的回答，从而追赶其性能的训练方法。许多公司都在合法使用，但美国一项针对暗中大规模复制美国 AI 的法律即将生效。"
+  - label: 模型更新 · OpenAI
+    title: "在浏览器里试用 iPhone 应用"
+    text: "用 Codex Cloud 制作的 iPhone 和 iPad 应用，可以马上点开试用。面向 Plus、Pro 和 Business 用户。要安装到 iPhone 上，仍然需要 Mac。"
+  - label: 模型更新 · Anthropic
+    title: "Claude 应用移除设备识别功能"
+    text: "Anthropic 表示，正在移除未事先告知用户就进行测试的设备识别代码，并删除收集到的信息。桌面应用需要更新到最新版本，才能清除残留的代码。"
+  - label: 模型更新 · Kakao
+    title: "KakaoTalk 的 AI 助手“Hearts”"
+    text: "由收到邀请的部分用户先行试用。它能总结未读消息、撰写回复。正式上线计划在明年上半年。"
