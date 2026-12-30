@@ -6,27 +6,21 @@ description: 홈택스 연말정산 간소화 자료의 금액을 넣으면 돌�
 image: /assets/img/og-yearend.png
 ---
 <style>
-input:not([type=checkbox]),select{width:100%;height:46px;margin-top:4px;padding:0 12px;font-family:inherit;font-size:17px;font-weight:500;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:4px}
-input:not([type=checkbox]){text-align:right}input::placeholder{color:var(--sub);opacity:1}
-label{display:block;font-weight:500;font-size:15px}
-small{display:block;font-size:13px;color:var(--sub);margin-top:4px}small.won{color:var(--ink);font-weight:500}
-.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acts button{border-color:var(--edge)}.acts button:hover{border-color:var(--ink)}
+small.won{color:var(--ink);font-weight:500}
+@media(min-width:1000px){.title .acts{flex:0 1 420px;justify-content:flex-end}#msg{text-align:right}}
 #msg{flex:0 0 100%;min-height:24px;font-size:14px;color:var(--sub)}
 #form{display:grid;gap:16px;align-content:start}
 details.card{padding:0}
 summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 32px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
-summary h2{margin:0;font-size:20px}summary::after{content:"+";flex:none;width:20px;text-align:center;font-size:24px;line-height:1;color:var(--sub)}details[open]>summary::after{content:"−"}
-summary .save{margin-left:auto;text-align:right;font-size:15px;color:var(--sub)}summary .save.on{color:var(--ok);font-weight:600}
+details.card{overflow:clip}summary:focus-visible{outline-offset:-3px;border-radius:20px}summary h2{margin:0;font-size:20px}summary::after{content:"+";flex:none;width:20px;text-align:center;font-size:24px;line-height:1;color:var(--sub)}details[open]>summary::after{content:"−"}
+summary .save{margin-left:auto;text-align:right;font-size:15px;color:var(--sub)}summary .save.on{padding:4px 12px;border-radius:999px;background:var(--tint);color:var(--ok);font-size:14px;font-weight:600}
 .body{padding:4px 32px 32px}.lead{margin:0 0 16px;font-size:15px;color:var(--sub)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;align-items:start}
-.adds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.step{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border:1px solid var(--line);border-radius:4px;font-size:14px}
-.step button{border:0;padding:0;font-size:20px}.step button:hover{background:var(--bg)}.step [aria-disabled=true]{opacity:.35;cursor:default;background:none}
-.chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding-block:8px;cursor:pointer}.chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--on)}.chk small{font-weight:400}
-.state{margin:20px 0 0;padding:12px 16px;background:var(--bg);border-radius:4px;font-size:15px}
-#ans b{display:block;font-size:clamp(34px,7vw,46px);line-height:1.15;font-weight:600}#ans.get b{color:var(--ok)}#ans.pay b{color:var(--hotink)}#ans p{margin:8px 0 0;font-size:15px;color:var(--sub)}
+.step [aria-disabled=true]{opacity:.35;cursor:default;background:none!important}
+.chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding-block:8px;cursor:pointer}.chk input{margin-top:2px}.chk small{font-weight:400}
+.state{margin:20px 0 0;padding:12px 16px;background:var(--soft);border-radius:12px;font-size:15px}
+#ans b{display:block;font-size:clamp(32px,7vw,42px);line-height:1.2;font-weight:600;letter-spacing:-.02em}#ans.get b{color:var(--ok)}#ans.pay b{color:var(--hotink)}#ans p{margin:8px 0 0;font-size:15px;color:var(--sub)}
 .vs{display:grid;gap:12px;margin-top:20px}.row{display:flex;justify-content:space-between;gap:12px;font-size:15px}.row b{font-weight:600;white-space:nowrap}
-.bar{height:16px;margin-top:4px;background:var(--bg);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--loan);transition:width .2s}.bar.hot i{background:var(--hot)}
 .tips{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.tips h3{margin:0 0 8px;font-size:16px;font-weight:600}.tips ul{margin:0;padding-left:20px;font-size:15px}.tips li{margin-bottom:6px}
 #flow,#rank{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 #flow small,#rank small{font-size:14px}#flow li.key .row{font-size:18px;font-weight:600}
@@ -34,7 +28,7 @@ summary .save{margin-left:auto;text-align:right;font-size:15px;color:var(--sub)}
 #mini{display:none}
 @media(min-width:1000px){.wide{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}.wide #form{grid-column:1;grid-row:1}.wide #result{grid-column:2;grid-row:1;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
 @media(max-width:999px){.wide{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-#mini:not([hidden]){position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--edge);color:var(--ink);text-decoration:none}#mini b{font-size:20px;font-weight:600}body{padding-bottom:64px}}
+#mini:not([hidden]){position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgb(20 30 50/.1);color:var(--ink);text-decoration:none}#mini b{font-size:20px;font-weight:600}body{padding-bottom:64px}}
 @media(max-width:680px){summary{padding:12px 16px}.body{padding:4px 16px 20px}.grid{grid-template-columns:minmax(0,1fr)}.acts button{flex:1 1 40%;padding:0 8px}}
 </style>
 <div class="title"><div class="intro"><h1>연말정산 미리 계산기</h1>

@@ -22,19 +22,20 @@
 {% include pwa.html %}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#14161a);--panel:light-dark(#fff,#1e2126);--field:light-dark(#fff,#14161a);--ink:light-dark(#15181c,#f1f3f5);--sub:light-dark(#4a5058,#c0c5cc);--line:light-dark(#cdd2d8,#3d434b);--edge:light-dark(#868d96,#7a828c);--loan:light-dark(#1d5fc4,#4c8bf0);--on:light-dark(#1d5fc4,#2a66c8);--ok:light-dark(#1a56b4,#8fbcff);--hot:light-dark(#e8590c,#f0763a);--hotink:light-dark(#b03a00,#ffa07a);--tip:light-dark(#fff,#2d323a)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#131519);--panel:light-dark(#fff,#1c1f24);--soft:light-dark(#f3f5f8,#282c33);--field:light-dark(#fff,#16181c);--ink:light-dark(#191d24,#f1f3f5);--sub:light-dark(#565d68,#b4bac3);--line:light-dark(#e7e9ee,#31363d);--edge:light-dark(#8b93a0,#6f7782);--loan:light-dark(#3b76e8,#5b94f2);--on:light-dark(#2563d9,#6ea1f7);--tint:light-dark(#ebf2fe,#21304a);--ok:light-dark(#1d58c0,#8fbcff);--hot:light-dark(#f2804a,#f0854f);--hotink:light-dark(#b03a00,#ffa07a);--hottint:light-dark(#fff3ec,#37261f);--tip:light-dark(#fff,#2d323a);--shadow:0 1px 2px light-dark(rgb(20 30 50/.05),transparent),0 6px 24px light-dark(rgb(20 30 50/.05),transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+p,li,dd,small{word-break:keep-all;overflow-wrap:break-word}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
-/* 여백은 8·16·24·32, 배경은 바탕(bg) > 카드(panel) > 안쪽 상자(bg) 세 층만 쓴다 */
+/* 여백은 8·16·24·32, 배경은 바탕(bg) > 카드(panel) > 안쪽 상자(soft) 세 층만 쓴다. 진한 테두리(edge)는 값을 넣는 칸에만 쓴다 */
 .head,.title,main,footer{width:min(1240px,100% - 32px);margin-inline:auto}
 .head{padding-top:24px}.title{margin-bottom:24px}.title h1{margin:0}.intro{flex:1 1 380px}.intro p{margin:8px 0 0;color:var(--sub)}
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.card{padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.card{padding:32px;background:var(--panel);border-radius:20px;box-shadow:var(--shadow)}
 .card>:last-child{margin-bottom:0}
 footer{padding:24px 0;font-size:14px;color:var(--sub)}
 .top{margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.theme-toggle{display:flex;align-items:center;gap:8px;padding:0 14px;border-color:var(--line);border-radius:999px}
+.theme-toggle{display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:999px;font-size:14px}
 .theme-toggle [data-icon]{display:none}
 [data-theme-choice=system] [data-icon=system],[data-theme-choice=light] [data-icon=light],[data-theme-choice=dark] [data-icon=dark]{display:inline}
 .links{display:flex;gap:20px}.home{display:inline-flex;align-items:center;min-height:44px;color:var(--sub);text-decoration:none}
@@ -42,10 +43,28 @@ h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin-top:0;margin-bottom:24
 h2{font-size:22px;line-height:1.25;margin-top:0;margin-bottom:16px;font-weight:600}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 [hidden]{display:none!important}
-button{font-family:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+button{font-family:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer;transition:background .15s}
+.head button,.acts button{box-shadow:var(--shadow)}.card button{background:var(--soft)}
+@media(hover:hover){button:hover{background:var(--tint)!important}}
+/* 입력 칸 */
+label{display:block;font-weight:500;font-size:15px}
+input:not([type=radio],[type=checkbox]),select{width:100%;height:48px;margin-top:4px;padding:0 14px;font-family:inherit;font-size:17px;font-weight:500;color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:12px;transition:border-color .15s,box-shadow .15s}
+input:not([type=radio],[type=checkbox]){text-align:right}input::placeholder{color:var(--sub);opacity:1}
+:is(input:not([type=radio],[type=checkbox]),select):focus{outline:2px solid transparent;border-color:var(--on);box-shadow:0 0 0 3px color-mix(in srgb,var(--on) 28%,transparent)}
+select{appearance:none;padding-right:40px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(-45deg,transparent 50%,var(--sub) 50%);background-size:6px 6px;background-position:right 20px center,right 14px center;background-repeat:no-repeat}
+small{display:block;font-size:13px;font-weight:400;color:var(--sub);margin-top:4px}
+.chk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--on)}
+/* 금액 버튼: 세 단위를 한 줄로 묶는다 */
+.adds{display:grid;grid-template-columns:repeat(3,1fr);margin-top:6px;background:var(--soft);border-radius:12px}
+.step{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:13px;color:var(--sub)}
+.step+.step{box-shadow:-1px 0 var(--line)}
+.step button{padding:0;font-size:18px;font-weight:400;background:none}
+@media(pointer:fine){.step button{min-height:36px}}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar{height:10px;margin-top:6px;background:var(--soft);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--loan);border-radius:999px;transition:width .2s}.bar.hot i{background:var(--hot)}
 .title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:680px){.head,.title,main,footer{width:calc(100% - 24px)}.card{padding:20px 16px}}
+@media(max-width:680px){.head,.title,main,footer{width:calc(100% - 24px)}.card{padding:24px 16px;border-radius:16px}}
 </style></head><body>
 <header class="head">
 <div class="top"><nav class="links"><a class="home" href="/">DevL</a><a class="home" href="/tools/">Tools</a></nav>{% include theme_toggle.html %}</div>
