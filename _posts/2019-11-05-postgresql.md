@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: PostgreSQL
+description: "PostgreSQL 접속 명령과 테이블 보기, DB Lock 확인, 시퀀스 초기화, enum 값 추가와 삭제 SQL을 모았습니다."
 section: database
 tags:
 - postgresql

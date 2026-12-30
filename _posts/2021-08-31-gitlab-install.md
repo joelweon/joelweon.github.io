@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: WSL에서 gitlab 설치하기
+description: "WSL 우분투 20.04에 GitLab을 설치하고 IP와 포트를 바꾸는 방법, gitlab-ctl 명령과 초기 관리자 계정 설정까지 정리했습니다."
 section: server
 tags:
 - git

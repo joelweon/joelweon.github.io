@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "PostgreSQL 命令与查询"
+description: "PostgreSQL 常用操作：psql 连接、查看表、检查数据库锁、重置序列，以及添加和删除 enum 值。"
 section: database
 tags:
 - postgresql

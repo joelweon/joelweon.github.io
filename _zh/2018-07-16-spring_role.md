@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "Spring Security 认证与授权"
+description: "通过代码了解 Spring Security 的 RoleHierarchyImpl 如何自动为管理员赋予 ROLE_USER 等下级权限。"
 section: backend
 tags:
 - spring

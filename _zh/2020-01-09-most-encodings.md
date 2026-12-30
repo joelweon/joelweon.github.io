@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Web 上最常用的编码"
+description: "截至 2019 年 8 月网页上最常用的字符编码排名：UTF-8 以 93.8% 位居第一，其后是 ISO-8859-1 和 Windows-1251。"
 section: web
 tags:
 - encoding

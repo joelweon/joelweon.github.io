@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Design patterns (structural) with Java"
+description: "Structural design patterns with Java examples: adapter, bridge, composite, decorator, facade, flyweight and proxy."
 section: study
 tags:
 - design-pattern

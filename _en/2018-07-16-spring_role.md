@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "Spring Security authentication & authorization"
+description: "A look at the code where Spring Security's RoleHierarchyImpl automatically gives an admin the lower roles such as ROLE_USER."
 section: backend
 tags:
 - spring

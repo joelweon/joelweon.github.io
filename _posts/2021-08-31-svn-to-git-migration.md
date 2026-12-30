@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: git-svn을 이용한 마이그레이션
+description: "git svn으로 SVN 저장소를 커밋 기록과 작성자까지 살려 Git으로 옮기는 순서와, 진행하며 만난 오류를 정리했습니다."
 section: tools
 tags:
 - git

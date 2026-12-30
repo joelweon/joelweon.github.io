@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Cookies"
+description: "JavaScript code that uses a dated cookie to stop showing a popup for the day, and only opens the popup until a set end date."
 section: web
 tags:
 - cookie

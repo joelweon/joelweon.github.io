@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: WSL 설치하기
+description: "윈도우에서 WSL 2를 켜고 우분투를 설치하는 순서, 버전 확인과 변경, 종료, netstat 사용법까지 정리했습니다."
 section: server
 tags:
 - wsl

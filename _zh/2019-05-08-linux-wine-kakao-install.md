@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Linux 安装 Wine（+ KakaoTalk）"
+description: "按 Ubuntu 版本添加 WineHQ 仓库并安装 Wine，在 Linux 上使用 KakaoTalk 的方法。"
 section: etc
 tags:
 - linux

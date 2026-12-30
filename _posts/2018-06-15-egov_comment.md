@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 전자정부 표준프레임워크 공통컴포넌트 코멘트
+description: "전자정부 표준프레임워크 공통컴포넌트 2.0 테이블과 컬럼에 한글 설명을 다는 COMMENT ON SQL 모음입니다."
 section: backend
 tags:
 - egov

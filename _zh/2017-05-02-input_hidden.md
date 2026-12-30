@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "设置 input 必填值并提交数据"
+description: "设为 disabled 的复选框不会提交值。本文介绍再加一个 hidden input，把必填值一起提交到服务器的方法。"
 section: backend
 tags:
 - html

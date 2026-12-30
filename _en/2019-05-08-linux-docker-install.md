@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Installing Docker on Linux"
+description: "Steps to install Docker CE on Ubuntu from the apt repository, followed by a few docker commands you will use right after."
 section: server
 tags:
 - linux

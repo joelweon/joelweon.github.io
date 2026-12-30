@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "安装 WSL"
+description: "在 Windows 上启用 WSL 2 并安装 Ubuntu 的步骤，以及查看和更改版本、关闭 WSL、使用 netstat 的方法。"
 section: server
 tags:
 - wsl

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "eGov Validator"
+description: "整理 eGovFrame validator 的配置：context-validator.xml 与 validator-rules.xml 的作用、表单名称以及 beanValidator 的用法。"
 section: backend
 tags:
 - egov

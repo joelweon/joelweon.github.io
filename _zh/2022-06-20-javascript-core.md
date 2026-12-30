@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "JavaScript 核心概念"
+description: "整理 JavaScript 核心概念：var 与 let 的区别、提升、执行上下文、词法环境、闭包和事件循环。"
 section: frontend
 tags:
 - javascript

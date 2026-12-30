@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Making an Input Required and Submitting Its Value"
+description: "A disabled checkbox does not submit its value. Add a hidden input next to it so the required value still reaches the server (JSP, JSTL)."
 section: backend
 tags:
 - html

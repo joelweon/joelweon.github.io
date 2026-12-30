@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "Oracle 合并列"
+description: "Oracle SQL 示例：用 LISTAGG 将多行的列值合并为一行，并用 RPAD 补足位数。"
 section: database
 tags:
 - oracle

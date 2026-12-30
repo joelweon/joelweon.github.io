@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Granting permissions from the command line on Windows (icacls)"
+description: "Grant folder permissions on Windows with the icacls command, and what the permission letters F, M, RX, R, W and D mean."
 section: tools
 tags:
 - windows

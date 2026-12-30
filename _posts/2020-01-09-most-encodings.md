@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: the most common encodings
+description: "2019년 8월 기준 웹에서 가장 많이 쓰인 문자 인코딩 순위. UTF-8이 93.8%로 1위이고 EUC-KR은 0.3%입니다."
 section: web
 tags:
 - encoding

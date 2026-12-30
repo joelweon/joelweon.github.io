@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "DBMS_OUTPUT.PUT_LINE: SQL Developer vs. DBeaver"
+description: "How to see DBMS_OUTPUT.PUT_LINE output in SQL Developer and in DBeaver: the setting each tool needs and where the result appears."
 section: database
 tags:
 - oracle

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JEUS webserver 설정
+description: "JEUS에서 WebtoB 연결 실패 오류가 날 때 wscfl로 설정을 다시 만들고, 8080 포트 충돌을 고치고, WebtoB를 윈도우 서비스로 등록하는 방법입니다."
 section: server
 tags:
 - jeus

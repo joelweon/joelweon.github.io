@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 쿠키 
+description: "자바스크립트 쿠키로 팝업의 오늘 하루 보지 않기를 만드는 코드. 날짜를 붙인 쿠키를 확인하고 정한 날짜까지만 팝업을 띄웁니다."
 section: web
 tags:
 - cookie

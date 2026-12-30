@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "JEUS webserver 配置"
+description: "解决 JEUS 连接 WebtoB 失败的方法：用 wscfl 重新生成配置，处理 8080 端口冲突，并将 WebtoB 注册为 Windows 服务。"
 section: server
 tags:
 - jeus

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "设计模式（结构型模式）with JavaScript"
+description: "列出 13 种 JavaScript 设计模式，并用 ES6 class 语法讲解其中的构造器（Constructor）模式。"
 section: study
 tags:
 - design-pattern

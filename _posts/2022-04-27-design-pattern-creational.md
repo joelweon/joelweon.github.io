@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Design pattern(creational 생성 패턴) with Java
+description: "싱글톤을 안전하게 만드는 여섯 가지 방법과 팩토리 메서드, 추상 팩토리, 빌더, 프로토타입 등 생성 패턴을 자바 예제로 정리했습니다."
 section: study
 tags:
 - design-pattern

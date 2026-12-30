@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Installing Wine on Linux (+ KakaoTalk)"
+description: "How to add the right WineHQ repository for your Ubuntu version, install Wine, and run KakaoTalk on Linux."
 section: etc
 tags:
 - linux

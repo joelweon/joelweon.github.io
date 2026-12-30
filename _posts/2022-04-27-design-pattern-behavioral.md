@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Design pattern(behavioral 행동 패턴) with Java
+description: "책임 연쇄, 커맨드, 옵저버, 상태, 전략, 템플릿 메서드, 방문자 등 디자인 패턴의 행동 패턴을 자바 예제로 정리했습니다."
 section: study
 tags:
 - design-pattern

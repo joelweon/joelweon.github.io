@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "eGovFrame Common Components: SQL Table and Column Comments"
+description: "A collection of COMMENT ON SQL statements that add descriptions to the tables and columns of the eGovFrame common components 2.0."
 section: backend
 tags:
 - egov

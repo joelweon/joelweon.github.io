@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: linux wine 설치(+kakaoTalk)
+description: "우분투 버전별 저장소를 추가해 Wine을 설치하고 리눅스에서 카카오톡을 쓰는 방법을 정리했습니다."
 section: etc
 tags:
 - linux

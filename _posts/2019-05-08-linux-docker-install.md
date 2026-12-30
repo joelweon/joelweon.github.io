@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: linux docker 설치
+description: "우분투에 apt 저장소를 추가해 Docker CE를 설치하는 순서와, 설치 뒤 자주 쓰는 docker 명령을 정리했습니다."
 section: server
 tags:
 - linux

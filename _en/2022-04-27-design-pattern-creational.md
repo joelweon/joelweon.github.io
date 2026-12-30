@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Design patterns (creational) with Java"
+description: "Creational design patterns with Java examples: six ways to write a singleton, factory method, abstract factory, builder and prototype."
 section: study
 tags:
 - design-pattern

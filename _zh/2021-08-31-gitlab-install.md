@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "在 WSL 中安装 GitLab"
+description: "在 WSL 的 Ubuntu 20.04 上安装 GitLab，修改 IP 和端口，并整理 gitlab-ctl 命令与初始管理员账号设置。"
 section: server
 tags:
 - git

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Design pattern(structural 구조 패턴) with JavaScript
+description: "자바스크립트 디자인 패턴 13가지 목록과, 그중 생성자(Constructor) 패턴을 ES6 class 문법으로 설명한 글입니다."
 section: study
 tags:
 - design-pattern

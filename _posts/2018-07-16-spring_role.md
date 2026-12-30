@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 스프링 시큐리티 인증&권한부여
+description: "스프링 시큐리티의 RoleHierarchyImpl이 관리자에게 하위 권한(ROLE_USER 등)을 자동으로 붙여 주는 과정을 코드로 살펴봅니다."
 section: backend
 tags:
 - spring

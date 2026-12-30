@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "Jenkins with JEUS"
+description: "Installing Jenkins as a Windows service, building SVN source with Maven, and deploying the result to JEUS 6, with screenshots."
 section: server
 tags:
 - jenkins

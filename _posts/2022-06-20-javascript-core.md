@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JavaScript Core
+description: "var와 let의 차이, 호이스팅, 실행 컨텍스트, 렉시컬 환경, 클로저, 이벤트 루프까지 자바스크립트 핵심 개념을 정리했습니다."
 section: frontend
 tags:
 - javascript

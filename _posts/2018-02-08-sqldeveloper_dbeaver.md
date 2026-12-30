@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: DBMS_OUTPUT.PUT_LINE 차이점
+description: "DBMS_OUTPUT.PUT_LINE 출력을 SQL Developer와 DBeaver에서 보는 방법의 차이. 도구마다 필요한 설정과 결과가 나오는 위치를 비교했습니다."
 section: database
 tags:
 - oracle

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "使用 git-svn 从 SVN 迁移到 Git"
+description: "使用 git svn 将 SVN 仓库连同提交记录和作者一起迁移到 Git 的步骤，以及过程中遇到的错误。"
 section: tools
 tags:
 - git

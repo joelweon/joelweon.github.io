@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Angular modules"
+description: "What core, shared and feature modules each hold in an Angular app, and how they import one another."
 section: frontend
 tags:
 - angular

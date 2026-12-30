@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "设计模式（创建型模式）with Java"
+description: "用 Java 示例整理创建型设计模式：单例的六种写法、工厂方法、抽象工厂、建造者和原型模式。"
 section: study
 tags:
 - design-pattern

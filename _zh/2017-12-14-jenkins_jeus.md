@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "Jenkins 与 JEUS 搭配使用"
+description: "图文整理：将 Jenkins 安装为 Windows 服务，用 Maven 构建 SVN 源码并部署到 JEUS 6 的过程。"
 section: server
 tags:
 - jenkins

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Windows 符号链接"
+description: "用 Windows 的 mklink /d 命令创建文件夹符号链接，示例为连接项目的上传目录与 JEUS 部署目录。"
 section: tools
 tags:
 - windows

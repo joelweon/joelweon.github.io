@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "复制 VO 的方法"
+description: "使用 Apache Commons BeanUtils 的 copyProperties，一次性复制 VO 之间同名字段的值。"
 section: backend
 tags:
 - java

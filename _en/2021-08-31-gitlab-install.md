@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Installing GitLab on WSL"
+description: "Install GitLab on Ubuntu 20.04 under WSL, change its IP and port, use the gitlab-ctl commands, and set up the first admin account."
 section: server
 tags:
 - git

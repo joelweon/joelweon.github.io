@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Windows에서 명령어로 권한부여(icacls)
+description: "윈도우 icacls 명령으로 폴더 권한을 주는 방법과 F, M, RX, R, W, D 권한 글자의 뜻을 정리했습니다."
 section: tools
 tags:
 - windows

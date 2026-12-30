@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "JavaScript core concepts"
+description: "Core JavaScript concepts: var vs let, hoisting, execution context, lexical environment, closures and the event loop."
 section: frontend
 tags:
 - javascript

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "设计模式（结构型模式）with Java"
+description: "用 Java 示例整理结构型设计模式：适配器、桥接、组合、装饰器、外观、享元和代理模式。"
 section: study
 tags:
 - design-pattern

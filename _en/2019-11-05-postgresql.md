@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "PostgreSQL commands and queries"
+description: "PostgreSQL notes: connect with psql, list tables, check database locks, reset a sequence, and add or delete enum values."
 section: database
 tags:
 - postgresql

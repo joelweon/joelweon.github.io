@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "eGov Validator"
+description: "Setting up the eGovFrame validator: what context-validator.xml and validator-rules.xml do, how form names are matched, and using beanValidator."
 section: backend
 tags:
 - egov

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "设计模式（行为型模式）with Java"
+description: "用 Java 示例整理行为型设计模式：责任链、命令、观察者、状态、策略、模板方法、访问者等。"
 section: study
 tags:
 - design-pattern

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "Combining columns in Oracle"
+description: "Oracle SQL examples for joining column values from several rows into one line with LISTAGG, and padding a value with RPAD."
 section: database
 tags:
 - oracle

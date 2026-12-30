@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Linux 安装 Docker"
+description: "在 Ubuntu 上添加 apt 仓库并安装 Docker CE 的步骤，以及安装后常用的 docker 命令。"
 section: server
 tags:
 - linux

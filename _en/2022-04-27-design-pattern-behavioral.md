@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Design patterns (behavioral) with Java"
+description: "Behavioral design patterns with Java examples: chain of responsibility, command, observer, state, strategy, template method, visitor and more."
 section: study
 tags:
 - design-pattern

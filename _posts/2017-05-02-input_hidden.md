@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: input 필수값 설정 및 데이터 넘기기
+description: "체크박스를 disabled로 두면 값이 서버로 넘어가지 않습니다. hidden input을 하나 더 두어 필수값을 함께 보내는 방법입니다."
 section: backend
 tags:
 - html

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Cookie"
+description: "用 JavaScript Cookie 实现弹窗今日不再显示的代码：检查带日期的 Cookie，并且只在指定日期之前弹出窗口。"
 section: web
 tags:
 - cookie

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: egov validator
+description: "전자정부프레임워크 validator 설정 정리. context-validator.xml과 validator-rules.xml의 역할, 폼 이름과 beanValidator 사용법을 적었습니다."
 section: backend
 tags:
 - egov

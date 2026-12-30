@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "电子政务标准框架（eGovFrame）公共组件：SQL 表与字段注释"
+description: "为 eGovFrame 公共组件 2.0 的表和字段添加说明的 COMMENT ON SQL 语句合集。"
 section: backend
 tags:
 - egov

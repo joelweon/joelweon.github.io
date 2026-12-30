@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Design patterns (structural) with JavaScript"
+description: "A list of 13 JavaScript design patterns, with the constructor pattern explained using the ES6 class syntax."
 section: study
 tags:
 - design-pattern

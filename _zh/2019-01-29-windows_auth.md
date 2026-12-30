@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "在 Windows 中用命令授予权限（icacls）"
+description: "用 Windows 的 icacls 命令授予文件夹权限，并整理 F、M、RX、R、W、D 等权限字母的含义。"
 section: tools
 tags:
 - windows

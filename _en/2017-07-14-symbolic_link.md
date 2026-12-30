@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Symbolic Links on Windows"
+description: "How to create a directory symbolic link on Windows with mklink /d, using upload folders shared between a project and a JEUS deployment."
 section: tools
 tags:
 - windows

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: VO 복사 메서드
+description: "Apache Commons BeanUtils의 copyProperties로 이름이 같은 VO 필드 값을 한 번에 복사하는 방법입니다."
 section: backend
 tags:
 - java

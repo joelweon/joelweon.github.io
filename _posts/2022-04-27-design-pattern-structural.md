@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Design pattern(structural 구조 패턴) with Java
+description: "어댑터, 브릿지, 컴포짓, 데코레이터, 퍼사드, 플라이웨이트, 프록시 등 디자인 패턴의 구조 패턴을 자바 예제로 정리했습니다."
 section: study
 tags:
 - design-pattern

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 윈도우 심볼릭 링크
+description: "윈도우 mklink /d 명령으로 폴더 심볼릭 링크를 만드는 방법. JEUS 배포 폴더와 프로젝트의 업로드 폴더를 연결한 예시입니다."
 section: tools
 tags:
 - windows

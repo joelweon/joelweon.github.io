@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Angular 模块"
+description: "整理 Angular 的核心模块、共享模块和特性模块各自包含的内容，以及它们之间的 import 关系。"
 section: frontend
 tags:
 - angular

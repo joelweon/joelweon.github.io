@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Most Common Encodings on the Web"
+description: "The most used character encodings on the web as of August 2019. UTF-8 leads with 93.8%, followed by ISO-8859-1 and Windows-1251."
 section: web
 tags:
 - encoding

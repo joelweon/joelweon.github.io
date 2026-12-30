@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: JEUSMain.xml 설명
+description: "JEUS 6의 JEUSMain.xml 설정 파일을 항목마다 주석으로 설명했습니다. node, engine-container, base-port 같은 항목의 뜻을 볼 수 있습니다."
 section: server
 tags:
 - jeus

@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: Angular Module
+description: "Angular의 핵심 모듈, 공유 모듈, 기능 모듈이 각각 무엇을 담고 서로 어떻게 import하는지 정리했습니다."
 section: frontend
 tags:
 - angular

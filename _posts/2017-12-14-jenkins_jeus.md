@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: jenkins with JEUS
+description: "Jenkins를 윈도우 서비스로 설치하고 SVN 소스를 Maven으로 빌드해 JEUS 6에 배포하는 과정을 화면과 함께 정리했습니다."
 section: server
 tags:
 - jenkins

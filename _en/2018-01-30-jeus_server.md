@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: "JEUS webserver setup"
+description: "Fixing a failed JEUS to WebtoB connection: regenerate the config with wscfl, resolve the port 8080 conflict, and register WebtoB as a Windows service."
 section: server
 tags:
 - jeus

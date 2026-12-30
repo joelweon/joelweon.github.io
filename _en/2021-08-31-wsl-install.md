@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Installing WSL"
+description: "Turn on WSL 2 on Windows and install Ubuntu, then check or change the WSL version, shut it down, and use netstat inside it."
 section: server
 tags:
 - wsl

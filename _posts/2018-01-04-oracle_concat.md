@@ -1,6 +1,7 @@
 ---
 layout:  post
 title: 오라클 컬럽합치기
+description: "오라클에서 여러 행의 컬럼 값을 LISTAGG로 한 줄에 합치고, RPAD로 빈자리를 채우는 SQL 예시입니다."
 section: database
 tags:
 - oracle

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Migrating from SVN to Git with git-svn"
+description: "Move an SVN repository to Git with git svn while keeping commit history and authors, plus the errors I ran into along the way."
 section: tools
 tags:
 - git

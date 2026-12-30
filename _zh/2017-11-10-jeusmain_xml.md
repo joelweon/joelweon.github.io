@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "JEUSMain.xml 说明"
+description: "逐项注释说明 JEUS 6 的 JEUSMain.xml 配置文件，包括 node、engine-container、base-port 等项的含义。"
 section: server
 tags:
 - jeus

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "JEUSMain.xml Explained"
+description: "The JEUS 6 JEUSMain.xml configuration file explained line by line, including node, engine-container, base-port and sequential-start."
 section: server
 tags:
 - jeus
