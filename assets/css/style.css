@@ -91,6 +91,7 @@ tbody tr:nth-child(odd) td, tbody tr:nth-child(odd) th { background-color: var(-
 .post-langs { margin-bottom: 1rem; }
 .post-lang { margin-right: .75rem; font-size: .9rem; }
 .related { border-top-color: var(--line); }
+.comments { margin-top: 3rem; }
 
 /* 카드 뉴스 화면 (news_cards.html): 옆으로 밀거나 버튼으로 넘긴다. 넓은 화면은 두 장씩 */
 .news-cards { margin: 2rem 0 3rem; }

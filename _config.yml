@@ -15,7 +15,7 @@ github_username:  joelweon
 google-analytics:
   id: "G-M0CB2REE61"
 
-exclude: ['node_modules', 'threejs-keyframes', 'CLAUDE.md', 'docs', 'README.md']
+exclude: ['node_modules', 'threejs-keyframes', 'CLAUDE.md', 'docs', 'README.md', 'main.jpg']
 
 # 검색엔진 소유 확인 (공개되는 값). _includes/seo.html 이 메인에 넣는다. 지우면 확인이 풀린다
 google_site_verification: YOS-0eM3smoVVcK6R4mC3w8O-BlZVq7H_5J7A0OfmH8

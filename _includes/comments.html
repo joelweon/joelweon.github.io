@@ -1,0 +1,48 @@
+{%- comment %}
+  댓글 (giscus). 댓글은 이 저장소의 GitHub Discussions > Announcements 에 쌓이고, 지우거나 숨기는 것도 거기서 한다.
+  글은 post.html, 도구 페이지는 tool.html(이름은 주소: loan, yearend)이 넣는다. 다른 화면은 `include comments.html term="cards"` 처럼 이름을 정해 넣는다.
+  댓글 묶음은 이름(글은 파일명)으로 찾으므로 세 언어가 함께 쓴다. 파일명이나 이름을 바꾸면 전에 달린 댓글과 끊어진다.
+{% endcomment %}
+{%- assign comments_lang = page.lang | default: "ko" %}
+{%- assign comments_ui = site.data.ui[comments_lang].comments %}
+{%- assign comments_file = page.path | split: "/" | last | remove: ".md" %}
+<section class="comments" hidden>
+  <h2>{{ comments_ui.title }}</h2>
+  <div class="giscus" id="comments"></div>
+</section>
+<script>
+(function () {
+  var box = document.getElementById('comments');
+  function theme() { return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'transparent_dark'; }
+  function paint() {
+    var frame = box.querySelector('iframe:not(.giscus-frame--loading)');
+    if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+  }
+
+  var script = document.createElement('script');
+  var options = {
+    repo: 'joelweon/joelweon.github.io',
+    repoId: 'MDEwOlJlcG9zaXRvcnkxMDQ3MTQ5OTM=',
+    category: 'Announcements',
+    categoryId: 'DIC_kwDOBj3S8c4DOvU-',
+    mapping: 'specific',
+    term: {{ include.term | default: comments_file | jsonify }},
+    strict: '1',
+    reactionsEnabled: '1',
+    inputPosition: 'top',
+    lang: {{ comments_ui.lang | jsonify }},
+    loading: 'lazy',
+    theme: theme()
+  };
+  for (var name in options) script.dataset[name] = options[name];
+  script.src = 'https://giscus.app/client.js';
+  script.crossOrigin = 'anonymous';
+  // 불러오지 못하면(오프라인, 차단) 제목도 보이지 않게 둔다
+  script.onload = function () { box.parentNode.hidden = false; };
+  document.head.appendChild(script);
+
+  document.addEventListener('themechange', paint);
+  // 댓글창이 뜨기 전에 바꾼 테마는 댓글창이 준비됐다고 보내는 메시지(높이 등)를 받을 때 맞춘다. iframe 의 load 는 준비보다 이르다
+  window.addEventListener('message', function (e) { if (e.origin === 'https://giscus.app') paint(); });
+})();
+</script>

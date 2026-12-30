@@ -3216,6 +3216,182 @@
         "loan/index.html",
         "yearend/index.html"
       ]
+    },
+    {
+      "id": "W-80",
+      "date": "2026-12-30",
+      "epic": "E1",
+      "category": "문서",
+      "status": "완료",
+      "title": "README 를 홈 캡처와 짧은 소개로 줄이기",
+      "summary": "README 에 현재 홈 캡처를 넣고 로컬 실행·갤러리 빌드 안내를 뺐다.",
+      "cause": "예전 README 에 있던 배경 캡처가 빠졌고, 로컬 실행 안내는 필요 없었다 (사용자 요청).",
+      "result": "1) 현재 홈 첫 화면을 main.jpg 로 새로 캡처해 맨 위에 둠\n2) 로컬 실행·Three.js 갤러리 빌드 절을 삭제 (같은 내용이 CLAUDE.md 에 있음)\n3) main.jpg 는 _config.yml exclude 에 넣어 사이트에 발행하지 않음\n4) 폴더 절도 삭제. 캡처·소개·라이선스만 남김",
+      "tests": [
+        {
+          "cmd": "python3 .githooks/check-sensitive.py README.md",
+          "result": "종료 코드 0",
+          "ok": true
+        },
+        {
+          "cmd": "main.jpg 를 열어 눈으로 확인",
+          "result": "광고·개인정보 없음, 아이콘 정상",
+          "ok": true
+        }
+      ],
+      "files": [
+        "README.md",
+        "main.jpg",
+        "_config.yml"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "W-81",
+      "date": "2026-12-30",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "글과 주요 화면에 giscus 댓글 넣기",
+      "summary": "모든 글, 카드 뉴스, 로드맵, 도구 목록 아래에 GitHub Discussions 로 쌓이는 댓글창을 넣었다",
+      "cause": "GitHub Pages 는 서버를 띄울 수 없어 댓글을 받을 방법이 없었다. 글뿐 아니라 다른 화면에도 넣자는 요청이 있었다",
+      "result": "1) `_includes/comments.html` 하나로 글(세 언어 528개), 카드 뉴스, 로드맵, 도구 목록에 댓글창이 나온다\n2) 댓글 묶음은 글 파일명으로 찾아 같은 글의 세 언어판이 함께 쓴다. 파일명을 바꾸면 전 댓글과 끊어진다\n3) 언어와 테마가 블로그를 따라간다. 댓글창이 뜨기 전에 바꾼 테마는 iframe load 때 보내면 가끔 놓쳐, giscus 가 보내는 메시지를 받을 때 맞춘다\n4) giscus 를 불러오지 못하면 댓글 구역을 통째로 숨긴다",
+      "options": [
+        {
+          "name": "글 + 이야깃거리가 있는 화면",
+          "chosen": true,
+          "pros": [
+            "소식·로드맵·도구에 대한 의견을 그 자리에서 받는다",
+            "길목 화면은 가볍게 남는다"
+          ],
+          "cons": [
+            "새 화면을 만들 때 넣을지 정해야 한다"
+          ]
+        },
+        {
+          "name": "글에만",
+          "chosen": false,
+          "pros": [
+            "가장 단순하다"
+          ],
+          "cons": [
+            "카드 뉴스·로드맵·도구에 의견을 남길 곳이 없다"
+          ]
+        },
+        {
+          "name": "모든 화면",
+          "chosen": false,
+          "pros": [
+            "어디서나 남길 수 있다"
+          ],
+          "cons": [
+            "메인·목록·404 는 이야기할 내용이 없어 빈 댓글창만 쌓인다",
+            "금액을 넣는 계산기 화면에 외부 스크립트가 들어간다"
+          ]
+        }
+      ],
+      "reason": "의견이 생길 내용이 있는 화면인지, 개인 금액을 넣는 화면인지를 기준으로 나눴다. 계산기는 채널톡과 같은 기준으로 빼고 의견은 도구 목록에서 받는다 (W-82 에서 요청에 따라 계산기에도 넣었다)",
+      "terms": [
+        {
+          "term": "giscus",
+          "desc": "댓글을 이 저장소의 GitHub Discussions 에 저장하는 댓글창. 글 아래와 카드 뉴스·로드맵·도구 목록에 쓴다",
+          "cat": "블로그 구조"
+        }
+      ],
+      "tests": [
+        {
+          "cmd": "빌드된 HTML 검사 (Docker jekyll)",
+          "result": "글 528개 모두 있음, 메인·목록·태그·404·계산기 12개에는 없음. 세 언어의 댓글 묶음 이름 목록이 같음",
+          "ok": true
+        },
+        {
+          "cmd": "playwright 첫 구현: 댓글창이 뜨기 전에 테마 바꾸기",
+          "result": "두 번째 실행에서 색이 바뀌지 않음. 메시지 방식으로 고침",
+          "ok": false
+        },
+        {
+          "cmd": "playwright 고친 뒤 23개 경우 (언어·화면·시스템 테마 반대·뜨기 전 전환 11회·댓글창 다시 불러오기·폭 360px·차단)",
+          "result": "23개 통과, 가로 넘침 없음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_includes/comments.html",
+        "_layouts/post.html",
+        "_includes/news_cards.html",
+        "_includes/roadmap.html",
+        "tools.html",
+        "_data/ui.yml",
+        "assets/css/style.css",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ],
+      "updated": "2026-12-30"
+    },
+    {
+      "id": "W-82",
+      "date": "2026-12-30",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "계산기 두 화면에도 댓글 넣기",
+      "summary": "주담대·연말정산 계산기 맨 아래에 한국어 댓글창을 넣었다",
+      "cause": "W-81 에서는 금액을 넣는 화면이라 계산기를 뺐는데, 계산기 하단에도 넣어 달라는 요청이 있었다",
+      "result": "1) `_layouts/tool.html` 에 넣어 새 도구를 만들어도 자동으로 나온다. 댓글 묶음 이름은 주소(`loan`, `yearend`)다\n2) 다른 카드와 같은 상자 모양으로 바닥글 위에 둔다\n3) 두 계산기의 안내에 댓글은 GitHub 에 공개로 남으니 개인 금액을 적지 말라는 문장을 더했다",
+      "tests": [
+        {
+          "cmd": "playwright 34개 경우 (앞의 23개 + 계산기 11개)",
+          "result": "34개 통과, 가로 넘침 없음",
+          "ok": true
+        },
+        {
+          "cmd": "playwright 계산기에 값을 넣고 giscus 로 가는 요청 주소·본문 확인 (폭 360·1440px)",
+          "result": "다시 계산됨, 스크립트 오류 0, 넣은 값이 나가지 않음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py",
+          "result": "고친 줄은 걸리지 않음. yearend 의 기존 세법 금액 16건은 전부터 있던 오탐",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_layouts/tool.html",
+        "_includes/comments.html",
+        "loan/index.html",
+        "yearend/index.html",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "W-83",
+      "date": "2026-12-30",
+      "epic": "E1",
+      "category": "문서",
+      "status": "완료",
+      "title": "구조 문서 업데이트 (7f7182b 기준)",
+      "summary": "카드 뉴스와 도구 페이지 틀을 구성요소에 더하고, 계산기 흐름과 외부 연동을 지금 코드에 맞췄다",
+      "cause": "마지막 분석(dcb2457) 뒤 커밋 5개와 커밋 전 변경(댓글, README)에서 카드 뉴스 화면이 새로 생기고 계산기 계산 방식이 바뀌었다. 업데이트 요청이 있었다.",
+      "result": "1) 구성요소에 카드 뉴스, 도구 페이지 틀 추가. 주요 흐름에 카드 뉴스 올리기 추가\n2) 주담대 계산기 흐름에 평균 소득 기준(dsrInc)과 생애최초 감면 한도 추가\n3) 데이터에 카드 뉴스와 댓글 위치 추가\n4) 예전부터 틀려 있던 곳 고침: 주제 수 9개, 홈도 Google Fonts 사용, 로드맵도 jsDelivr 사용, jQuery 는 쓰지 않음, 채널톡은 도구 목록에도 나옴\n5) 빠져 있던 확인 필요 절 추가 (채널톡 표시 EL-55, DSR 소득 기준 EL-58)",
+      "tests": [
+        {
+          "cmd": "문서에 적은 경로가 실제로 있는지 스크립트로 대조",
+          "result": "예시 경로와 폴더를 줄여 쓴 이름 말고는 모두 있음",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py .dev-studio/docs/ARCHITECTURE.md",
+          "result": "종료 코드 0",
+          "ok": true
+        }
+      ],
+      "files": [
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ]
     }
   ]
 }
