@@ -2853,6 +2853,27 @@
       "files": [
         ".dev-studio/docs/ARCHITECTURE.md"
       ]
+    },
+    {
+      "id": "W-70",
+      "date": "2026-12-30",
+      "epic": "E2",
+      "category": "설정",
+      "status": "완료",
+      "title": "작성자 태그를 joel.w 로 통일",
+      "summary": "모든 글의 author 메타태그를 설정의 작성자 값으로 바꿨다",
+      "cause": "공통 틀에 공개 닉네임이 아닌 이름이 적혀 있었다. 공개 이름은 joel.w 만 쓴다는 규칙에 맞춘다.",
+      "result": "author 메타태그가 `_config.yml` 의 author(joel.w)를 쓴다. 구조화 데이터의 작성자와 같아졌다",
+      "tests": [
+        {
+          "cmd": "Docker 빌드 후 예전 이름 검색",
+          "result": "0건",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_layouts/page.html"
+      ]
     }
   ]
 }
