@@ -3,7 +3,8 @@ ko:
   prefix: ""
   section_name: name        # sections.yml 에서 쓸 이름 항목
   date: "%Y년 %-m월 %-d일"
-  recent: Recent  Posts
+  related: 관련 글
+  toc: 목차                # 글 안의 목차 제목. seo.html 이 설명을 여기서 자른다
   archive_note: "글 %n개 · 주제를 누르면 그 주제의 글만 보입니다."
   topics: 주제
   all: 전체
@@ -13,7 +14,8 @@ en:
   prefix: /en
   section_name: name_en
   date: "%d %b %Y"
-  recent: Recent Posts
+  related: Related Posts
+  toc: Contents
   archive_note: "%n posts · Pick a topic to filter the list."
   topics: Topics
   all: All
@@ -23,7 +25,8 @@ zh:
   prefix: /zh
   section_name: name_zh
   date: "%Y-%m-%d"
-  recent: 最近文章
+  related: 相关文章
+  toc: 目录
   archive_note: "共 %n 篇 · 点击主题可筛选文章。"
   topics: 主题
   all: 全部

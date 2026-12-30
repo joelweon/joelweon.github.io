@@ -20,14 +20,10 @@ layout: page
 </div>
 
 <div class="related">
-  <h2>{{ ui.recent }}</h2>
+  <h2>{{ ui.related }}</h2>
   <ul class="related-posts">
-    {%- if lang == "ko" %}
-    {%- assign recent = site.related_posts %}
-    {%- else %}
-    {%- assign recent = lang_posts | where_exp: "p", "p.url != page.url" %}
-    {%- endif %}
-    {% for post in recent limit:3 %}
+    {%- include related_posts.html %}
+    {% for post in related %}
       <li>
         <h3>
           <a href="{{ site.baseurl }}{{ post.url }}">

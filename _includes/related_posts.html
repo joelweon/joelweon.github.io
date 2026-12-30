@@ -1,0 +1,33 @@
+{%- comment %}
+  글 아래 관련 글 3개. lang_posts.html 다음에 부른다. 결과: related (글 배열)
+  같은 태그를 가진 글에 점수를 준다: 글이 적은(드문) 태그일수록 높고, 같은 주제(section)면 60점을 더한다.
+  점수가 같으면 쓴 날이 가까운 글이 먼저다.
+  3개가 안 되면 같은 주제, 그다음 최신 글로 채운다.
+{% endcomment %}
+{%- assign related = "" | split: "" %}{% assign candidates = "" | split: "" %}{% assign keys = "" | split: "" %}
+{%- for tag in page.tags %}
+  {%- assign tagged = lang_posts | where: "tags", tag %}{% assign candidates = candidates | concat: tagged %}
+{%- endfor %}
+{%- assign candidates = candidates | uniq %}
+{%- assign page_day = page.date | date: "%s" | divided_by: 86400 %}
+{%- for p in candidates %}{% if p.url != page.url %}
+  {%- assign score = 0 %}{% if p.section == page.section %}{% assign score = 60 %}{% endif %}
+  {%- for tag in page.tags %}{% if p.tags contains tag %}
+    {%- assign tagged = lang_posts | where: "tags", tag %}{% assign weight = 1000 | divided_by: tagged.size %}{% assign score = score | plus: weight %}
+  {%- endif %}{% endfor %}
+  {%- assign days = p.date | date: "%s" | divided_by: 86400 | minus: page_day | abs %}
+  {%- comment %} 자릿수를 맞춰 글자로 정렬한다 {% endcomment %}
+  {%- assign key = score | times: 100000 | minus: days | plus: 1000000000 | append: "|" | append: p.url %}
+  {%- assign keys = keys | push: key %}
+{%- endif %}{% endfor %}
+{%- assign keys = keys | sort | reverse %}
+{%- for key in keys limit: 3 %}
+  {%- assign url = key | split: "|" | last %}{% assign p = candidates | where: "url", url | first %}{% assign related = related | push: p %}
+{%- endfor %}
+{%- if related.size < 3 %}
+  {%- assign fill = lang_posts | where: "section", page.section | concat: lang_posts %}
+  {%- for p in fill %}
+    {%- if related.size >= 3 %}{% break %}{% endif %}
+    {%- if p.url != page.url %}{% unless related contains p %}{% assign related = related | push: p %}{% endunless %}{% endif %}
+  {%- endfor %}
+{%- endif -%}
