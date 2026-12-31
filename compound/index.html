@@ -1,0 +1,159 @@
+---
+layout: tool
+title: 복리 계산기 - 적립식 투자와 S&P 500·대형주 수익률 비교
+alt_name: 적립식 복리 계산기
+description: 처음 넣는 돈과 매월 넣는 돈이 복리로 얼마가 되는지 계산합니다. S&P 500, 나스닥 100, 코스피와 애플, 엔비디아, 삼성전자의 5년·10년·20년 연평균 수익률을 골라 바로 넣어 볼 수 있습니다.
+image: /assets/img/og-compound.png
+---
+<style>
+.wide{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.wide{grid-template-columns:400px minmax(0,1fr)}}
+#form{display:grid;gap:20px;align-content:start}
+#warn{margin:0;padding:12px 16px;border-radius:12px;background:var(--hottint);font-size:15px}
+.need b{display:block;font-size:clamp(32px,6vw,48px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.sum{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 24px}.sum dt{font-size:14px;color:var(--sub)}.sum dd{margin:0;font-size:20px;font-weight:600}
+.legend{display:flex;gap:20px;font-size:14px;color:var(--sub)}.legend span::before{content:"";display:inline-block;width:16px;height:3px;margin-right:8px;vertical-align:middle;border-radius:2px;background:var(--loan)}.legend .p::before{background:var(--edge)}
+#chart{position:relative;height:280px;margin-top:8px;border-radius:8px;touch-action:pan-y}
+#chart svg{display:block;width:100%;height:100%}#chart text{font-size:12px;fill:var(--sub)}
+#tip{position:absolute;top:8px;padding:10px 14px;background:var(--tip);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgb(0 0 0/.18);font-size:14px;white-space:nowrap;pointer-events:none}#tip b{font-weight:600}
+.lead{margin:0 0 16px;font-size:15px;color:var(--sub)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:400px;margin:0 0 16px;padding:4px;border:0;background:var(--soft);border-radius:12px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:9px;color:var(--sub);cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg label:has(:checked){background:light-dark(var(--panel),#3b424d);color:var(--ok);font-weight:600;box-shadow:0 1px 4px rgb(20 30 50/.14)}.seg label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:-3px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:right;word-break:keep-all;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:500;color:var(--sub);vertical-align:bottom;word-break:keep-all}tbody th{font-size:16px;font-weight:600;color:var(--ink);vertical-align:middle}tr>:first-child{text-align:left;padding-left:0}tr>:last-child{padding-right:0}
+tbody th.grp{padding-top:24px;font-size:14px;font-weight:500;color:var(--sub)}
+td button{min-width:84px}.card button[aria-pressed=true]{background:var(--tint);color:var(--ok);font-weight:600;box-shadow:inset 0 0 0 2px var(--on)}
+.none{color:var(--sub);font-size:14px}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary h2{margin:0}summary::after{content:"+";font-size:24px;color:var(--sub)}details[open]>summary::after{content:"−"}
+.notes{padding-left:20px;margin:0}.notes li{margin-bottom:8px}
+@media(max-width:680px){th,td{padding:10px 4px;font-size:15px}tbody th{font-size:15px}td button{min-width:68px;padding:0 6px}#chart{height:230px}}
+</style>
+<div class="title"><div class="intro"><h1>복리 계산기</h1>
+<p>처음 넣는 돈과 매월 넣는 돈이 얼마로 불어나는지 계산합니다. 수익률은 아래 표에서 지수나 종목을 골라 넣을 수 있습니다.</p></div></div>
+<main>
+<div class="wide">
+<form class="card" id="form" autocomplete="off">
+<div><label for="init">처음 넣는 돈 (만 원)</label><input id="init" inputmode="numeric" value="1,000" aria-describedby="initW"><small id="initW"></small></div>
+<div><label for="pay">매월 넣는 돈 (만 원)</label><input id="pay" inputmode="numeric" value="50" aria-describedby="payW"><small id="payW"></small></div>
+<div><label for="rate">연 수익률 (%)</label><input id="rate" inputmode="text" value="7" aria-describedby="rateW"><small id="rateW"></small></div>
+<div><label for="years">기간 (년)</label><input id="years" inputmode="numeric" value="20" aria-describedby="yearsW"><small id="yearsW">1년부터 50년까지</small></div>
+</form>
+<section class="card" aria-label="계산 결과">
+<div class="need" aria-live="polite"><span id="ansL"></span><b id="ansN"></b></div>
+<dl class="sum"><div><dt>넣은 돈</dt><dd id="sumP"></dd></div><div><dt id="gainL">불어난 돈</dt><dd id="sumG"></dd></div><div><dt>두 배가 되는 데</dt><dd id="sumD"></dd></div></dl>
+<div class="legend" aria-hidden="true"><span>총액</span><span class="p">넣은 돈</span></div>
+<div id="chart" tabindex="0" role="img"></div>
+<p id="warn" hidden></p>
+</section>
+</div>
+<section class="card" id="past"><h2>지수와 대형주는 얼마나 올랐나</h2>
+<p class="lead"><span id="asof"></span> 종가까지의 연평균 수익률입니다. 수익률을 누르면 위 계산기에 들어갑니다.</p>
+<fieldset class="seg" aria-label="기간"><label><input type="radio" name="span" value="5">최근 5년</label><label><input type="radio" name="span" value="10" checked>최근 10년</label><label><input type="radio" name="span" value="20">최근 20년</label></fieldset>
+<table><thead><tr><th scope="col">이름</th><th scope="col">연평균</th><th scope="col">최대 하락</th><th scope="col" id="ifH"></th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section class="card"><details><summary><h2>해마다 얼마가 되나 (원)</h2></summary>
+<table><thead><tr><th scope="col">지난 기간</th><th scope="col">넣은 돈</th><th scope="col">불어난 돈</th><th scope="col">총액</th></tr></thead><tbody id="yearly"></tbody></table></details></section>
+<section class="card"><h2>알아 둘 점</h2><ul class="notes">
+<li>과거 수익률은 앞으로의 수익률이 아닙니다. 특히 표의 대형주는 지금 크게 성공해 있어서 고른 회사들입니다. 같은 때 사라지거나 내려앉은 회사는 표에 없으므로, 개별 종목의 숫자는 기대치로 쓰기에 너무 높습니다.</li>
+<li>TQQQ와 SOXL은 지수의 하루 움직임을 3배로 따라갑니다. 오래 들고 있어도 지수 수익률의 3배가 되지 않고, 지수가 오르내리기만 해도 원금이 줄 수 있습니다. 상장(2010년) 뒤 대체로 오르던 시기의 기록이라는 점도 함께 보세요.</li>
+<li>계산은 해마다 같은 수익률이 이어진다고 봅니다. 실제로는 오르내리며, 표의 ‘최대 하락’은 그 기간의 최고점에서 바닥까지 떨어진 폭입니다.</li>
+<li>연 수익률을 월 수익률로 바꿔 매월 복리로 계산합니다. 연 7%면 1년 뒤 정확히 7%가 붙습니다. 매월 넣는 돈은 그달 말에 넣는 것으로 봅니다.</li>
+<li>세금, 수수료, 물가 상승은 빼지 않았습니다.</li>
+<li>표의 수익률은 배당을 다시 투자한 값입니다. 코스피 지수만 배당이 빠져 있습니다. 미국 지수와 종목은 달러 기준이라 원화로 투자했다면 환율에 따라 다릅니다.</li>
+<li>표의 기간은 기준일에서 거꾸로 셉니다. 그때 상장 전이었거나 받을 수 있는 시세가 없으면 ‘자료 없음’으로 둡니다.</li>
+<li>참고용 계산이며 투자를 권하는 것이 아닙니다. 시세 자료: Yahoo Finance.</li>
+<li>입력한 값은 어디에도 보내거나 저장하지 않습니다. 방문 통계(Google 애널리틱스)와 광고(Google 애드센스)는 쿠키를 쓸 수 있습니다.</li>
+</ul></section>
+</main>
+<script>
+{
+const DATA={{ site.data.returns | jsonify }};
+const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const comma=n=>Math.round(n).toLocaleString('ko-KR');
+// 만 원 단위 숫자를 읽기 쉽게. 조가 넘으면 억까지만, 100억이 넘어도 억까지만 쓴다
+const won=n=>{const s=n<0?'−':'';n=Math.round(Math.abs(n));const jo=Math.floor(n/1e8),eok=Math.floor(n%1e8/1e4),man=n%1e4;
+  if(n>=1e12)return s+'1경 원 이상';
+  return s+([jo&&comma(jo)+'조',eok&&comma(eok)+'억',n<1e6&&man&&comma(man)+'만'].filter(Boolean).join(' ')+' 원').replace(/^−? 원$/,'0원')};
+const cell=n=>won(n).replace(/ ?원$/,''); // 표에서는 좁은 화면에 맞게 '원'을 뺀다
+const num=(id,min,max)=>{const x=parseFloat($(id).value.replace(/−/g,'-').replace(/[^\d.-]/g,''));return Number.isFinite(x)?Math.min(max,Math.max(min,x)):0};
+let picked=null,pts=[],at=-1;
+
+// 매월 말: 지난달 잔액에 월 수익률을 붙이고 적립금을 더한다. 돌려주는 값은 해마다의 [넣은 돈, 총액]
+const grow=(init,pay,rate,years)=>{const m=(1+rate/100)**(1/12);let sum=init,put=init;const out=[[put,sum]];
+  for(let i=1;i<=years*12;i++){sum=sum*m+pay;put+=pay;if(i%12===0)out.push([put,sum])}return out};
+
+function draw(){
+  const init=num('init',0,1e8),pay=num('pay',0,1e6),rate=num('rate',-99,100),years=Math.max(1,Math.round(num('years',1,50)));
+  pts=grow(init,pay,rate,years);at=-1;
+  const [put,sum]=pts[years],gain=sum-put;
+  $('initW').textContent=won(init);$('payW').textContent='1년에 '+won(pay*12);
+  $('rateW').textContent=picked?picked+' 수익률':'지수나 종목의 수익률은 아래 표에서 고를 수 있습니다.';
+  $('ansL').textContent=years+'년 뒤 받을 돈';$('ansN').textContent=won(sum);
+  $('sumP').textContent=won(put);$('gainL').textContent=gain<0?'잃은 돈':'불어난 돈';$('sumG').textContent=won(Math.abs(gain))+(put?' ('+(gain<0?'−':'+')+comma(Math.abs(gain)/put*100)+'%)':'');
+  $('sumD').textContent=rate>0?'약 '+(Math.log(2)/Math.log(1+rate/100)).toFixed(1)+'년':'두 배가 되지 않음';
+  $('warn').hidden=rate<=15;$('warn').textContent='연 '+rate+'%가 '+years+'년 내내 이어지는 경우는 드뭅니다. S&P 500도 최근 20년 연평균은 '+DATA.items[0].r[20][0]+'%였습니다.';
+  $('yearly').replaceChildren(...pts.slice(1).map(([p,s],i)=>el('tr',{},el('th',{scope:'row',textContent:i+1+'년'}),...[p,s-p,s].map(x=>el('td',{textContent:cell(x)})))));
+  chart();
+}
+
+// ── 그래프 ──
+const NS='http://www.w3.org/2000/svg',sv=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const short=n=>n>=1e8?+(n/1e8).toFixed(1)+'조':n>=1e4?+(n/1e4).toFixed(1)+'억':comma(n)+'만';
+let geo=null;
+function chart(){
+  const box=$('chart'),W=box.clientWidth,H=box.clientHeight,n=pts.length-1,L=52,R=10,T=10,B=26;if(!W)return;
+  const top=Math.max(1,...pts.flat()),raw=top/4,p10=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].find(k=>k*p10>=raw)*p10,max=Math.ceil(top/step)*step;
+  const x=i=>L+(W-L-R)*i/n,y=v=>T+(H-T-B)*(1-v/max),svg=sv('svg',{'aria-hidden':'true'});
+  for(let v=0;v<=max+step/2;v+=step){svg.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),sv('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},v?short(v):'0'))}
+  const every=[1,2,5,10].find(k=>n/k<=(W<480?5:10))||10;
+  for(let i=0;i<=n;i+=every)svg.append(sv('text',{x:x(i),y:H-6,'text-anchor':i===n?'end':'middle'},i?i+'년':'지금'));
+  const line=k=>pts.map((p,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(p[k]).toFixed(1)).join('');
+  svg.append(sv('path',{d:line(1)+`L${x(n)} ${y(0)}L${L} ${y(0)}Z`,fill:'var(--loan)',opacity:.12}),
+    sv('path',{d:line(0),fill:'none',stroke:'var(--edge)','stroke-width':2,'stroke-linejoin':'round'}),
+    sv('path',{d:line(1),fill:'none',stroke:'var(--loan)','stroke-width':2,'stroke-linejoin':'round'}),sv('g',{id:'cross'}));
+  box.replaceChildren(svg,el('div',{id:'tip',hidden:true}));geo={x,y,n,W,L,R,T,H,B};
+  box.setAttribute('aria-label',`${n}년 동안의 총액과 넣은 돈 그래프. 마지막 총액 ${won(pts[n][1])}. 해마다의 금액은 아래 표에 있습니다.`);
+}
+function point(i){
+  const g=$('cross'),tip=$('tip');at=i;if(!g)return;g.replaceChildren();if(i<0){tip.hidden=true;return}
+  const {x,y,T,H,B,W}=geo,[p,s]=pts[i];
+  g.append(sv('line',{x1:x(i),x2:x(i),y1:T,y2:H-B,stroke:'var(--edge)'}),...[[p,'--edge'],[s,'--loan']].map(([v,c])=>sv('circle',{cx:x(i),cy:y(v),r:4.5,fill:`var(${c})`,stroke:'var(--panel)','stroke-width':2})));
+  tip.replaceChildren(el('b',{textContent:i?i+'년 뒤':'지금'}),el('div',{textContent:'총액 '+won(s)}),el('div',{textContent:'넣은 돈 '+won(p)}));tip.hidden=false;
+  const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-w,x(i)>W/2?x(i)-w-12:x(i)+12))+'px';
+}
+const box=$('chart');
+const move=e=>{const {L,R,W,n}=geo,r=box.getBoundingClientRect();point(Math.max(0,Math.min(n,Math.round((e.clientX-r.left-L)/(W-L-R)*n))))};
+box.addEventListener('pointermove',move);box.addEventListener('pointerdown',move);box.addEventListener('pointerleave',()=>point(-1));box.addEventListener('blur',()=>point(-1));
+box.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();point(at<0?(d>0?0:geo.n):Math.max(0,Math.min(geo.n,at+d)))}});
+new ResizeObserver(chart).observe(box);
+
+// ── 과거 수익률 표 ──
+const pct=x=>(x<0?'−':'')+Math.abs(x).toFixed(1)+'%';
+function table(){
+  const span=document.querySelector('[name=span]:checked').value,rows=[];
+  $('ifH').textContent=span+'년 전 1,000만 원은';
+  for(const [g,t] of [['index','지수'],['stock','대형주'],['lever','3배 레버리지 ETF']]){
+    rows.push(el('tr',{},el('th',{className:'grp',colSpan:4,scope:'colgroup',textContent:t})));
+    for(const it of DATA.items.filter(x=>x.group===g)){
+      const r=it.r[span],name=el('th',{scope:'row'},it.name,el('small',{textContent:it.note}));
+      if(!r){rows.push(el('tr',{},name,el('td',{className:'none',colSpan:3,textContent:'자료 없음'})));continue}
+      const key=it.name+' 최근 '+span+'년',b=el('button',{type:'button',textContent:pct(r[0])});
+      b.setAttribute('aria-pressed',picked===key);b.setAttribute('aria-label',key+' 연평균 '+pct(r[0])+' 넣기');
+      b.onclick=()=>{picked=key;$('rate').value=r[0];mark();draw();$('form').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+      b.dataset.key=key;
+      rows.push(el('tr',{},name,el('td',{},b),el('td',{textContent:'−'+Math.abs(r[1])+'%'}),el('td',{textContent:cell(1000*r[2])})));
+    }
+  }
+  $('rows').replaceChildren(...rows);
+}
+const mark=()=>document.querySelectorAll('#rows button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===picked));
+document.querySelectorAll('[name=span]').forEach(r=>r.addEventListener('change',table));
+$('asof').textContent=DATA.asof.replace(/(\d+)-0?(\d+)-0?(\d+)/,'$1년 $2월 $3일');
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',e=>{const t=e.target;if(t.id==='rate'){picked=null;mark()}
+  if(t.id==='init'||t.id==='pay'){const left=t.value.slice(t.selectionStart).replace(/\D/g,'').length,d=t.value.replace(/\D/g,'').slice(0,9);t.value=d?comma(+d):'';let p=t.value.length,k=left;while(k&&p)if(/\d/.test(t.value[--p]))k--;t.setSelectionRange(p,p)}
+  draw()});
+table();draw();
+}
+</script>

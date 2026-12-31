@@ -9,3 +9,7 @@
   desc: 홈택스 간소화 자료의 금액으로 돌려받을 돈과 항목마다 줄어든 세금을 계산합니다.
   url: /yearend/
   image: /assets/img/og-yearend.png
+- name: 복리 계산기
+  desc: 매월 넣는 돈이 얼마로 불어나는지 계산하고, 지수와 대형주의 과거 수익률로 비교합니다.
+  url: /compound/
+  image: /assets/img/og-compound.png

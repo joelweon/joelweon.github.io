@@ -3392,6 +3392,85 @@
       "files": [
         ".dev-studio/docs/ARCHITECTURE.md"
       ]
+    },
+    {
+      "id": "W-84",
+      "date": "2026-12-31",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "복리 계산기 만들기 (/compound/)",
+      "summary": "적립식 복리 계산기와 지수·대형주 과거 수익률 표를 만들었다.",
+      "cause": "복리 계산기를 대표 지수·대형주 수익률과 함께 보고 싶다는 사용자 요청.",
+      "result": "- `/compound/`: 처음 넣는 돈·매월 넣는 돈·수익률·기간으로 총액, 그래프, 해마다 금액 계산\n- 지수 5개와 대형주 9개의 5·10·20년 연평균 수익률, 최대 하락, 1,000만 원의 결과. 누르면 계산기에 들어간다\n- 수익률은 `python3 _data/returns.py` 로 새로 만든다 (기준일 2026-12-30, 자동 갱신 없음)\n- `/tools/` 목록, 공유 이미지, 구조 문서에 추가",
+      "tests": [
+        {
+          "cmd": "월 복리 공식으로 따로 계산한 값과 비교 (6가지, 마이너스·0% 포함)",
+          "result": "모두 1만 원 안에서 일치",
+          "ok": true
+        },
+        {
+          "cmd": "빈 값·글자·범위 밖 입력 5가지",
+          "result": "NaN 없음",
+          "ok": true
+        },
+        {
+          "cmd": "브라우저 검사 360·390·768·900·1100·1440px, 두 테마",
+          "result": "가로 넘침 0, 스크립트 오류 0",
+          "ok": true
+        },
+        {
+          "cmd": "S&P 500 지수와 SPY ETF 수익률 비교 (5·10·20년)",
+          "result": "차이 0.1%p",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py compound/index.html _data/tools.yml tools.html",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "compound/index.html",
+        "_data/returns.py",
+        "_data/returns.json",
+        "_data/tools.yml",
+        "tools.html",
+        "assets/img/og-compound.png",
+        ".dev-studio/docs/ARCHITECTURE.md"
+      ],
+      "issues": [
+        "수익률은 스크립트를 다시 돌려야 최신이 된다",
+        "코스피 200·전 세계 주식은 20년 시세가 없어 자료 없음으로 나온다"
+      ]
+    },
+    {
+      "id": "W-85",
+      "date": "2026-12-31",
+      "epic": "E1",
+      "category": "구현",
+      "status": "완료",
+      "title": "복리 계산기에 TQQQ·SOXL 추가",
+      "summary": "수익률 표에 3배 레버리지 ETF 묶음을 더했다.",
+      "cause": "TQQQ와 SOXL도 보고 싶다는 사용자 요청.",
+      "result": "- 표에 `3배 레버리지 ETF` 묶음 추가. 2010년 상장이라 20년은 자료 없음\n- 하루 3배라 오래 들고 있으면 지수의 3배가 되지 않는다는 설명 추가",
+      "tests": [
+        {
+          "cmd": "브라우저 검사 360~1440px, 두 테마 + 계산·경계값 검사",
+          "result": "가로 넘침 0, 오류 0, 계산 일치",
+          "ok": true
+        },
+        {
+          "cmd": "python3 .githooks/check-sensitive.py compound/index.html",
+          "result": "통과",
+          "ok": true
+        }
+      ],
+      "files": [
+        "_data/returns.py",
+        "_data/returns.json",
+        "compound/index.html"
+      ]
     }
   ]
 }
