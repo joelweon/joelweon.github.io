@@ -1,6 +1,6 @@
 ---
 layout: tool
-title: 부부 출산휴가 급여 계산기 2027년 - 월별로 받는 돈
+title: 부부 출산휴가·육아휴직 급여 계산기 2027년 - 월별로 받는 돈
 alt_name: 배우자 출산휴가·출산전후휴가 급여 계산기
 description: 출산전후휴가와 배우자 출산휴가 동안 부부가 달마다 받는 돈을 2027년 상한액으로 계산합니다. 회사 몫과 고용보험 몫을 나누고, 쌍둥이·미숙아와 6+6 육아휴직까지 이어서 볼 수 있습니다.
 image: /assets/img/og-birthleave.png
@@ -28,8 +28,8 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:righ
 .notes{padding-left:20px;margin:0}.notes li{margin-bottom:8px}
 @media(max-width:680px){th,td{padding:10px 4px;font-size:14px}.row small{display:block;margin-left:0}}
 </style>
-<div class="title"><div class="intro"><h1>부부 출산휴가 급여 계산기</h1>
-<p>출산휴가를 쓰는 동안 부부가 받는 돈을 계산합니다. 2027년 상한액 기준이고, 금액은 모두 세금을 떼기 전입니다.</p></div></div>
+<div class="title"><div class="intro"><h1>부부 출산휴가·육아휴직 급여 계산기</h1>
+<p>출산휴가와 육아휴직을 쓰는 동안 부부가 받는 돈을 계산합니다. 2027년 상한액 기준이고, 금액은 모두 세금을 떼기 전입니다.</p></div></div>
 <main>
 <div class="wide">
 <form class="card" id="form" autocomplete="off">
@@ -49,25 +49,25 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:righ
 <label class="chk"><input type="checkbox" id="{{ p[0] }}Ins" checked><span>고용보험 가입 기간이 180일 이상<small>휴가가 끝나는 날까지 합친 기간. 예전 회사도 더할 수 있습니다.</small></span></label>
 </fieldset>
 {% endfor %}
-<div class="grp">
-<label class="chk"><input type="checkbox" id="care"><span>육아휴직까지 이어서 보기</span></label>
+<fieldset class="grp"><legend>육아휴직</legend>
+<label class="chk"><input type="checkbox" id="care" checked><span>출산휴가에 이어서 육아휴직을 쓴다</span></label>
 <div class="two" id="careBox" hidden>
 <div id="wifeCare"><label for="wifeM">아내 육아휴직 (개월)</label><input id="wifeM" inputmode="numeric" value="6"></div>
 <div id="husbandCare"><label for="husbandM">남편 육아휴직 (개월)</label><input id="husbandM" inputmode="numeric" value="6"></div>
 <div id="orderBox" style="grid-column:1/-1"><label for="order">쉬는 순서</label><select id="order"><option value="seq">아내가 먼저, 끝나면 남편</option><option value="same">아내 출산휴가가 끝나면 같이</option></select></div>
 </div>
-</div>
+</fieldset>
 </form>
 <section class="card" aria-label="계산 결과">
-<div class="need" aria-live="polite"><span id="ansL"></span><b id="ansN"></b><p id="ansP"></p></div>
+<div class="need" aria-live="polite"><span id="ansL"></span><b id="ansN"></b><p id="ansP"></p><p id="ansC" hidden></p></div>
 <ul id="warn" hidden></ul>
 <div class="legend" id="legend" aria-hidden="true"><span>아내</span><span class="h">남편</span></div>
 <ol id="months"></ol>
 </section>
 </div>
-<section class="card" id="payer"><h2>출산휴가 급여는 누가 주나 (원)</h2>
-<p class="lead">휴가 기간 전체의 금액입니다. 회사가 주는 돈은 세금을 떼고, 고용보험이 주는 돈은 비과세입니다.</p>
-<table><thead><tr><th scope="col">휴가</th><th scope="col">회사</th><th scope="col">고용보험</th><th scope="col">합계</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section class="card" id="payer"><h2>누가 얼마를 주나 (원)</h2>
+<p class="lead">쉬는 기간 전체의 금액입니다. 회사가 주는 돈은 세금을 떼고, 고용보험이 주는 돈은 비과세입니다.</p>
+<table><thead><tr><th scope="col">기간</th><th scope="col">회사</th><th scope="col">고용보험</th><th scope="col">합계</th></tr></thead><tbody id="rows"></tbody></table></section>
 <section class="card"><h2>알아 둘 점</h2><ul class="notes">
 <li>통상임금은 기본급과 매달 정해진 대로 받는 수당입니다. 야근 수당이나 실적에 따른 성과급은 빠집니다. 급여명세서로 알기 어려우면 회사에 물어보세요.</li>
 <li>중소기업은 고용보험법의 ‘우선지원대상기업’을 뜻합니다. 제조업은 500명 이하, 도소매업은 200명 이하처럼 업종마다 기준이 다르니 회사에 확인하세요.</li>
@@ -130,7 +130,7 @@ function calc(v){
     rows.push({name:`${i+1}~${i+n}일`,tag:W?'출산휴가':'배우자 출산휴가가 있는 30일',from:plus(from,i),to:plus(from,i+n-1),wife,husband:hp*n/30,usual:(wp+hp)*n/30});
   }
   const leave={sum:rows.reduce((a,r)=>a+r.wife+r.husband,0),usual:rows.reduce((a,r)=>a+r.usual,0),days:total};
-  const care0=plus(from,total);let six=0;
+  const care0=plus(from,total);let six=0,care=null;
   if(v.care){
     const wm=W?v.wife.m:0,hm=H?v.husband.m:0,off=v.order==='seq'?wm:0,len=Math.max(wm,off+hm);
     const second=months(care0,hm&&wm?off:0);// 나중에 시작하는 사람의 시작일
@@ -138,8 +138,10 @@ function calc(v){
     for(const [n,m] of [['아내',wm],['남편',hm]])if(m>12&&!(wm>=3&&hm>=3))warn.push(`${n}의 육아휴직은 12개월까지입니다. 부모가 각각 3개월 이상 쓰면 18개월까지 쓸 수 있습니다.`);
     if(six>2&&off)warn.push(`6+6으로 오른 아내의 3~${six}개월째 금액은 그 달에 다 나오지 않습니다. 남편이 육아휴직 급여를 받을 때 차액이 들어옵니다.`);
     const one=(p,pay,k,m)=>k<1||k>m?pay:p.ins?carePay(pay,k,six):0;
+    care={len,wm,hm,wife:0,husband:0,sum:0,usual:0};// wife, husband: 그 사람이 쉬는 달의 급여만
     for(let j=1;j<=len;j++){
       const wife=W?one(v.wife,wp,j,wm):0,husband=H?one(v.husband,hp,j-off,hm):0,a=j<=wm,b=j>off&&j<=off+hm;
+      care.sum+=wife+husband;care.usual+=wp+hp;if(a)care.wife+=wife;if(b)care.husband+=husband;
       const tag=(a&&b?'둘 다':a?'아내':'남편')+' 육아휴직',last=rows[rows.length-1];
       const r={tag,from:months(care0,j-1),to:plus(months(care0,j),-1),wife,husband,usual:wp+hp,a:a?j:j-off,b:a?j:j-off};
       if(last.a&&last.tag===tag&&last.wife===wife&&last.husband===husband){last.b=r.b;last.to=r.to}else rows.push(r);
@@ -159,7 +161,7 @@ function calc(v){
     if(hp>v.husband.pay)warn.push('남편의 통상임금이 최저임금보다 낮아 최저임금으로 계산했습니다.');
     if(!v.husband.ins)warn.push(v.care&&v.husband.m?'남편은 고용보험 가입 기간이 모자라 배우자 출산휴가는 회사가 전액 주고, 육아휴직 급여는 없습니다.':'남편은 고용보험 가입 기간이 모자라 회사가 전액 줍니다.')}
   if(ends.some(d=>d.getUTCFullYear()>LAST))warn.push((LAST+1)+`년 상한은 아직 정해지지 않아 ${LAST}년 상한으로 계산했습니다.`);
-  return {rows,leave,six,warn,w,h};
+  return {rows,leave,care,six,warn,w,h};
 }
 window.birthleave={calc,date};// 자동 검사에서 쓴다
 
@@ -178,7 +180,7 @@ function draw(){
   const v={who,kind,birth,wife:person('wife'),husband:person('husband'),care,order:$('order').value};
   const bad=!birth||W&&!v.wife.start||H&&!v.husband.start?'날짜를 넣어 주세요':W&&!v.wife.pay||H&&!v.husband.pay?'월 통상임금을 넣어 주세요':'';
   $('payer').hidden=!!bad;
-  if(bad){$('ansL').textContent='';$('ansN').textContent=bad;$('ansP').textContent='';$('warn').hidden=true;$('legend').hidden=true;$('months').replaceChildren();$('wifeStartW').textContent=$('husbandStartW').textContent='';return}
+  if(bad){$('ansL').textContent='';$('ansN').textContent=bad;$('ansP').textContent='';$('ansC').hidden=true;$('warn').hidden=true;$('legend').hidden=true;$('months').replaceChildren();$('wifeStartW').textContent=$('husbandStartW').textContent='';return}
   const r=calc(v),cut=r.leave.usual-r.leave.sum,who2=W&&H?'부부가':W?'아내가':'남편이';
   if(r.w)$('wifeStartW').textContent=md(r.w.end)+'까지 '+KIND[kind].days+'일';
   if(r.h)$('husbandStartW').textContent=md(r.h.end)+'까지 일하는 날 20일';
@@ -186,6 +188,8 @@ function draw(){
   // 기간이 짧은 마지막 구간도 있으므로 평소의 몇 %인지로 가장 적은 때를 고른다
   const low=r.rows.reduce((a,x)=>(x.wife+x.husband)/x.usual<(a.wife+a.husband)/a.usual-1e-9?x:a),lowest=low.usual-low.wife-low.husband>5e3?low:null;
   $('ansP').textContent=(cut>5e3?`평소보다 ${won(cut)} 적습니다.`:'평소와 같습니다.')+(lowest?` 가장 많이 줄어드는 때는 ${lowest.tag} ${lowest.name}입니다.`:'');
+  const c=r.care,cc=c&&c.usual-c.sum;$('ansC').hidden=!(c&&c.len);
+  if(c&&c.len)$('ansC').textContent=`이어지는 육아휴직 ${c.len}개월 동안에는 ${W&&H&&(v.order==='seq'||c.wm!==c.hm)?'일하는 배우자의 월급까지 합쳐 ':''}${won(c.sum)}을 받습니다. 평소${cc>5e3?`보다 ${won(cc)} 적습니다.`:'와 같습니다.'}`;
   $('warn').hidden=!r.warn.length;$('warn').replaceChildren(...r.warn.map(t=>el('li',{textContent:t})));
   const max=Math.max(...r.rows.map(x=>Math.max(x.usual,x.wife+x.husband)));
   $('months').replaceChildren(...r.rows.map(x=>{
@@ -195,7 +199,7 @@ function draw(){
     return el('li',{},el('div',{className:'row'},el('span',{},x.tag+' '+x.name,el('small',{textContent:md(x.from)+' ~ '+md(x.to)})),el('b',{className:x===lowest?'low':'',textContent:(x.b>x.a?'월 ':'')+won(sum)})),bar,
       el('small',{textContent:[...(W&&H?parts:[]),less>5e3?`평소보다 ${won(less)} 적음`:less<-5e3?`평소보다 ${won(-less)} 많음`:'평소와 같음'].join(' · ')}))}));
   const line=(n,a,b)=>el('tr',{},el('th',{scope:'row',textContent:n}),...[a,b,a+b].map(x=>el('td',{textContent:comma(x)})));
-  $('rows').replaceChildren(...[r.w&&line(`아내 ${KIND[kind].days}일`,...[0,1].map(i=>r.w.days.reduce((a,d)=>a+d[i],0))),r.h&&line('남편 20일',r.h.firm,r.h.ins)].filter(Boolean));
+  $('rows').replaceChildren(...[r.w&&line(`아내 출산휴가 ${KIND[kind].days}일`,...[0,1].map(i=>r.w.days.reduce((a,d)=>a+d[i],0))),r.h&&line('남편 출산휴가 20일',r.h.firm,r.h.ins),c&&c.wm&&line(`아내 육아휴직 ${c.wm}개월`,0,c.wife),c&&c.hm&&line(`남편 육아휴직 ${c.hm}개월`,0,c.husband)].filter(Boolean));
 }
 $('form').addEventListener('submit',e=>e.preventDefault());
 $('form').addEventListener('input',e=>{const t=e.target;
