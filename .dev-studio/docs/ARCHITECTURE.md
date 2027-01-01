@@ -1,7 +1,7 @@
 <!-- dev-studio:architecture analyzed=2026-12-30 commit=7f7182b -->
 # 아키텍처
 
-GitHub Pages가 서버에서 Jekyll로 빌드하는 정적 개인 블로그다. 크게 **Jekyll 블로그**(한국어·영문·중국어 간체의 글·홈·아카이브·카드 뉴스), **Three.js 데모 갤러리**(Vite로 따로 빌드해 산출물을 커밋), 혼자 도는 **계산기**(주담대 `/loan/`, 연말정산 `/yearend/`, 복리 `/compound/`)로 나뉜다.
+GitHub Pages가 서버에서 Jekyll로 빌드하는 정적 개인 블로그다. 크게 **Jekyll 블로그**(한국어·영문·중국어 간체의 글·홈·아카이브·카드 뉴스), **Three.js 데모 갤러리**(Vite로 따로 빌드해 산출물을 커밋), 혼자 도는 **계산기**(주담대 `/loan/`, 연말정산 `/yearend/`, 복리 `/compound/`, 부부 출산휴가 `/birthleave/`, 월급 실수령액 `/salary/`)로 나뉜다.
 
 ## 구조도
 ```mermaid
@@ -11,7 +11,7 @@ flowchart LR
     posts["_posts · _en · _zh 글"]
     tpl["_layouts · _includes"]
     data["_data 문구·카드 뉴스·도구 목록"]
-    loan["loan · yearend · compound (계산기)"]
+    loan["loan · yearend · compound · birthleave · salary (계산기)"]
     src["threejs-keyframes (Vite 소스)"]
     out["threejs (빌드 산출물)"]
   end
@@ -44,6 +44,8 @@ flowchart LR
 | 주담대 계산기 | `loan/index.html` | 대출금·부족 금액·월 납입금·필요 연봉 계산. 틀은 `_layouts/tool.html`, 계산은 이 파일 안. 한국어만 | 바닐라 JS |
 | 연말정산 계산기 | `yearend/index.html` | 간소화 자료 금액으로 환급액과 항목별 줄어든 세금 계산. 2026년 귀속 세법 수치가 파일 안에 있어 해마다 고친다. 한국어만 | 바닐라 JS |
 | 복리 계산기 | `compound/index.html`, `_data/returns.json` | 적립식 복리 계산과 지수·대형주 과거 수익률 비교. 수익률은 `python3 _data/returns.py` 로 Yahoo Finance 시세를 받아 새로 만든다 (자동 갱신 없음). 한국어만 | 바닐라 JS, Python |
+| 부부 출산휴가 급여 계산기 | `birthleave/index.html` | 출산전후휴가·배우자 출산휴가·육아휴직 동안 부부가 받는 돈 계산. 상한액과 최저임금이 파일 안 `YEAR` 에 있어 해마다 고시를 보고 한 줄 더한다. 한국어만 | 바닐라 JS |
+| 월급 실수령액 계산기 | `salary/index.html`, `_data/withholding.json` | 2027년 4대보험과 간이세액표로 실수령액 계산, 2026년 12월과 비교. 요율·상한은 파일 안 `Y27`, 세액표는 `withholding.json`(소득세법 시행령 별표 2 원문)에 있어 고시가 바뀌면 고친다. 한국어만 | 바닐라 JS |
 | 데모 갤러리 소스 | `threejs-keyframes/` | Three.js 데모 4종 + 홈 임베드 진입점 `src/embed.js` | Vite 6, Three.js |
 | 데모 갤러리 산출물 | `threejs/` | 위 소스의 빌드 결과. `/threejs/` 로 발행, `embed.js` 는 고정 파일명 | 정적 파일 |
 | 사이트 정적 파일 | `assets/` (css·js·img·files) | 레이아웃 스타일, 홈 스크립트, 글 이미지 | CSS, 바닐라 JS |

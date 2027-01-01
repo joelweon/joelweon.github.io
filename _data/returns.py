@@ -8,7 +8,8 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 YEARS = [5, 10, 20]
-# (묶음, 시세 기호, 이름, 덧붙이는 말). 위에 있는 것이 먼저 보인다
+# (묶음, 시세 기호, 이름, 덧붙이는 말). 묶음 안에서는 위에 있는 것이 먼저 보인다. 묶음의 순서는 compound/index.html 의 table() 에서 정한다
+# 맨 처음은 S&P 500 으로 둔다 (compound/index.html 의 경고 문구가 첫 항목을 쓴다)
 ITEMS = [
     ("index", "^SP500TR", "S&P 500", "미국 대형주 500개"),
     ("index", "QQQ", "나스닥 100", "QQQ ETF 기준"),
@@ -26,6 +27,8 @@ ITEMS = [
     ("stock", "000660.KS", "SK하이닉스", "한국"),
     ("stock", "005380.KS", "현대차", "한국"),
     ("lever", "TQQQ", "TQQQ", "나스닥 100 하루 3배"),
+    ("lever", "QLD", "QLD", "나스닥 100 하루 2배"),
+    ("lever", "TECL", "TECL", "미국 기술주 하루 3배"),
     ("lever", "SOXL", "SOXL", "미국 반도체 하루 3배"),
 ]
 

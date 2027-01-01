@@ -13,3 +13,11 @@
   desc: 매월 넣는 돈이 얼마로 불어나는지 계산하고, 지수와 대형주의 과거 수익률로 비교합니다.
   url: /compound/
   image: /assets/img/og-compound.png
+- name: 부부 출산휴가 급여 계산기
+  desc: 출산휴가 동안 부부가 받는 돈을 2027년 상한액으로 계산하고, 육아휴직까지 이어서 보여 줍니다.
+  url: /birthleave/
+  image: /assets/img/og-birthleave.png
+- name: 월급 실수령액 계산기
+  desc: 연봉이나 월급에서 2027년 4대보험과 세금을 뺀 실수령액을 계산하고, 2026년과 비교합니다.
+  url: /salary/
+  image: /assets/img/og-salary.png

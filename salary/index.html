@@ -1,0 +1,133 @@
+---
+layout: tool
+title: 2027년 월급 실수령액 계산기 - 연봉별 4대보험과 세금
+alt_name: 월 급여 계산기
+description: 연봉이나 월급을 넣으면 2027년 4대보험 요율과 근로소득 간이세액표로 통장에 들어오는 금액을 계산합니다. 국민연금 10%, 고용보험 인상으로 2026년보다 얼마가 줄었는지도 보여 줍니다.
+image: /assets/img/og-salary.png
+---
+<style>
+.wide{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media(min-width:900px){.wide{grid-template-columns:400px minmax(0,1fr)}}
+#form{display:grid;gap:20px;align-content:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.need b{display:block;font-size:clamp(32px,6vw,48px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.sum{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0 24px}.sum dt{font-size:14px;color:var(--sub)}.sum dd{margin:0;font-size:20px;font-weight:600}
+.split{display:flex;gap:2px;height:16px;border-radius:999px;overflow:hidden;background:var(--soft)}.split i{display:block;transition:width .2s}
+.c1{background:var(--loan)}.c2{background:var(--hot)}.c3{background:var(--edge)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0 24px;font-size:14px;color:var(--sub)}.legend i{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:3px}
+#warn{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--hottint);font-size:15px}
+.lead{margin:0 0 16px;font-size:15px;color:var(--sub)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin:0;padding:4px;border:0;background:var(--soft);border-radius:12px}
+.seg label{position:relative;display:grid;place-items:center;min-height:44px;border-radius:9px;color:var(--sub);cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg label:has(:checked){background:light-dark(var(--panel),#3b424d);color:var(--ok);font-weight:600;box-shadow:0 1px 4px rgb(20 30 50/.14)}.seg label:has(:focus-visible){outline:3px solid var(--hot);outline-offset:-3px}
+.name{margin:0 0 4px;font-weight:500;font-size:15px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:right;word-break:keep-all;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:500;color:var(--sub);vertical-align:bottom}tbody th,tfoot th{font-size:16px;font-weight:600;color:var(--ink);vertical-align:middle}tr>:first-child{text-align:left;padding-left:0}tr>:last-child{padding-right:0}
+tfoot :is(th,td){font-weight:600;border-bottom:0}
+.notes{padding-left:20px;margin:0}.notes li{margin-bottom:8px}
+@media(max-width:680px){th,td{padding:10px 4px;font-size:15px}tbody th,tfoot th{font-size:15px}}
+</style>
+<div class="title"><div class="intro"><h1>2027년 월급 실수령액 계산기</h1>
+<p>연봉이나 월급에서 4대보험과 세금을 빼고 통장에 들어오는 금액을 계산합니다. 2027년 1월 요율 기준입니다.</p></div></div>
+<main>
+<div class="wide">
+<form class="card" id="form" autocomplete="off">
+<fieldset class="seg" aria-label="넣을 금액"><label><input type="radio" name="unit" value="12" checked>연봉</label><label><input type="radio" name="unit" value="1">월급</label></fieldset>
+<div><label for="pay" id="payL"></label><input id="pay" inputmode="numeric" value="40,000,000" aria-describedby="payW"><small id="payW"></small></div>
+<div><label for="free">그중 비과세, 한 달 (원)</label><input id="free" inputmode="numeric" value="200,000" aria-describedby="freeW"><small id="freeW">식대는 월 20만 원까지 세금과 보험료가 붙지 않습니다. 없으면 0을 넣으세요.</small></div>
+<div class="two"><div><label for="fam">공제대상 가족</label><select id="fam" aria-describedby="famW"></select></div><div><label for="kid">8~20세 자녀</label><select id="kid" aria-describedby="famW"></select></div></div>
+<small id="famW" style="margin-top:-16px">가족 수는 나를 포함합니다. 자녀도 가족 수에 함께 세어야 합니다.</small>
+<div><p class="name" id="ratioL">소득세 떼는 비율</p><fieldset class="seg" aria-labelledby="ratioL" aria-describedby="ratioW"><label><input type="radio" name="ratio" value="80">80%</label><label><input type="radio" name="ratio" value="100" checked>100%</label><label><input type="radio" name="ratio" value="120">120%</label></fieldset><small id="ratioW">회사에 따로 신청하지 않았다면 100%입니다. 적게 떼면 연말정산 때 그만큼 더 냅니다.</small></div>
+</form>
+<section class="card" aria-label="계산 결과">
+<div class="need" aria-live="polite"><span>한 달 실수령액</span><b id="net"></b></div>
+<dl class="sum"><div><dt>세전 월급</dt><dd id="gross"></dd></div><div><dt>빠지는 돈</dt><dd id="cut"></dd></div><div><dt>1년 실수령액</dt><dd id="year"></dd></div></dl>
+<div class="split" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+<div class="legend"><span><i class="c1"></i>실수령 <span id="p1"></span></span><span><i class="c2"></i>4대보험 <span id="p2"></span></span><span><i class="c3"></i>세금 <span id="p3"></span></span></div>
+<table><thead><tr><th scope="col">빠지는 항목</th><th scope="col">금액 (원)</th><th scope="col">2026년 12월보다</th></tr></thead><tbody id="items"></tbody><tfoot><tr><th scope="row">합계</th><td id="tot"></td><td id="totD"></td></tr></tfoot></table>
+<p id="warn" hidden></p>
+</section>
+</div>
+<section class="card"><h2>연봉별 한 달 실수령액 (원)</h2>
+<p class="lead" id="listL"></p>
+<table><thead><tr><th scope="col">연봉</th><th scope="col">4대보험</th><th scope="col">세금</th><th scope="col">실수령액</th></tr></thead><tbody id="list"></tbody></table></section>
+<section class="card"><h2>2027년에 바뀐 것</h2><ul class="notes">
+<li>국민연금: 월급의 4.75%에서 5%로 올랐습니다. 회사도 5%를 내서 모두 10%입니다. 2033년까지 해마다 전체 요율이 0.5%포인트씩 오릅니다.</li>
+<li>고용보험(실업급여): 0.9%에서 1%로 올랐습니다.</li>
+<li>장기요양보험: 건강보험료에 붙는 비율이 약 13.14%에서 13.90%로 올랐습니다.</li>
+<li>건강보험: 3.595%로 그대로입니다.</li>
+<li>최저임금: 시간당 10,700원, 주 40시간이면 한 달 2,236,300원입니다.</li></ul></section>
+<section class="card"><h2>알아 둘 점</h2><ul class="notes">
+<li>국민연금과 건강보험은 보통 지난해 소득으로 정한 금액을 매달 떼고, 건강보험은 이듬해 4월에 정산합니다. 여기서는 지금 월급으로 바로 계산하므로 급여명세서와 조금 다를 수 있습니다.</li>
+<li>국민연금은 상한 659만 원까지만 매깁니다. 이 상한은 2027년 6월까지이고 7월에 바뀝니다.</li>
+<li>소득세는 회사가 매달 미리 떼는 금액입니다. 실제 세금은 다음 해 연말정산에서 정해집니다. <a href="/yearend/">연말정산 미리 계산기</a>로 어림해 볼 수 있습니다.</li>
+<li>소득세는 2026년 2월 27일에 고친 간이세액표를 씁니다. 2027년 1월 1일 현재 법령의 표이며, 새 표가 나오면 달라집니다.</li>
+<li>연봉은 12로 똑같이 나눕니다. 상여금을 따로 받거나 퇴직금이 연봉에 들어 있다면 그 금액을 빼고 넣으세요.</li>
+<li>60세가 넘으면 보통 국민연금을 내지 않습니다. 중소기업 취업자 소득세 감면, 두루누리 보험료 지원, 노조 회비 같은 회사별 공제는 계산하지 않습니다.</li>
+<li>결과는 참고용입니다. 입력한 값은 어디에도 보내거나 저장하지 않습니다. 방문 통계(Google 애널리틱스)와 광고(Google 애드센스)는 쿠키를 쓸 수 있습니다. 댓글은 GitHub에 공개로 남으니 연봉 같은 개인 금액은 적지 마세요.</li>
+<li>기준: <a href="https://www.law.go.kr/법령/소득세법시행령">소득세법 시행령 별표 2</a>, <a href="https://www.law.go.kr/법령/국민연금법">국민연금법</a>, <a href="https://www.law.go.kr/법령/국민건강보험법시행령">국민건강보험법 시행령 제44조</a>, <a href="https://www.law.go.kr/법령/노인장기요양보험법시행령">노인장기요양보험법 시행령 제4조</a>, <a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=293683">고용보험료징수법 시행령 제12조</a>, <a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000290764">보건복지부고시 제2026-280호</a></li></ul></section>
+</main>
+<script>
+{
+// 간이세액표: [월급여 시작(천 원), 가족 1명~11명의 세액]. 표가 바뀌면 _data/withholding.json 을 새로 만든다
+const TABLE={{ site.data.withholding.rows | jsonify }};
+// 근로자가 내는 몫. 소수 오차가 없게 정수로 둔다. np·job: 만분율, health: 10만분율, care: 장기요양보험료율(100만분율)
+// 국민연금 기준소득월액 41만~659만 원은 2026.7~2027.6. 7월에 min·max 를 고친다
+const Y27={np:500,min:410000,max:6590000,health:3595,hMax:4715790,care:9994,job:100};
+const Y26={np:475,min:410000,max:6590000,health:3595,hMax:4591740,care:9448,job:90};
+const MINPAY=2236300;
+const $=i=>document.getElementById(i),el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const cut10=n=>Math.floor(n/10)*10,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const num=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>num(n)+'원';
+const man=n=>{n=Math.round(n/1e4);const e=Math.floor(n/1e4),m=n%1e4;return ([e&&num(e)+'억',m&&num(m)+'만'].filter(Boolean).join(' ')||'0')+' 원'};
+
+// 4대보험 (과세 월급 t 원)
+function insure(t,y){
+  if(t<=0)return {np:0,health:0,care:0,job:0};
+  const base=clamp(Math.floor(t/1000)*1000,y.min,y.max),health=clamp(cut10(t*y.health/1e5),10080,y.hMax);
+  return {np:cut10(base*y.np/1e4),health,care:cut10(health*y.care/71900),job:cut10(t*y.job/1e4)};
+}
+// 소득세 (소득세법 시행령 별표 2). 1,000원 미만은 떼지 않는다 (소득세법 86조)
+function incomeTax(t,fam,kid,ratio){
+  const k=t/1000,last=TABLE[TABLE.length-1];let x=0;
+  if(k<=10000){for(const r of TABLE){if(r[0]>k)break;x=r[fam]}}
+  else{const o=(from,per)=>(t-from)*per/1e4;
+    x=last[fam]+(t<=14e6?o(10e6,3430)+25000:t<=28e6?1397000+o(14e6,3724):t<=30e6?6610600+o(28e6,3920):t<=45e6?7394600+o(30e6,4000):t<=87e6?13394600+o(45e6,4200):31034600+o(87e6,4500))}
+  x-=kid>1?45830+(kid-2)*33330:kid?20830:0;
+  x=cut10(Math.max(0,x)*ratio/100);return x<1000?0:x;
+}
+function calc(month,free,fam,kid,ratio,y=Y27){
+  const t=Math.max(0,month-free),i=insure(t,y),tax=incomeTax(t,fam,kid,ratio),local=cut10(tax/10);
+  const ins=i.np+i.health+i.care+i.job,cut=ins+tax+local;
+  return {...i,tax,local,ins,taxes:tax+local,cut,net:month-cut};
+}
+window.salary={calc,insure,incomeTax,TABLE,Y26,Y27};// 자동 검사에서 쓴다
+
+const raw=i=>+$(i).value.replace(/\D/g,'')||0,pick=n=>+document.querySelector(`[name=${n}]:checked`).value;
+const diff=n=>n?(n>0?'+':'−')+num(Math.abs(n)):'같음';
+const ITEMS=[['np','국민연금','5%, 상한 659만 원'],['health','건강보험','3.595%'],['care','장기요양보험','건강보험료의 13.90%'],['job','고용보험','1%'],['tax','소득세','간이세액표'],['local','지방소득세','소득세의 10%']];
+function draw(){
+  const unit=pick('unit'),ratio=pick('ratio'),month=Math.floor(raw('pay')/unit),fam=+$('fam').value;
+  [...$('kid').options].forEach(o=>o.disabled=+o.value>=fam);if(+$('kid').value>=fam)$('kid').value=fam-1;
+  const kid=+$('kid').value,free=Math.min(raw('free'),month),a=calc(month,free,fam,kid,ratio),b=calc(month,free,fam,kid,ratio,Y26);
+  $('payL').textContent=unit===12?'세전 연봉 (원)':'세전 월급 (원)';$('payW').textContent=man(raw('pay'))+(unit===12?', 한 달 '+won(month):', 1년 '+man(month*12));
+  $('net').textContent=won(a.net);$('gross').textContent=won(month);$('cut').textContent=won(a.cut);$('year').textContent=man(a.net*12);
+  [a.net,a.ins,a.taxes].forEach((x,i)=>{const p=month?x/month*100:0;$('b'+(i+1)).style.width=p+'%';$('p'+(i+1)).textContent=p.toFixed(1)+'%'});
+  $('items').replaceChildren(...ITEMS.map(([k,n,s])=>el('tr',{},el('th',{scope:'row'},n,el('small',{textContent:s})),el('td',{textContent:num(a[k])}),el('td',{textContent:diff(a[k]-b[k])}))));
+  $('tot').textContent=num(a.cut);$('totD').textContent=diff(a.cut-b.cut);
+  $('warn').hidden=!month||month>=MINPAY;$('warn').textContent='주 40시간 일한다면 2027년 최저임금(한 달 '+won(MINPAY)+')보다 적은 월급입니다.';
+  $('listL').textContent=`위에서 고른 대로 비과세 월 ${won(raw('free'))}, 가족 ${fam}명${kid?', 8~20세 자녀 '+kid+'명':''}, 소득세 ${ratio}%로 계산합니다.`;
+  $('list').replaceChildren(...[2700,3000,3500,4000,4500,5000,5500,6000,6500,7000,8000,9000,10000,12000,15000,20000].map(y=>{const m=Math.floor(y*1e4/12),r=calc(m,Math.min(raw('free'),m),fam,kid,ratio);
+    return el('tr',{},el('th',{scope:'row',textContent:man(y*1e4).replace(/ 원$/,'')}),...[r.ins,r.taxes,r.net].map(x=>el('td',{textContent:num(x)})))}));
+}
+for(let i=1;i<12;i++)$('fam').append(el('option',{value:i,textContent:i===1?'1명 (나)':i+'명'}));
+for(let i=0;i<11;i++)$('kid').append(el('option',{value:i,textContent:i?i+'명':'없음'}));
+let swap=[];// 연봉을 월급으로 바꿨다가 그대로 되돌리면 12로 나눈 나머지까지 살린다
+$('form').addEventListener('submit',e=>e.preventDefault());
+$('form').addEventListener('input',e=>{const t=e.target;
+  if(t.name==='unit'){const v=raw('pay'),x=pick('unit')===1?Math.floor(v/12):v===swap[1]?swap[0]:v*12;swap=[v,x];$('pay').value=num(x)}
+  if(t.inputMode==='numeric'){const left=t.value.slice(t.selectionStart).replace(/\D/g,'').length,d=t.value.replace(/\D/g,'').slice(0,11);t.value=d?num(+d):'';let p=t.value.length,k=left;while(k&&p)if(/\d/.test(t.value[--p]))k--;t.setSelectionRange(p,p)}
+  draw()});
+draw();
+}
+</script>

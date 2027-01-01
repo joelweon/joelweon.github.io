@@ -47,7 +47,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:space-be
 <p id="warn" hidden></p>
 </section>
 </div>
-<section class="card" id="past"><h2>지수와 대형주는 얼마나 올랐나</h2>
+<section class="card" id="past"><h2>레버리지 ETF, 지수, 대형주는 얼마나 올랐나</h2>
 <p class="lead"><span id="asof"></span> 종가까지의 연평균 수익률입니다. 수익률을 누르면 위 계산기에 들어갑니다.</p>
 <fieldset class="seg" aria-label="기간"><label><input type="radio" name="span" value="5">최근 5년</label><label><input type="radio" name="span" value="10" checked>최근 10년</label><label><input type="radio" name="span" value="20">최근 20년</label></fieldset>
 <table><thead><tr><th scope="col">이름</th><th scope="col">연평균</th><th scope="col">최대 하락</th><th scope="col" id="ifH"></th></tr></thead><tbody id="rows"></tbody></table>
@@ -56,7 +56,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:space-be
 <table><thead><tr><th scope="col">지난 기간</th><th scope="col">넣은 돈</th><th scope="col">불어난 돈</th><th scope="col">총액</th></tr></thead><tbody id="yearly"></tbody></table></details></section>
 <section class="card"><h2>알아 둘 점</h2><ul class="notes">
 <li>과거 수익률은 앞으로의 수익률이 아닙니다. 특히 표의 대형주는 지금 크게 성공해 있어서 고른 회사들입니다. 같은 때 사라지거나 내려앉은 회사는 표에 없으므로, 개별 종목의 숫자는 기대치로 쓰기에 너무 높습니다.</li>
-<li>TQQQ와 SOXL은 지수의 하루 움직임을 3배로 따라갑니다. 오래 들고 있어도 지수 수익률의 3배가 되지 않고, 지수가 오르내리기만 해도 원금이 줄 수 있습니다. 상장(2010년) 뒤 대체로 오르던 시기의 기록이라는 점도 함께 보세요.</li>
+<li>레버리지 ETF는 지수의 하루 움직임을 2배(QLD)나 3배(TQQQ, TECL, SOXL)로 따라갑니다. 오래 들고 있어도 지수 수익률의 2배, 3배가 되지 않고, 지수가 오르내리기만 해도 원금이 줄 수 있습니다. 3배 상품은 2008년 말 이후에 상장해 대체로 오르던 시기의 기록이라는 점도 함께 보세요.</li>
 <li>계산은 해마다 같은 수익률이 이어진다고 봅니다. 실제로는 오르내리며, 표의 ‘최대 하락’은 그 기간의 최고점에서 바닥까지 떨어진 폭입니다.</li>
 <li>연 수익률을 월 수익률로 바꿔 매월 복리로 계산합니다. 연 7%면 1년 뒤 정확히 7%가 붙습니다. 매월 넣는 돈은 그달 말에 넣는 것으로 봅니다.</li>
 <li>세금, 수수료, 물가 상승은 빼지 않았습니다.</li>
@@ -133,7 +133,7 @@ const pct=x=>(x<0?'−':'')+Math.abs(x).toFixed(1)+'%';
 function table(){
   const span=document.querySelector('[name=span]:checked').value,rows=[];
   $('ifH').textContent=span+'년 전 1,000만 원은';
-  for(const [g,t] of [['index','지수'],['stock','대형주'],['lever','3배 레버리지 ETF']]){
+  for(const [g,t] of [['lever','레버리지 ETF'],['index','지수'],['stock','대형주']]){
     rows.push(el('tr',{},el('th',{className:'grp',colSpan:4,scope:'colgroup',textContent:t})));
     for(const it of DATA.items.filter(x=>x.group===g)){
       const r=it.r[span],name=el('th',{scope:'row'},it.name,el('small',{textContent:it.note}));
